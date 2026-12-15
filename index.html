@@ -4,23 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akif Yusuf Eken | Astronomy &amp; Space Sciences</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fffbe6'/%3E%3Cstop offset='55%25' stop-color='%23ffb703'/%3E%3Cstop offset='100%25' stop-color='%23e85d04'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23ffb703' stroke-opacity='0.45' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E">
+    <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fffbe6'/%3E%3Cstop offset='55%25' stop-color='%23ffb703'/%3E%3Cstop offset='100%25' stop-color='%23e85d04'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23ffb703' stroke-opacity='0.45' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-deep: #04060d;
-            --bg-nebula: #090e1f;
-            --orbit-line: rgba(255, 255, 255, 0.12);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-dark-deep: #04060d;
+            --bg-dark-nebula: #090e1f;
+            --bg-light-top: #f8fafc;
+            --bg-light-mid: #eef2ff;
+            --bg-light-bottom: #e2e8f0;
+            --orbit-line-dark: rgba(255, 255, 255, 0.12);
+            --orbit-line-light: rgba(15, 23, 42, 0.14);
+            --text-dark: #f8fafc;
+            --text-dark-muted: #94a3b8;
+            --text-light: #0f172a;
+            --text-light-muted: #475569;
             --accent-gold: #ffb703;
+            --accent-amber: #d97706;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: radial-gradient(circle at 50% 45%, var(--bg-nebula) 0%, var(--bg-deep) 75%);
-            color: var(--text-main);
+            background: radial-gradient(circle at 50% 45%, var(--bg-dark-nebula) 0%, var(--bg-dark-deep) 75%);
+            color: var(--text-dark);
             font-family: 'Space Grotesk', sans-serif;
             min-height: 100dvh;
             width: 100%;
@@ -31,14 +38,22 @@
             align-items: center;
             justify-content: center;
             position: relative;
-            animation: pageFadeIn 0.7s ease-out;
+            transition: background 0.35s ease, color 0.35s ease;
+            animation: pageFadeIn 0.65s ease-out;
         }
 
+        body.light-theme {
+            background: radial-gradient(circle at 50% 45%, var(--bg-light-top) 0%, var(--bg-light-mid) 55%, var(--bg-light-bottom) 100%);
+            color: var(--text-light);
+        }
+
+        /* Arka Plan Parçacıkları */
         .stars, .stars-slow {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
+            transition: opacity 0.35s ease;
         }
 
         .stars {
@@ -62,41 +77,77 @@
             animation: driftDown 130s linear infinite;
         }
 
-        .lang-switcher {
+        body.light-theme .stars {
+            background-image:
+                radial-gradient(2px 2px at 14% 20%, rgba(217, 119, 6, 0.35), transparent),
+                radial-gradient(2px 2px at 82% 24%, rgba(2, 132, 199, 0.32), transparent),
+                radial-gradient(1.5px 1.5px at 26% 78%, rgba(15, 23, 42, 0.18), transparent),
+                radial-gradient(2px 2px at 74% 82%, rgba(217, 119, 6, 0.28), transparent);
+        }
+
+        body.light-theme .stars-slow {
+            opacity: 0.45;
+        }
+
+        /* Sağ Üst Kontroller (Tema + Dil) */
+        .top-controls {
             position: fixed;
-            top: 22px;
-            right: 26px;
+            top: 20px;
+            right: 24px;
             z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill-group {
             display: flex;
             align-items: center;
             background: rgba(10, 15, 30, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
-            padding: 4px;
-            backdrop-filter: blur(8px);
+            padding: 3px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
         }
 
-        .lang-btn {
+        body.light-theme .pill-group {
+            background: rgba(255, 255, 255, 0.82);
+            border-color: rgba(15, 23, 42, 0.14);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        .pill-btn {
             background: transparent;
             border: none;
-            color: var(--text-muted);
+            color: var(--text-dark-muted);
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            padding: 5px 11px;
+            padding: 5px 10px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
-        .lang-btn.active {
+        body.light-theme .pill-btn {
+            color: var(--text-light-muted);
+        }
+
+        .pill-btn.active {
             background: var(--accent-gold);
             color: #05070e;
         }
 
+        body.light-theme .pill-btn.active {
+            background: var(--text-light);
+            color: #ffffff;
+        }
+
+        /* Üst Başlık */
         header {
             position: fixed;
-            top: 24px;
+            top: 22px;
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 32px);
@@ -109,19 +160,31 @@
         header h1 {
             font-size: 1.45rem;
             font-weight: 600;
-            letter-spacing: 2.5px;
+            letter-spacing: 2.4px;
             text-transform: uppercase;
-            color: #fff;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+
+        body.light-theme header h1 {
+            color: var(--text-light);
+            font-weight: 700;
         }
 
         header p {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: var(--text-dark-muted);
             margin-top: 4px;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.1px;
+            transition: color 0.3s ease;
         }
 
-        .solar-system {
+        body.light-theme header p {
+            color: var(--text-light-muted);
+        }
+
+        /* Sahne Kapsayıcısı */
+        .cosmos-stage {
             position: relative;
             width: 960px;
             height: 960px;
@@ -133,11 +196,12 @@
             transform-origin: center center;
         }
 
-        .sun {
+        /* Merkez Cisim: Koyu Modda Güneş, Açık Modda Kara Delik */
+        .core-body {
             position: relative;
             z-index: 20;
-            width: 186px;
-            height: 186px;
+            width: 188px;
+            height: 188px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #fffbe6 0%, #ffd166 35%, #ffb703 70%, #e85d04 100%);
             box-shadow: 0 0 40px rgba(255, 183, 3, 0.65), 0 0 85px rgba(247, 127, 0, 0.35);
@@ -147,10 +211,19 @@
             justify-content: center;
             padding: 16px;
             animation: sunPulse 6s ease-in-out infinite;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, background 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .sun:focus-within { transform: scale(1.06); }
+        body.light-theme .core-body {
+            animation: none;
+            background: radial-gradient(circle at 50% 50%, #05070e 0%, #090d16 68%, #1e293b 86%, rgba(217, 119, 6, 0.55) 95%, rgba(2, 132, 199, 0.25) 100%);
+            box-shadow:
+                0 0 0 5px rgba(255, 255, 255, 0.82),
+                0 0 0 9px rgba(217, 119, 6, 0.35),
+                0 18px 45px rgba(15, 23, 42, 0.28);
+        }
+
+        .core-body:focus-within { transform: scale(1.06); }
 
         .search-box {
             display: flex;
@@ -160,6 +233,12 @@
             border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 20px;
             padding: 7px 12px;
+        }
+
+        body.light-theme .search-box {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(6px);
         }
 
         .search-box input {
@@ -175,11 +254,17 @@
         .search-box input::placeholder { color: #cbd5e1; }
         .search-box svg { width: 15px; height: 15px; stroke: var(--accent-gold); flex-shrink: 0; margin-left: 6px; }
 
+        /* Yörüngeler */
         .orbit {
             position: absolute;
-            border: 1px solid var(--orbit-line);
+            border: 1px solid var(--orbit-line-dark);
             border-radius: 50%;
             pointer-events: none;
+            transition: border-color 0.35s ease;
+        }
+
+        body.light-theme .orbit {
+            border: 1px dashed var(--orbit-line-light);
         }
 
         .orbit-1 { width: 270px; height: 270px; animation: spin 26s linear infinite; }
@@ -190,62 +275,49 @@
         .orbit-6 { width: 785px; height: 785px; animation: spin-reverse 88s linear infinite; }
         .orbit-7 { width: 890px; height: 890px; animation: spin 105s linear infinite; }
 
-        .solar-system:has(.planet:hover) .orbit,
-        .solar-system:has(.planet:hover) .planet-counter {
+        .cosmos-stage:has(.orbit-node:hover) .orbit,
+        .cosmos-stage:has(.orbit-node:hover) .node-counter {
             animation-play-state: paused;
         }
 
-        .planet {
+        .orbit-node {
             position: absolute;
             pointer-events: auto;
             text-decoration: none;
-            color: var(--text-main);
+            color: inherit;
             transform: translate(-50%, -50%);
             z-index: 10;
         }
 
-        .planet:hover { z-index: 30; }
-        .planet-counter { display: flex; flex-direction: column; align-items: center; }
+        .orbit-node:hover { z-index: 30; }
+        .node-counter { display: flex; flex-direction: column; align-items: center; }
 
-        .orbit-1 .planet-counter { animation: spin-reverse 26s linear infinite; }
-        .orbit-2 .planet-counter { animation: spin 36s linear infinite; }
-        .orbit-3 .planet-counter { animation: spin-reverse 46s linear infinite; }
-        .orbit-4 .planet-counter { animation: spin 58s linear infinite; }
-        .orbit-5 .planet-counter { animation: spin-reverse 72s linear infinite; }
-        .orbit-6 .planet-counter { animation: spin 88s linear infinite; }
-        .orbit-7 .planet-counter { animation: spin-reverse 105s linear infinite; }
+        .orbit-1 .node-counter { animation: spin-reverse 26s linear infinite; }
+        .orbit-2 .node-counter { animation: spin 36s linear infinite; }
+        .orbit-3 .node-counter { animation: spin-reverse 46s linear infinite; }
+        .orbit-4 .node-counter { animation: spin 58s linear infinite; }
+        .orbit-5 .node-counter { animation: spin-reverse 72s linear infinite; }
+        .orbit-6 .node-counter { animation: spin 88s linear infinite; }
+        .orbit-7 .node-counter { animation: spin-reverse 105s linear infinite; }
 
-        .planet-body {
+        /* Koyu Mod: Gezegen Görünümü */
+        .node-visual {
             position: relative;
             border-radius: 50%;
             margin-bottom: 6px;
-            transition: transform 0.25s ease;
+            transition: transform 0.25s ease, width 0.25s ease, height 0.25s ease, border-radius 0.25s ease, background 0.3s ease;
         }
 
-        .planet:hover .planet-body { transform: scale(1.28); }
+        .orbit-node:hover .node-visual { transform: scale(1.26); }
 
-        .planet-label {
-            font-size: 0.78rem;
-            font-weight: 500;
-            background: rgba(6, 10, 20, 0.88);
-            color: #f1f5f9;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
+        .n-about { top: 0%; left: 50%; }
+        .n-about .node-visual { width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #d4d4d8, #71717a 75%, #3f3f46); box-shadow: 0 0 10px rgba(161, 161, 170, 0.5); }
 
-        .planet:hover .planet-label { background: #fff; color: #05070e; font-weight: 600; }
+        .n-cv { top: 85%; left: 15%; }
+        .n-cv .node-visual { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207); box-shadow: 0 0 14px rgba(234, 179, 8, 0.55); }
 
-        .p-mercury { top: 0%; left: 50%; }
-        .p-mercury .planet-body { width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #d4d4d8, #71717a 75%, #3f3f46); box-shadow: 0 0 10px rgba(161, 161, 170, 0.5); }
-
-        .p-venus { top: 85%; left: 15%; }
-        .p-venus .planet-body { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207); box-shadow: 0 0 14px rgba(234, 179, 8, 0.55); }
-
-        .p-earth { top: 15%; left: 85%; }
-        .p-earth .planet-body {
+        .n-publications { top: 15%; left: 85%; }
+        .n-publications .node-visual {
             width: 24px; height: 24px;
             background:
                 radial-gradient(circle at 65% 35%, rgba(74, 222, 128, 0.85) 0 26%, transparent 28%),
@@ -254,24 +326,108 @@
             box-shadow: 0 0 16px rgba(59, 130, 246, 0.7);
         }
 
-        .p-mars { top: 85%; left: 85%; }
-        .p-mars .planet-body { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #fdba74, #ea580c 65%, #7c2d12); box-shadow: 0 0 14px rgba(234, 88, 12, 0.6); }
+        .n-projects { top: 85%; left: 85%; }
+        .n-projects .node-visual { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #fdba74, #ea580c 65%, #7c2d12); box-shadow: 0 0 14px rgba(234, 88, 12, 0.6); }
 
-        .p-jupiter { top: 18%; left: 16%; }
-        .p-jupiter .planet-body {
+        .n-talks { top: 18%; left: 16%; }
+        .n-talks .node-visual {
             width: 32px; height: 32px;
             background: repeating-linear-gradient(-12deg, #fde68a 0px, #fde68a 5px, #d97706 5px, #d97706 10px, #fef3c7 10px, #fef3c7 14px, #92400e 14px, #92400e 19px);
             box-shadow: 0 0 18px rgba(217, 119, 6, 0.55);
         }
 
-        .p-saturn { top: 50%; left: 100%; }
-        .p-saturn .planet-body { width: 28px; height: 28px; background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04 70%, #713f12); box-shadow: 0 0 16px rgba(202, 138, 4, 0.55); }
-        .p-saturn .planet-body::after { content: ""; position: absolute; width: 48px; height: 14px; border: 2.5px solid rgba(253, 224, 71, 0.75); border-radius: 50%; transform: rotate(-22deg); pointer-events: none; top: 7px; left: -10px; }
+        .n-blog { top: 50%; left: 100%; }
+        .n-blog .node-visual { width: 28px; height: 28px; background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04 70%, #713f12); box-shadow: 0 0 16px rgba(202, 138, 4, 0.55); }
+        .n-blog .node-visual::after { content: ""; position: absolute; width: 48px; height: 14px; border: 2.5px solid rgba(253, 224, 71, 0.75); border-radius: 50%; transform: rotate(-22deg); pointer-events: none; top: 7px; left: -10px; }
 
-        .p-uranus { top: 93%; left: 30%; }
-        .p-uranus .planet-body { width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 65%, #0e7490); box-shadow: 0 0 16px rgba(34, 211, 238, 0.65); }
-        .p-uranus .planet-body::after { content: ""; position: absolute; width: 34px; height: 9px; border: 1.5px solid rgba(165, 243, 252, 0.55); border-radius: 50%; transform: rotate(65deg); pointer-events: none; top: 7px; left: -5px; }
+        .n-outreach { top: 93%; left: 30%; }
+        .n-outreach .node-visual { width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 65%, #0e7490); box-shadow: 0 0 16px rgba(34, 211, 238, 0.65); }
+        .n-outreach .node-visual::after { content: ""; position: absolute; width: 34px; height: 9px; border: 1.5px solid rgba(165, 243, 252, 0.55); border-radius: 50%; transform: rotate(65deg); pointer-events: none; top: 7px; left: -5px; }
 
+        /* Açık Mod: Kara Delik Çevresinde Dönen Işın Parçaları */
+        body.light-theme .node-visual {
+            width: 44px;
+            height: 8px;
+            border-radius: 999px;
+            margin-bottom: 7px;
+        }
+
+        body.light-theme .node-visual::after {
+            content: "";
+            position: absolute;
+            right: -3px;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            width: 8px;
+            height: 8px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 10px rgba(217, 119, 6, 0.85);
+        }
+
+        body.light-theme .n-about .node-visual {
+            background: linear-gradient(90deg, rgba(217, 119, 6, 0.08), #f59e0b 50%, #fef08a 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+        }
+        body.light-theme .n-cv .node-visual {
+            background: linear-gradient(90deg, rgba(2, 132, 199, 0.08), #0284c7 50%, #7dd3fc 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(2, 132, 199, 0.45);
+        }
+        body.light-theme .n-publications .node-visual {
+            background: linear-gradient(90deg, rgba(5, 150, 105, 0.08), #059669 50%, #6ee7b7 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(5, 150, 105, 0.45);
+        }
+        body.light-theme .n-projects .node-visual {
+            background: linear-gradient(90deg, rgba(234, 88, 12, 0.08), #ea580c 50%, #fdba74 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(234, 88, 12, 0.45);
+        }
+        body.light-theme .n-talks .node-visual {
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.08), #7c3aed 50%, #c4b5fd 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(124, 58, 237, 0.45);
+        }
+        body.light-theme .n-blog .node-visual {
+            background: linear-gradient(90deg, rgba(219, 39, 119, 0.08), #db2777 50%, #f9a8d4 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(219, 39, 119, 0.45);
+        }
+        body.light-theme .n-outreach .node-visual {
+            background: linear-gradient(90deg, rgba(8, 145, 178, 0.08), #0891b2 50%, #67e8f9 85%, #ffffff 100%);
+            box-shadow: 0 0 14px rgba(8, 145, 178, 0.45);
+        }
+
+        /* Etiketler */
+        .node-label {
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: rgba(6, 10, 20, 0.88);
+            color: #f1f5f9;
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+
+        body.light-theme .node-label {
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--text-light);
+            border-color: rgba(15, 23, 42, 0.14);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .orbit-node:hover .node-label {
+            background: #ffffff;
+            color: #05070e;
+            font-weight: 600;
+        }
+
+        body.light-theme .orbit-node:hover .node-label {
+            background: var(--text-light);
+            color: #ffffff;
+        }
+
+        /* Arama Sonuç Kutusu */
         .search-results {
             position: absolute;
             top: 202px;
@@ -286,8 +442,17 @@
             z-index: 40;
         }
 
+        body.light-theme .search-results {
+            background: rgba(255, 255, 255, 0.97);
+            border-color: rgba(217, 119, 6, 0.45);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+        }
+
         .search-results a { color: #e2e8f0; text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
         .search-results a:hover { background: rgba(255, 183, 3, 0.18); color: var(--accent-gold); }
+
+        body.light-theme .search-results a { color: var(--text-light); }
+        body.light-theme .search-results a:hover { background: rgba(217, 119, 6, 0.14); color: var(--accent-amber); }
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
@@ -296,8 +461,9 @@
         @keyframes driftDown { from { transform: translateY(0px); } to { transform: translateY(600px); } }
         @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 
+        /* Tablet & Mobil Uyum */
         @media (max-width: 1024px) {
-            .solar-system {
+            .cosmos-stage {
                 transform: scale(0.66);
                 margin: -140px 0;
             }
@@ -306,40 +472,46 @@
         @media (max-width: 720px) {
             body {
                 justify-content: flex-start;
-                padding-top: 118px;
+                padding-top: 126px;
                 padding-bottom: 40px;
             }
             header {
                 top: 16px;
                 left: 16px;
                 transform: none;
-                width: calc(100% - 118px);
+                width: calc(100% - 32px);
                 text-align: left;
             }
             header h1 {
                 font-size: 1.02rem;
-                letter-spacing: 1.4px;
+                letter-spacing: 1.3px;
             }
             header p {
                 font-size: 0.72rem;
-                letter-spacing: 0.6px;
+                letter-spacing: 0.5px;
             }
-            .lang-switcher {
-                top: 16px;
+            .top-controls {
+                top: 66px;
                 right: 16px;
+                left: 16px;
+                justify-content: flex-end;
             }
-            .solar-system {
+            .cosmos-stage {
                 transform: scale(0.39);
                 margin: -275px 0;
             }
-            .planet-label {
-                font-size: 1.15rem;
+            body.light-theme .node-visual {
+                width: 56px;
+                height: 10px;
+            }
+            .node-label {
+                font-size: 1.12rem;
                 padding: 4px 12px;
             }
         }
 
         @media (max-width: 400px) {
-            .solar-system {
+            .cosmos-stage {
                 transform: scale(0.35);
                 margin: -295px 0;
             }
@@ -350,18 +522,24 @@
     <div class="stars"></div>
     <div class="stars-slow"></div>
 
-    <div class="lang-switcher" aria-label="Language Switcher">
-        <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
-        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-    </div>
-
     <header>
         <h1>Akif Yusuf Eken</h1>
         <p data-tr="Astronomi &amp; Uzay Bilimleri" data-en="Astronomy &amp; Space Sciences">Astronomi &amp; Uzay Bilimleri</p>
     </header>
 
-    <main class="solar-system">
-        <div class="sun">
+    <div class="top-controls">
+        <div class="pill-group" aria-label="Theme Switcher">
+            <button type="button" class="pill-btn active" data-set-theme="dark" data-tr="Koyu" data-en="Dark">Koyu</button>
+            <button type="button" class="pill-btn" data-set-theme="light" data-tr="Açık" data-en="Light">Açık</button>
+        </div>
+        <div class="pill-group" aria-label="Language Switcher">
+            <button type="button" class="pill-btn" data-set-lang="tr">TR</button>
+            <button type="button" class="pill-btn" data-set-lang="en">EN</button>
+        </div>
+    </div>
+
+    <main class="cosmos-stage">
+        <div class="core-body">
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -373,64 +551,64 @@
         </div>
 
         <div class="orbit orbit-1">
-            <a href="./about/" class="planet p-mercury">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span>
+            <a href="./about/" class="orbit-node n-about">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-2">
-            <a href="./cv/" class="planet p-venus">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span>
+            <a href="./cv/" class="orbit-node n-cv">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-3">
-            <a href="./publications/" class="planet p-earth">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span>
+            <a href="./publications/" class="orbit-node n-publications">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-4">
-            <a href="./projects/" class="planet p-mars">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Projeler" data-en="Projects">Projeler</span>
+            <a href="./projects/" class="orbit-node n-projects">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Projeler" data-en="Projects">Projeler</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-5">
-            <a href="./talks/" class="planet p-jupiter">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span>
+            <a href="./talks/" class="orbit-node n-talks">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-6">
-            <a href="./blog/" class="planet p-saturn">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Blog" data-en="Blog">Blog</span>
+            <a href="./blog/" class="orbit-node n-blog">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Blog" data-en="Blog">Blog</span>
                 </div>
             </a>
         </div>
 
         <div class="orbit orbit-7">
-            <a href="./outreach/" class="planet p-uranus">
-                <div class="planet-counter">
-                    <div class="planet-body"></div>
-                    <span class="planet-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span>
+            <a href="./outreach/" class="orbit-node n-outreach">
+                <div class="node-counter">
+                    <div class="node-visual"></div>
+                    <span class="node-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span>
                 </div>
             </a>
         </div>
@@ -438,18 +616,24 @@
 
     <script>
         const siteIndex = [
-            { tr: "Merkür · Hakkımda", en: "Mercury · About Me", url: "./about/", keywords: "hakkımda about merkür mercury astronomi astronomy" },
-            { tr: "Venüs · Özgeçmiş (CV)", en: "Venus · CV", url: "./cv/", keywords: "cv özgeçmiş resume venüs venus" },
-            { tr: "Dünya · Yayınlar & Makaleler", en: "Earth · Publications", url: "./publications/", keywords: "yayın makale publications paper iac qubo dünya earth" },
-            { tr: "Mars · Projeler", en: "Mars · Projects", url: "./projects/", keywords: "proje projects rover mars" },
-            { tr: "Jüpiter · Konuşmalar", en: "Jupiter · Talks", url: "./talks/", keywords: "konuşma sunum talks mawrth vallis uak jüpiter jupiter" },
-            { tr: "Satürn · Blog", en: "Saturn · Blog", url: "./blog/", keywords: "blog yazı yörüngedeki kitaplar satürn saturn" },
-            { tr: "Uranüs · Bilim İletişimi", en: "Uranus · Outreach", url: "./outreach/", keywords: "bilim iletişimi outreach gözlem uranüs uranus" }
+            { darkTr: "Merkür · Hakkımda", darkEn: "Mercury · About Me", lightTr: "Işın I · Hakkımda", lightEn: "Ray I · About Me", url: "./about/", keywords: "hakkımda about merkür mercury ışın astronomi astronomy" },
+            { darkTr: "Venüs · Özgeçmiş (CV)", darkEn: "Venus · CV", lightTr: "Işın II · Özgeçmiş (CV)", lightEn: "Ray II · CV", url: "./cv/", keywords: "cv özgeçmiş resume venüs venus" },
+            { darkTr: "Dünya · Yayınlar & Makaleler", darkEn: "Earth · Publications", lightTr: "Işın III · Yayınlar & Makaleler", lightEn: "Ray III · Publications", url: "./publications/", keywords: "yayın makale publications paper iac qubo dünya earth" },
+            { darkTr: "Mars · Projeler", darkEn: "Mars · Projects", lightTr: "Işın IV · Projeler", lightEn: "Ray IV · Projects", url: "./projects/", keywords: "proje projects rover mars" },
+            { darkTr: "Jüpiter · Konuşmalar", darkEn: "Jupiter · Talks", lightTr: "Işın V · Konuşmalar", lightEn: "Ray V · Talks", url: "./talks/", keywords: "konuşma sunum talks mawrth vallis uak jüpiter jupiter" },
+            { darkTr: "Satürn · Blog", darkEn: "Saturn · Blog", lightTr: "Işın VI · Blog", lightEn: "Ray VI · Blog", url: "./blog/", keywords: "blog yazı yörüngedeki kitaplar satürn saturn" },
+            { darkTr: "Uranüs · Bilim İletişimi", darkEn: "Uranus · Outreach", lightTr: "Işın VII · Bilim İletişimi", lightEn: "Ray VII · Outreach", url: "./outreach/", keywords: "bilim iletişimi outreach gözlem uranüs uranus" }
         ];
 
+        const sunFavicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23fffbe6'/%3E%3Cstop offset='55%25' stop-color='%23ffb703'/%3E%3Cstop offset='100%25' stop-color='%23e85d04'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='22' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='29' fill='none' stroke='%23ffb703' stroke-opacity='0.45' stroke-width='2' stroke-dasharray='6 6'/%3E%3C/svg%3E";
+        const bhFavicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='20' fill='%230b0f19'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d97706' stroke-width='2.5' stroke-dasharray='10 6'/%3E%3C/svg%3E";
+
         let currentLang = localStorage.getItem('siteLang') || 'tr';
+        let currentTheme = localStorage.getItem('siteTheme') || 'dark';
+
         const searchInput = document.getElementById('siteSearch');
         const resultsBox = document.getElementById('searchResults');
+        const faviconEl = document.getElementById('dynamicFavicon');
 
         function applyLanguage(lang) {
             currentLang = lang;
@@ -459,16 +643,32 @@
                 el.innerHTML = el.getAttribute(`data-${lang}`);
             });
             searchInput.placeholder = searchInput.getAttribute(`data-ph-${lang}`);
-            document.querySelectorAll('.lang-btn').forEach(btn => {
+            document.querySelectorAll('[data-set-lang]').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
             });
         }
 
-        document.querySelectorAll('.lang-btn').forEach(btn => {
+        function applyTheme(theme) {
+            currentTheme = theme;
+            localStorage.setItem('siteTheme', theme);
+            const isLight = theme === 'light';
+            document.body.classList.toggle('light-theme', isLight);
+            faviconEl.href = isLight ? bhFavicon : sunFavicon;
+            document.querySelectorAll('[data-set-theme]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-set-theme') === theme);
+            });
+        }
+
+        document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
         });
 
+        document.querySelectorAll('[data-set-theme]').forEach(btn => {
+            btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-set-theme')));
+        });
+
         applyLanguage(currentLang);
+        applyTheme(currentTheme);
 
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase().trim();
@@ -477,16 +677,19 @@
                 resultsBox.style.display = 'none';
                 return;
             }
+            const labelKey = `${currentTheme}${currentLang === 'tr' ? 'Tr' : 'En'}`;
             const matches = siteIndex.filter(item =>
-                item.tr.toLowerCase().includes(query) ||
-                item.en.toLowerCase().includes(query) ||
+                item.darkTr.toLowerCase().includes(query) ||
+                item.darkEn.toLowerCase().includes(query) ||
+                item.lightTr.toLowerCase().includes(query) ||
+                item.lightEn.toLowerCase().includes(query) ||
                 item.keywords.toLowerCase().includes(query)
             );
             if (matches.length > 0) {
                 matches.forEach(match => {
                     const link = document.createElement('a');
                     link.href = match.url;
-                    link.textContent = match[currentLang];
+                    link.textContent = match[labelKey];
                     resultsBox.appendChild(link);
                 });
             } else {
@@ -499,7 +702,7 @@
         });
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.sun')) {
+            if (!e.target.closest('.core-body')) {
                 resultsBox.style.display = 'none';
             }
         });
