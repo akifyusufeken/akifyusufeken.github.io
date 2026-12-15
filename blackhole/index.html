@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kara Delik | Akif Yusuf Eken</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%2305070e'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23d97706' stroke-width='3'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='18' fill='%23090b10'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23c26d1f' stroke-width='3'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-top: #f8fafc;
-            --bg-mid: #eef2ff;
-            --bg-bottom: #e2e8f0;
-            --ring-line: rgba(15, 23, 42, 0.13);
-            --text-main: #0f172a;
-            --text-muted: #475569;
-            --accent-amber: #d97706;
+            --bg-sand-light: #f2ece0;
+            --bg-sand-mid: #e8dfd0;
+            --bg-sand-edge: #dcd1be;
+            --ring-line: rgba(41, 37, 36, 0.14);
+            --text-ink: #1c1917;
+            --text-stone: #57534e;
+            --accent-rust: #c2591b;
+            --surface-soft: rgba(250, 246, 238, 0.88);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background: radial-gradient(circle at 50% 45%, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-bottom) 100%);
-            color: var(--text-main);
+            background: radial-gradient(circle at 50% 45%, var(--bg-sand-light) 0%, var(--bg-sand-mid) 58%, var(--bg-sand-edge) 100%);
+            color: var(--text-ink);
             font-family: 'Space Grotesk', sans-serif;
             min-height: 100dvh;
             width: 100%;
@@ -35,18 +36,18 @@
             animation: pageFadeIn 0.6s ease-out;
         }
 
-        .photon-field {
+        .warm-dust {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             background-image:
-                radial-gradient(2px 2px at 14% 22%, rgba(217, 119, 6, 0.35), transparent),
-                radial-gradient(2px 2px at 84% 26%, rgba(2, 132, 199, 0.3), transparent),
-                radial-gradient(1.5px 1.5px at 28% 80%, rgba(15, 23, 42, 0.18), transparent),
-                radial-gradient(2px 2px at 76% 84%, rgba(217, 119, 6, 0.28), transparent);
-            background-size: 480px 480px;
-            animation: fieldDrift 85s linear infinite;
+                radial-gradient(2px 2px at 16% 24%, rgba(194, 89, 27, 0.22), transparent),
+                radial-gradient(2px 2px at 82% 22%, rgba(29, 78, 216, 0.18), transparent),
+                radial-gradient(1.5px 1.5px at 30% 78%, rgba(28, 25, 23, 0.16), transparent),
+                radial-gradient(2px 2px at 74% 82%, rgba(180, 110, 30, 0.22), transparent);
+            background-size: 520px 520px;
+            animation: dustDrift 90s linear infinite;
         }
 
         .top-controls {
@@ -62,19 +63,19 @@
         .pill-group {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid rgba(15, 23, 42, 0.14);
+            background: var(--surface-soft);
+            border: 1px solid rgba(28, 25, 23, 0.16);
             border-radius: 999px;
             padding: 3px;
             backdrop-filter: blur(10px);
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06);
         }
 
         .pill-btn, .pill-link {
             text-decoration: none;
             background: transparent;
             border: none;
-            color: var(--text-muted);
+            color: var(--text-stone);
             font-family: inherit;
             font-size: 0.76rem;
             font-weight: 600;
@@ -87,8 +88,13 @@
         }
 
         .pill-btn.active, .pill-link.active {
-            background: var(--text-main);
-            color: #ffffff;
+            background: var(--text-ink);
+            color: #f2ece0;
+        }
+
+        .pill-link:hover:not(.active),
+        .pill-btn:hover:not(.active) {
+            color: var(--text-ink);
         }
 
         header {
@@ -108,12 +114,12 @@
             font-weight: 700;
             letter-spacing: 2.2px;
             text-transform: uppercase;
-            color: var(--text-main);
+            color: var(--text-ink);
         }
 
         header p {
             font-size: 0.82rem;
-            color: var(--text-muted);
+            color: var(--text-stone);
             margin-top: 3px;
             letter-spacing: 1px;
         }
@@ -130,41 +136,69 @@
             transform-origin: center center;
         }
 
-        /* Eğimli Yığılma Diski (Akış Hissi) */
-        .accretion-disk {
+        /* Dikey Foton Halesi (Gravitational Lensing Halo) */
+        .lensing-halo {
             position: absolute;
-            width: 290px;
-            height: 96px;
+            width: 224px;
+            height: 236px;
             border-radius: 50%;
-            transform: rotate(-18deg);
-            background: conic-gradient(
-                from 0deg,
-                rgba(217, 119, 6, 0.05),
-                rgba(245, 158, 11, 0.55),
-                rgba(254, 240, 138, 0.85),
-                rgba(2, 132, 199, 0.45),
-                rgba(217, 119, 6, 0.05)
+            background: radial-gradient(
+                ellipse at center,
+                transparent 62%,
+                rgba(251, 191, 36, 0.28) 72%,
+                rgba(234, 88, 12, 0.48) 80%,
+                rgba(120, 53, 15, 0.14) 90%,
+                transparent 100%
             );
-            -webkit-mask: radial-gradient(ellipse at center, transparent 46%, #000 54%, #000 78%, transparent 95%);
-            mask: radial-gradient(ellipse at center, transparent 46%, #000 54%, #000 78%, transparent 95%);
-            filter: blur(1px);
-            z-index: 15;
+            filter: blur(2px);
+            z-index: 16;
             pointer-events: none;
-            animation: diskSpin 18s linear infinite;
         }
 
-        /* Merkez Kara Delik (Olay Ufku + Foton Halkası) */
+        /* Eğimli Yığılma Diski (Accretion Disk) */
+        .accretion-disk {
+            position: absolute;
+            width: 330px;
+            height: 92px;
+            border-radius: 50%;
+            transform: rotate(-16deg);
+            background: conic-gradient(
+                from 40deg,
+                rgba(124, 45, 18, 0.12),
+                rgba(234, 88, 12, 0.65),
+                rgba(253, 224, 71, 0.92),
+                rgba(255, 251, 235, 0.85),
+                rgba(217, 119, 6, 0.55),
+                rgba(124, 45, 18, 0.12)
+            );
+            -webkit-mask: radial-gradient(ellipse at center, transparent 47%, #000 56%, #000 82%, transparent 98%);
+            mask: radial-gradient(ellipse at center, transparent 47%, #000 56%, #000 82%, transparent 98%);
+            filter: blur(0.6px);
+            z-index: 18;
+            pointer-events: none;
+            animation: diskRotate 16s linear infinite;
+        }
+
+        /* Merkez Kara Delik: Olay Ufku + Parlak Foton Kenarı */
         .black-hole {
             position: relative;
             z-index: 20;
-            width: 188px;
-            height: 188px;
+            width: 184px;
+            height: 184px;
             border-radius: 50%;
-            background: radial-gradient(circle at 50% 50%, #030408 0%, #060913 72%, #111827 88%, #f59e0b 95%, #fef08a 98%, rgba(2, 132, 199, 0.4) 100%);
+            background: radial-gradient(
+                circle at 50% 50%,
+                #020305 0%,
+                #05070d 74%,
+                #18181b 88%,
+                #d97706 94%,
+                #fef08a 97.5%,
+                rgba(194, 89, 27, 0.25) 100%
+            );
             box-shadow:
-                0 0 0 4px rgba(255, 255, 255, 0.85),
-                0 0 0 8px rgba(217, 119, 6, 0.35),
-                0 18px 46px rgba(15, 23, 42, 0.32);
+                0 0 0 4px rgba(242, 236, 224, 0.85),
+                0 0 28px rgba(217, 119, 6, 0.42),
+                0 18px 44px rgba(28, 25, 23, 0.34);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -179,8 +213,8 @@
             display: flex;
             align-items: center;
             width: 100%;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.34);
+            background: rgba(24, 24, 27, 0.72);
+            border: 1px solid rgba(254, 240, 138, 0.38);
             border-radius: 20px;
             padding: 7px 12px;
             backdrop-filter: blur(6px);
@@ -191,12 +225,12 @@
             background: transparent;
             border: none;
             outline: none;
-            color: #ffffff;
+            color: #fafaf9;
             font-family: inherit;
             font-size: 0.84rem;
         }
 
-        .search-box input::placeholder { color: #e2e8f0; }
+        .search-box input::placeholder { color: #e7e5e4; }
         .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
 
         .orbit {
@@ -206,12 +240,13 @@
             pointer-events: none;
         }
 
+        /* Tüm halkalar aynı yönde (saat yönünde) döner; ışın başı ilerleme yönündedir */
         .orbit-1 { width: 270px; height: 270px; animation: spin 26s linear infinite; }
-        .orbit-2 { width: 365px; height: 365px; animation: spin-reverse 36s linear infinite; }
+        .orbit-2 { width: 365px; height: 365px; animation: spin 36s linear infinite; }
         .orbit-3 { width: 465px; height: 465px; animation: spin 46s linear infinite; }
-        .orbit-4 { width: 565px; height: 565px; animation: spin-reverse 58s linear infinite; }
+        .orbit-4 { width: 565px; height: 565px; animation: spin 58s linear infinite; }
         .orbit-5 { width: 675px; height: 675px; animation: spin 72s linear infinite; }
-        .orbit-6 { width: 785px; height: 785px; animation: spin-reverse 88s linear infinite; }
+        .orbit-6 { width: 785px; height: 785px; animation: spin 88s linear infinite; }
         .orbit-7 { width: 890px; height: 890px; animation: spin 105s linear infinite; }
 
         .blackhole-stage:has(.ray-node:hover) .orbit,
@@ -224,33 +259,51 @@
             position: absolute;
             pointer-events: auto;
             text-decoration: none;
-            color: var(--text-main);
+            color: var(--text-ink);
             transform: translate(-50%, -50%);
             z-index: 10;
         }
 
         .ray-node:hover { z-index: 30; }
-        .node-counter { display: flex; flex-direction: column; align-items: center; }
 
-        /* Etiketler yörünge döndükçe dik/düz kalsın */
+        .node-counter {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Etiket yazısı her zaman yatay ve okunabilir kalsın */
         .orbit-1 .node-counter { animation: spin-reverse 26s linear infinite; }
-        .orbit-2 .node-counter { animation: spin 36s linear infinite; }
+        .orbit-2 .node-counter { animation: spin-reverse 36s linear infinite; }
         .orbit-3 .node-counter { animation: spin-reverse 46s linear infinite; }
-        .orbit-4 .node-counter { animation: spin 58s linear infinite; }
+        .orbit-4 .node-counter { animation: spin-reverse 58s linear infinite; }
         .orbit-5 .node-counter { animation: spin-reverse 72s linear infinite; }
-        .orbit-6 .node-counter { animation: spin 88s linear infinite; }
+        .orbit-6 .node-counter { animation: spin-reverse 88s linear infinite; }
         .orbit-7 .node-counter { animation: spin-reverse 105s linear infinite; }
 
-        /* Işın Parçaları: dönme yönüne göre teğet hizalanır */
+        /*
+         * Işın Parçası Yön Mantığı:
+         * Halka saat yönünde (0 -> 360deg) dönerken, içindeki .node-counter ters yönde (-360deg) döner.
+         * .beam-shard elemanı saat yönünde (+360deg) dönerek teğet doğrultuyu korur ve
+         * sağdaki parlak ucu (100% gradyan + nokta) hareket yönünün önünde ilerler.
+         */
         .beam-shard {
             position: relative;
-            width: 52px;
+            width: 58px;
             height: 7px;
             border-radius: 999px;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             transform-origin: center center;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: spin 26s linear infinite;
+            transition: filter 0.25s ease, box-shadow 0.25s ease;
         }
+
+        .orbit-2 .beam-shard { animation-duration: 36s; }
+        .orbit-3 .beam-shard { animation-duration: 46s; }
+        .orbit-4 .beam-shard { animation-duration: 58s; }
+        .orbit-5 .beam-shard { animation-duration: 72s; }
+        .orbit-6 .beam-shard { animation-duration: 88s; }
+        .orbit-7 .beam-shard { animation-duration: 105s; }
 
         .beam-shard::after {
             content: "";
@@ -258,90 +311,80 @@
             right: -3px;
             top: 50%;
             transform: translateY(-50%);
-            width: 8px;
-            height: 8px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
-            background: #ffffff;
-            box-shadow: 0 0 10px rgba(217, 119, 6, 0.9);
+            background: #fffbeb;
+            box-shadow: 0 0 10px rgba(194, 89, 27, 0.85);
         }
-
-        /* Saat yönünde dönen halkalarda (1,3,5,7) teğet çizgi yatay eksene göre hizalanır */
-        .orbit-1 .beam-shard { animation: spin-reverse 26s linear infinite; }
-        .orbit-3 .beam-shard { animation: spin-reverse 46s linear infinite; }
-        .orbit-5 .beam-shard { animation: spin-reverse 72s linear infinite; }
-        .orbit-7 .beam-shard { animation: spin-reverse 105s linear infinite; }
-
-        /* Ters yönde dönen halkalarda (2,4,6) teğet çizgi ters yönde döner */
-        .orbit-2 .beam-shard { animation: spin 36s linear infinite; }
-        .orbit-4 .beam-shard { animation: spin 58s linear infinite; }
-        .orbit-6 .beam-shard { animation: spin 88s linear infinite; }
 
         .ray-node:hover .beam-shard {
-            filter: brightness(1.15);
-            box-shadow: 0 0 18px rgba(217, 119, 6, 0.75);
+            filter: brightness(1.18);
+            box-shadow: 0 0 18px rgba(194, 89, 27, 0.75);
         }
 
+        /* Açık zeminde net seçilen sıcak/doğal ışın gradyanları */
         .n-about { top: 0%; left: 50%; }
-        .n-about .beam-shard { background: linear-gradient(90deg, rgba(217, 119, 6, 0.06), #f59e0b 55%, #fef08a 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(245, 158, 11, 0.45); }
+        .n-about .beam-shard { background: linear-gradient(90deg, rgba(180, 83, 9, 0.04), #d97706 55%, #fbbf24 88%, #fffbeb 100%); box-shadow: 0 0 12px rgba(217, 119, 6, 0.45); }
 
         .n-cv { top: 85%; left: 15%; }
-        .n-cv .beam-shard { background: linear-gradient(90deg, rgba(2, 132, 199, 0.06), #0284c7 55%, #7dd3fc 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(2, 132, 199, 0.45); }
+        .n-cv .beam-shard { background: linear-gradient(90deg, rgba(3, 105, 161, 0.04), #0284c7 55%, #38bdf8 88%, #f0f9ff 100%); box-shadow: 0 0 12px rgba(2, 132, 199, 0.4); }
 
         .n-publications { top: 15%; left: 85%; }
-        .n-publications .beam-shard { background: linear-gradient(90deg, rgba(5, 150, 105, 0.06), #059669 55%, #6ee7b7 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(5, 150, 105, 0.45); }
+        .n-publications .beam-shard { background: linear-gradient(90deg, rgba(4, 120, 87, 0.04), #059669 55%, #34d399 88%, #ecfdf5 100%); box-shadow: 0 0 12px rgba(5, 150, 105, 0.4); }
 
         .n-projects { top: 85%; left: 85%; }
-        .n-projects .beam-shard { background: linear-gradient(90deg, rgba(234, 88, 12, 0.06), #ea580c 55%, #fdba74 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(234, 88, 12, 0.45); }
+        .n-projects .beam-shard { background: linear-gradient(90deg, rgba(194, 65, 12, 0.04), #ea580c 55%, #fb923c 88%, #fff7ed 100%); box-shadow: 0 0 12px rgba(234, 88, 12, 0.42); }
 
         .n-talks { top: 18%; left: 16%; }
-        .n-talks .beam-shard { background: linear-gradient(90deg, rgba(124, 58, 237, 0.06), #7c3aed 55%, #c4b5fd 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(124, 58, 237, 0.45); }
+        .n-talks .beam-shard { background: linear-gradient(90deg, rgba(109, 40, 217, 0.04), #7c3aed 55%, #a78bfa 88%, #f5f3ff 100%); box-shadow: 0 0 12px rgba(124, 58, 237, 0.4); }
 
         .n-blog { top: 50%; left: 100%; }
-        .n-blog .beam-shard { background: linear-gradient(90deg, rgba(219, 39, 119, 0.06), #db2777 55%, #f9a8d4 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(219, 39, 119, 0.45); }
+        .n-blog .beam-shard { background: linear-gradient(90deg, rgba(190, 24, 93, 0.04), #db2777 55%, #f472b6 88%, #fdf2f8 100%); box-shadow: 0 0 12px rgba(219, 39, 119, 0.4); }
 
         .n-outreach { top: 93%; left: 30%; }
-        .n-outreach .beam-shard { background: linear-gradient(90deg, rgba(8, 145, 178, 0.06), #0891b2 55%, #67e8f9 88%, #ffffff 100%); box-shadow: 0 0 12px rgba(8, 145, 178, 0.45); }
+        .n-outreach .beam-shard { background: linear-gradient(90deg, rgba(14, 116, 144, 0.04), #0891b2 55%, #22d3ee 88%, #ecfeff 100%); box-shadow: 0 0 12px rgba(8, 145, 178, 0.4); }
 
         .ray-label {
             font-size: 0.78rem;
             font-weight: 600;
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--text-main);
+            background: var(--surface-soft);
+            color: var(--text-ink);
             padding: 3px 10px;
             border-radius: 999px;
-            border: 1px solid rgba(15, 23, 42, 0.14);
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(28, 25, 23, 0.15);
+            box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
             white-space: nowrap;
             transition: all 0.2s ease;
         }
 
         .ray-node:hover .ray-label {
-            background: var(--text-main);
-            color: #ffffff;
+            background: var(--text-ink);
+            color: #f2ece0;
         }
 
         .search-results {
             position: absolute;
-            top: 204px;
+            top: 202px;
             width: 265px;
-            background: rgba(255, 255, 255, 0.97);
-            border: 1px solid rgba(217, 119, 6, 0.45);
+            background: #faf6ee;
+            border: 1px solid rgba(194, 89, 27, 0.45);
             border-radius: 14px;
             padding: 8px;
             display: none;
             flex-direction: column;
             gap: 5px;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+            box-shadow: 0 14px 32px rgba(28, 25, 23, 0.16);
             z-index: 40;
         }
 
-        .search-results a { color: var(--text-main); text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
-        .search-results a:hover { background: rgba(217, 119, 6, 0.14); color: var(--accent-amber); }
+        .search-results a { color: var(--text-ink); text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
+        .search-results a:hover { background: rgba(194, 89, 27, 0.14); color: var(--accent-rust); }
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes diskSpin { from { transform: rotate(-18deg) scale(1); } to { transform: rotate(342deg) scale(1); } }
-        @keyframes fieldDrift { from { transform: translateY(0px); } to { transform: translateY(-480px); } }
+        @keyframes diskRotate { from { transform: rotate(-16deg); } to { transform: rotate(344deg); } }
+        @keyframes dustDrift { from { transform: translateY(0px); } to { transform: translateY(-520px); } }
         @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 
         @media (max-width: 1024px) {
@@ -383,7 +426,7 @@
                 margin: -275px 0;
             }
             .beam-shard {
-                width: 64px;
+                width: 68px;
                 height: 9px;
             }
             .ray-label {
@@ -401,7 +444,7 @@
     </style>
 </head>
 <body>
-    <div class="photon-field"></div>
+    <div class="warm-dust"></div>
 
     <header>
         <h1>Akif Yusuf Eken</h1>
@@ -420,6 +463,7 @@
     </div>
 
     <main class="blackhole-stage">
+        <div class="lensing-halo"></div>
         <div class="accretion-disk"></div>
 
         <div class="black-hole">
@@ -552,7 +596,7 @@
                 });
             } else {
                 const noResult = document.createElement('div');
-                noResult.style.cssText = 'color:#64748b; font-size:0.8rem; padding:6px 10px;';
+                noResult.style.cssText = 'color:#57534e; font-size:0.8rem; padding:6px 10px;';
                 noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.';
                 resultsBox.appendChild(noResult);
             }
