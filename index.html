@@ -34,7 +34,6 @@
             animation: pageFadeIn 0.65s ease-out;
         }
 
-        /* Arka Plan Yıldızları */
         .stars, .stars-slow {
             position: fixed;
             inset: 0;
@@ -63,7 +62,6 @@
             animation: driftDown 130s linear infinite;
         }
 
-        /* Sağ Üst Kontroller (Güneş / Kara Delik + TR / EN) */
         .top-controls {
             position: fixed;
             top: 20px;
@@ -77,7 +75,7 @@
         .pill-group {
             display: flex;
             align-items: center;
-            background: rgba(10, 15, 30, 0.85);
+            background: rgba(10, 15, 30, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.18);
             border-radius: 999px;
             padding: 3px;
@@ -110,7 +108,6 @@
             color: #ffffff;
         }
 
-        /* Üst Başlık */
         header {
             position: fixed;
             top: 22px;
@@ -138,7 +135,6 @@
             letter-spacing: 1.1px;
         }
 
-        /* Sahne Kapsayıcısı */
         .cosmos-stage {
             position: relative;
             width: 960px;
@@ -151,7 +147,6 @@
             transform-origin: center center;
         }
 
-        /* Merkez Cisim: Güneş */
         .core-body {
             position: relative;
             z-index: 20;
@@ -194,7 +189,6 @@
         .search-box input::placeholder { color: #cbd5e1; }
         .search-box svg { width: 15px; height: 15px; stroke: var(--accent-gold); flex-shrink: 0; margin-left: 6px; }
 
-        /* Yörüngeler */
         .orbit {
             position: absolute;
             border: 1px solid var(--orbit-line-dark);
@@ -235,7 +229,6 @@
         .orbit-6 .node-counter { animation: spin 88s linear infinite; }
         .orbit-7 .node-counter { animation: spin-reverse 105s linear infinite; }
 
-        /* Gezegen Görünümleri */
         .node-visual {
             position: relative;
             border-radius: 50%;
@@ -279,7 +272,6 @@
         .n-outreach .node-visual { width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 65%, #0e7490); box-shadow: 0 0 16px rgba(34, 211, 238, 0.65); }
         .n-outreach .node-visual::after { content: ""; position: absolute; width: 34px; height: 9px; border: 1.5px solid rgba(165, 243, 252, 0.55); border-radius: 50%; transform: rotate(65deg); pointer-events: none; top: 7px; left: -5px; }
 
-        /* Etiketler */
         .node-label {
             font-size: 0.78rem;
             font-weight: 500;
@@ -298,7 +290,6 @@
             font-weight: 600;
         }
 
-        /* Arama Sonuç Kutusu */
         .search-results {
             position: absolute;
             top: 202px;
@@ -323,7 +314,6 @@
         @keyframes driftDown { from { transform: translateY(0px); } to { transform: translateY(600px); } }
         @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 
-        /* Tablet & Mobil Uyum */
         @media (max-width: 1024px) {
             .cosmos-stage {
                 transform: scale(0.66);
