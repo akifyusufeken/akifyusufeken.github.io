@@ -11,11 +11,11 @@
             --bg-sand-light: #f2ece0;
             --bg-sand-mid: #e8dfd0;
             --bg-sand-edge: #dcd1be;
-            --ring-line: rgba(41, 37, 36, 0.14);
+            --arm-line: rgba(28, 25, 23, 0.16);
             --text-ink: #1c1917;
             --text-stone: #57534e;
             --accent-rust: #c2591b;
-            --surface-soft: rgba(250, 246, 238, 0.88);
+            --surface-soft: rgba(250, 246, 238, 0.9);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -136,69 +136,26 @@
             transform-origin: center center;
         }
 
-        /* Dikey Foton Halesi (Gravitational Lensing Halo) */
-        .lensing-halo {
-            position: absolute;
-            width: 224px;
-            height: 236px;
-            border-radius: 50%;
-            background: radial-gradient(
-                ellipse at center,
-                transparent 62%,
-                rgba(251, 191, 36, 0.28) 72%,
-                rgba(234, 88, 12, 0.48) 80%,
-                rgba(120, 53, 15, 0.14) 90%,
-                transparent 100%
-            );
-            filter: blur(2px);
-            z-index: 16;
-            pointer-events: none;
-        }
-
-        /* Eğimli Yığılma Diski (Accretion Disk) */
-        .accretion-disk {
-            position: absolute;
-            width: 330px;
-            height: 92px;
-            border-radius: 50%;
-            transform: rotate(-16deg);
-            background: conic-gradient(
-                from 40deg,
-                rgba(124, 45, 18, 0.12),
-                rgba(234, 88, 12, 0.65),
-                rgba(253, 224, 71, 0.92),
-                rgba(255, 251, 235, 0.85),
-                rgba(217, 119, 6, 0.55),
-                rgba(124, 45, 18, 0.12)
-            );
-            -webkit-mask: radial-gradient(ellipse at center, transparent 47%, #000 56%, #000 82%, transparent 98%);
-            mask: radial-gradient(ellipse at center, transparent 47%, #000 56%, #000 82%, transparent 98%);
-            filter: blur(0.6px);
-            z-index: 18;
-            pointer-events: none;
-            animation: diskRotate 16s linear infinite;
-        }
-
-        /* Merkez Kara Delik: Olay Ufku + Parlak Foton Kenarı */
+        /* Merkez Kara Delik */
         .black-hole {
             position: relative;
             z-index: 20;
-            width: 184px;
-            height: 184px;
+            width: 186px;
+            height: 186px;
             border-radius: 50%;
             background: radial-gradient(
                 circle at 50% 50%,
                 #020305 0%,
-                #05070d 74%,
+                #05070d 75%,
                 #18181b 88%,
-                #d97706 94%,
-                #fef08a 97.5%,
-                rgba(194, 89, 27, 0.25) 100%
+                #d97706 94.5%,
+                #fef08a 98%,
+                rgba(194, 89, 27, 0.22) 100%
             );
             box-shadow:
                 0 0 0 4px rgba(242, 236, 224, 0.85),
-                0 0 28px rgba(217, 119, 6, 0.42),
-                0 18px 44px rgba(28, 25, 23, 0.34);
+                0 0 26px rgba(217, 119, 6, 0.36),
+                0 18px 42px rgba(28, 25, 23, 0.32);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -213,7 +170,7 @@
             display: flex;
             align-items: center;
             width: 100%;
-            background: rgba(24, 24, 27, 0.72);
+            background: rgba(24, 24, 27, 0.75);
             border: 1px solid rgba(254, 240, 138, 0.38);
             border-radius: 20px;
             padding: 7px 12px;
@@ -233,23 +190,40 @@
         .search-box input::placeholder { color: #e7e5e4; }
         .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
 
-        .orbit {
+        /* Klasik Kara Delik Kolları (Dairesel Yörünge Değil, Sarmal Kollar) */
+        .bh-arms-svg {
             position: absolute;
-            border: 1px dashed var(--ring-line);
-            border-radius: 50%;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
+            z-index: 4;
         }
 
-        /* Tüm halkalar aynı yönde (saat yönünde) döner; ışın başı ilerleme yönündedir */
-        .orbit-1 { width: 270px; height: 270px; animation: spin 26s linear infinite; }
-        .orbit-2 { width: 365px; height: 365px; animation: spin 36s linear infinite; }
-        .orbit-3 { width: 465px; height: 465px; animation: spin 46s linear infinite; }
-        .orbit-4 { width: 565px; height: 565px; animation: spin 58s linear infinite; }
-        .orbit-5 { width: 675px; height: 675px; animation: spin 72s linear infinite; }
-        .orbit-6 { width: 785px; height: 785px; animation: spin 88s linear infinite; }
-        .orbit-7 { width: 890px; height: 890px; animation: spin 105s linear infinite; }
+        .bh-arm-path {
+            fill: none;
+            stroke: var(--arm-line);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+        }
 
-        .blackhole-stage:has(.ray-node:hover) .orbit,
+        /* Dönen Kol Taşıyıcılar */
+        .arm-track {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: spin 26s linear infinite;
+        }
+
+        .track-1 { width: 270px; height: 270px; animation-duration: 26s; }
+        .track-2 { width: 365px; height: 365px; animation-duration: 36s; }
+        .track-3 { width: 465px; height: 465px; animation-duration: 46s; }
+        .track-4 { width: 565px; height: 565px; animation-duration: 58s; }
+        .track-5 { width: 675px; height: 675px; animation-duration: 72s; }
+        .track-6 { width: 785px; height: 785px; animation-duration: 88s; }
+        .track-7 { width: 890px; height: 890px; animation-duration: 105s; }
+
+        .blackhole-stage:has(.ray-node:hover) .arm-track,
         .blackhole-stage:has(.ray-node:hover) .node-counter,
         .blackhole-stage:has(.ray-node:hover) .beam-shard {
             animation-play-state: paused;
@@ -266,44 +240,42 @@
 
         .ray-node:hover { z-index: 30; }
 
+        /* Etiketler üst üste binmeden yatay kalsın */
         .node-counter {
             display: flex;
             flex-direction: column;
             align-items: center;
+            gap: 6px;
         }
 
-        /* Etiket yazısı her zaman yatay ve okunabilir kalsın */
-        .orbit-1 .node-counter { animation: spin-reverse 26s linear infinite; }
-        .orbit-2 .node-counter { animation: spin-reverse 36s linear infinite; }
-        .orbit-3 .node-counter { animation: spin-reverse 46s linear infinite; }
-        .orbit-4 .node-counter { animation: spin-reverse 58s linear infinite; }
-        .orbit-5 .node-counter { animation: spin-reverse 72s linear infinite; }
-        .orbit-6 .node-counter { animation: spin-reverse 88s linear infinite; }
-        .orbit-7 .node-counter { animation: spin-reverse 105s linear infinite; }
+        .track-1 .node-counter { animation: spin-reverse 26s linear infinite; }
+        .track-2 .node-counter { animation: spin-reverse 36s linear infinite; }
+        .track-3 .node-counter { animation: spin-reverse 46s linear infinite; }
+        .track-4 .node-counter { animation: spin-reverse 58s linear infinite; }
+        .track-5 .node-counter { animation: spin-reverse 72s linear infinite; }
+        .track-6 .node-counter { animation: spin-reverse 88s linear infinite; }
+        .track-7 .node-counter { animation: spin-reverse 105s linear infinite; }
 
         /*
-         * Işın Parçası Yön Mantığı:
-         * Halka saat yönünde (0 -> 360deg) dönerken, içindeki .node-counter ters yönde (-360deg) döner.
-         * .beam-shard elemanı saat yönünde (+360deg) dönerek teğet doğrultuyu korur ve
-         * sağdaki parlak ucu (100% gradyan + nokta) hareket yönünün önünde ilerler.
+         * Işın Parçaları: Tümü Hakkımda (n-about) ile aynı dönüş yönünde (saat yönünde) ilerler.
+         * Sağdaki parlak baş (100% gradyan + nokta) hareket yönünün önünde yer alır.
          */
         .beam-shard {
             position: relative;
             width: 58px;
             height: 7px;
             border-radius: 999px;
-            margin-bottom: 8px;
             transform-origin: center center;
             animation: spin 26s linear infinite;
             transition: filter 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .orbit-2 .beam-shard { animation-duration: 36s; }
-        .orbit-3 .beam-shard { animation-duration: 46s; }
-        .orbit-4 .beam-shard { animation-duration: 58s; }
-        .orbit-5 .beam-shard { animation-duration: 72s; }
-        .orbit-6 .beam-shard { animation-duration: 88s; }
-        .orbit-7 .beam-shard { animation-duration: 105s; }
+        .track-2 .beam-shard { animation-duration: 36s; }
+        .track-3 .beam-shard { animation-duration: 46s; }
+        .track-4 .beam-shard { animation-duration: 58s; }
+        .track-5 .beam-shard { animation-duration: 72s; }
+        .track-6 .beam-shard { animation-duration: 88s; }
+        .track-7 .beam-shard { animation-duration: 105s; }
 
         .beam-shard::after {
             content: "";
@@ -323,7 +295,6 @@
             box-shadow: 0 0 18px rgba(194, 89, 27, 0.75);
         }
 
-        /* Açık zeminde net seçilen sıcak/doğal ışın gradyanları */
         .n-about { top: 0%; left: 50%; }
         .n-about .beam-shard { background: linear-gradient(90deg, rgba(180, 83, 9, 0.04), #d97706 55%, #fbbf24 88%, #fffbeb 100%); box-shadow: 0 0 12px rgba(217, 119, 6, 0.45); }
 
@@ -346,6 +317,7 @@
         .n-outreach .beam-shard { background: linear-gradient(90deg, rgba(14, 116, 144, 0.04), #0891b2 55%, #22d3ee 88%, #ecfeff 100%); box-shadow: 0 0 12px rgba(8, 145, 178, 0.4); }
 
         .ray-label {
+            display: inline-block;
             font-size: 0.78rem;
             font-weight: 600;
             background: var(--surface-soft);
@@ -383,7 +355,6 @@
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes diskRotate { from { transform: rotate(-16deg); } to { transform: rotate(344deg); } }
         @keyframes dustDrift { from { transform: translateY(0px); } to { transform: translateY(-520px); } }
         @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 
@@ -463,8 +434,15 @@
     </div>
 
     <main class="blackhole-stage">
-        <div class="lensing-halo"></div>
-        <div class="accretion-disk"></div>
+        <svg class="bh-arms-svg" viewBox="0 0 960 960" aria-hidden="true">
+            <path class="bh-arm-path" d="M 480 390 C 560 390, 625 435, 625 515" />
+            <path class="bh-arm-path" d="M 390 480 C 390 565, 445 635, 535 645" />
+            <path class="bh-arm-path" d="M 570 480 C 570 395, 515 325, 425 315" />
+            <path class="bh-arm-path" d="M 480 570 C 395 570, 325 515, 315 425" />
+            <path class="bh-arm-path" d="M 615 480 C 615 605, 515 705, 390 705" />
+            <path class="bh-arm-path" d="M 345 480 C 345 355, 445 255, 570 255" />
+            <path class="bh-arm-path" d="M 480 345 C 625 345, 745 455, 745 605" />
+        </svg>
 
         <div class="black-hole">
             <div class="search-box">
@@ -477,7 +455,7 @@
             <div class="search-results" id="searchResults"></div>
         </div>
 
-        <div class="orbit orbit-1">
+        <div class="arm-track track-1">
             <a href="../about/" class="ray-node n-about">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -486,7 +464,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-2">
+        <div class="arm-track track-2">
             <a href="../cv/" class="ray-node n-cv">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -495,7 +473,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-3">
+        <div class="arm-track track-3">
             <a href="../publications/" class="ray-node n-publications">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -504,7 +482,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-4">
+        <div class="arm-track track-4">
             <a href="../projects/" class="ray-node n-projects">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -513,7 +491,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-5">
+        <div class="arm-track track-5">
             <a href="../talks/" class="ray-node n-talks">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -522,7 +500,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-6">
+        <div class="arm-track track-6">
             <a href="../blog/" class="ray-node n-blog">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -531,7 +509,7 @@
             </a>
         </div>
 
-        <div class="orbit orbit-7">
+        <div class="arm-track track-7">
             <a href="../outreach/" class="ray-node n-outreach">
                 <div class="node-counter">
                     <div class="beam-shard"></div>
@@ -543,13 +521,13 @@
 
     <script>
         const siteIndex = [
-            { tr: "Işın I · Hakkımda", en: "Ray I · About Me", url: "../about/", keywords: "hakkımda about astronomi astronomy" },
-            { tr: "Işın II · Özgeçmiş (CV)", en: "Ray II · CV", url: "../cv/", keywords: "cv özgeçmiş resume" },
-            { tr: "Işın III · Yayınlar & Makaleler", en: "Ray III · Publications", url: "../publications/", keywords: "yayın makale publications paper iac qubo" },
-            { tr: "Işın IV · Projeler", en: "Ray IV · Projects", url: "../projects/", keywords: "proje projects" },
-            { tr: "Işın V · Konuşmalar", en: "Ray V · Talks", url: "../talks/", keywords: "konuşma sunum talks mawrth vallis uak" },
-            { tr: "Işın VI · Blog", en: "Ray VI · Blog", url: "../blog/", keywords: "blog yazı yörüngedeki kitaplar" },
-            { tr: "Işın VII · Bilim İletişimi", en: "Ray VII · Outreach", url: "../outreach/", keywords: "bilim iletişimi outreach gözlem" }
+            { tr: "Kol I · Hakkımda", en: "Arm I · About Me", url: "../about/", keywords: "hakkımda about astronomi astronomy" },
+            { tr: "Kol II · Özgeçmiş (CV)", en: "Arm II · CV", url: "../cv/", keywords: "cv özgeçmiş resume" },
+            { tr: "Kol III · Yayınlar & Makaleler", en: "Arm III · Publications", url: "../publications/", keywords: "yayın makale publications paper iac qubo" },
+            { tr: "Kol IV · Projeler", en: "Arm IV · Projects", url: "../projects/", keywords: "proje projects" },
+            { tr: "Kol V · Konuşmalar", en: "Arm V · Talks", url: "../talks/", keywords: "konuşma sunum talks mawrth vallis uak" },
+            { tr: "Kol VI · Blog", en: "Arm VI · Blog", url: "../blog/", keywords: "blog yazı yörüngedeki kitaplar" },
+            { tr: "Kol VII · Bilim İletişimi", en: "Arm VII · Outreach", url: "../outreach/", keywords: "bilim iletişimi outreach gözlem" }
         ];
 
         let currentLang = localStorage.getItem('siteLang') || 'tr';
