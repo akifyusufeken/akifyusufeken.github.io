@@ -1,1 +1,74 @@
-
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konuşmalar | Akif Yusuf Eken</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-deep: #04060d; --bg-nebula: #090e1f; --card-bg: rgba(13, 19, 38, 0.75); --card-border: rgba(255, 255, 255, 0.12); --text-main: #f1f5f9; --text-muted: #94a3b8; --accent-gold: #ffb703; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: radial-gradient(circle at 50% 15%, var(--bg-nebula) 0%, var(--bg-deep) 80%); color: var(--text-main); font-family: 'Space Grotesk', sans-serif; min-height: 100vh; line-height: 1.75; position: relative; overflow-x: hidden; animation: pageEnter 0.55s ease-out; }
+        .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: radial-gradient(1.5px 1.5px at 15% 20%, #fff, transparent), radial-gradient(1px 1px at 42% 65%, rgba(255,255,255,0.75), transparent), radial-gradient(2px 2px at 78% 22%, #fff, transparent), radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,0.7), transparent); background-size: 460px 460px; animation: driftUp 90s linear infinite; }
+        .space-nav { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px); background: rgba(5, 8, 18, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+        .sun-home-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 600; }
+        .mini-sun { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #ffb703 70%, #e85d04); box-shadow: 0 0 12px rgba(255, 183, 3, 0.8); }
+        .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.82rem; padding: 5px 10px; border-radius: 999px; transition: all 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255, 255, 255, 0.1); }
+        .lang-switcher { display: inline-flex; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 3px; }
+        .lang-btn { background: transparent; border: none; color: var(--text-muted); font-family: inherit; font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+        .lang-btn.active { background: var(--accent-gold); color: #05070e; }
+        .page-container { position: relative; z-index: 10; max-width: 880px; margin: 44px auto 72px; padding: 36px 40px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; backdrop-filter: blur(10px); }
+        .page-title { font-size: 2rem; font-weight: 700; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); color: #fff; }
+        p { color: #e2e8f0; }
+        [data-lang-block] { display: none; }
+        [data-lang-block].visible { display: block; }
+        @keyframes driftUp { from { transform: translateY(0); } to { transform: translateY(-460px); } }
+        @keyframes pageEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 720px) { .page-container { margin: 20px 14px 48px; padding: 22px 20px; } .page-title { font-size: 1.55rem; } }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <nav class="space-nav">
+        <a href="../" class="sun-home-link"><span class="mini-sun"></span><span data-tr="Güneş · Ana Sayfa" data-en="Sun · Home">Güneş · Ana Sayfa</span></a>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="../about/" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+                <a href="../cv/" data-tr="Özgeçmiş" data-en="CV">Özgeçmiş</a>
+                <a href="../publications/" data-tr="Yayınlar" data-en="Publications">Yayınlar</a>
+                <a href="../projects/" data-tr="Projeler" data-en="Projects">Projeler</a>
+                <a href="../talks/" class="active" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</a>
+                <a href="../blog/" data-tr="Blog" data-en="Blog">Blog</a>
+                <a href="../outreach/" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</a>
+            </div>
+            <div class="lang-switcher">
+                <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
+                <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+            </div>
+        </div>
+    </nav>
+    <main class="page-container">
+        <h1 class="page-title" data-tr="Konuşmalar" data-en="Talks &amp; Presentations">Konuşmalar</h1>
+        <div data-lang-block="tr">
+            <p>Kongre sunumları, seminer konuşmaları ve akademik etkinlik kayıtları burada yer alacak.</p>
+        </div>
+        <div data-lang-block="en">
+            <p>Conference presentations, seminars, and academic talks will be listed here.</p>
+        </div>
+    </main>
+    <script>
+        function setLang(lang) {
+            localStorage.setItem('siteLang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-tr]').forEach(el => el.innerHTML = el.getAttribute(`data-${lang}`));
+            document.querySelectorAll('[data-lang-block]').forEach(b => b.classList.toggle('visible', b.getAttribute('data-lang-block') === lang));
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang));
+        }
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLang(btn.getAttribute('data-set-lang'))));
+        setLang(localStorage.getItem('siteLang') || 'tr');
+    </script>
+</body>
+</html>
