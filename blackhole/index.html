@@ -43,11 +43,13 @@
             pointer-events: none;
             z-index: 0;
             background-image:
-                radial-gradient(2px 2px at 14% 22%, rgba(194, 89, 27, 0.24), transparent),
-                radial-gradient(2px 2px at 84% 24%, rgba(2, 132, 199, 0.22), transparent),
-                radial-gradient(1.5px 1.5px at 28% 78%, rgba(28, 25, 23, 0.16), transparent),
-                radial-gradient(2px 2px at 76% 80%, rgba(180, 110, 30, 0.22), transparent);
-            background-size: 520px 520px;
+                radial-gradient(2px 2px at 14% 22%, rgba(194, 89, 27, 0.26), transparent),
+                radial-gradient(2px 2px at 84% 24%, rgba(2, 132, 199, 0.24), transparent),
+                radial-gradient(1.5px 1.5px at 28% 78%, rgba(28, 25, 23, 0.2), transparent),
+                radial-gradient(2px 2px at 76% 80%, rgba(180, 110, 30, 0.24), transparent),
+                radial-gradient(1.5px 1.5px at 52% 16%, rgba(28, 25, 23, 0.16), transparent),
+                radial-gradient(1.5px 1.5px at 64% 44%, rgba(194, 89, 27, 0.18), transparent);
+            background-size: 460px 460px;
             animation: dustDrift 90s linear infinite;
         }
 
@@ -138,23 +140,42 @@
             transform-origin: center center;
         }
 
-        /* Referans Görseldeki Gibi Dönen Sarmal Girdap Bulutu ve Akış Kolları */
+        /* Referans Görseldeki Gibi Dolu Sarmal Girdap Dokusu */
         .vortex-cloud {
             position: absolute;
-            width: 720px;
-            height: 720px;
+            width: 820px;
+            height: 820px;
             border-radius: 50%;
             background:
                 repeating-conic-gradient(
                     from 0deg,
-                    rgba(28, 25, 23, 0.09) 0deg 14deg,
-                    rgba(194, 89, 27, 0.06) 14deg 28deg,
-                    transparent 28deg 45deg
+                    rgba(28, 25, 23, 0.11) 0deg 10deg,
+                    rgba(194, 89, 27, 0.08) 10deg 22deg,
+                    rgba(28, 25, 23, 0.06) 22deg 34deg,
+                    transparent 34deg 45deg
                 );
-            -webkit-mask: radial-gradient(circle at center, #000 18%, rgba(0,0,0,0.65) 45%, transparent 72%);
-            mask: radial-gradient(circle at center, #000 18%, rgba(0,0,0,0.65) 45%, transparent 72%);
-            filter: blur(10px);
-            animation: vortexSpin 48s linear infinite;
+            -webkit-mask: radial-gradient(circle at center, transparent 10%, #000 22%, rgba(0,0,0,0.78) 54%, transparent 78%);
+            mask: radial-gradient(circle at center, transparent 10%, #000 22%, rgba(0,0,0,0.78) 54%, transparent 78%);
+            filter: blur(8px);
+            animation: vortexSpin 52s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .vortex-nebula-ring {
+            position: absolute;
+            width: 660px;
+            height: 660px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at center,
+                transparent 24%,
+                rgba(194, 89, 27, 0.07) 36%,
+                rgba(28, 25, 23, 0.07) 52%,
+                rgba(194, 89, 27, 0.05) 68%,
+                transparent 82%
+            );
+            animation: vortexSpinReverse 78s linear infinite;
             pointer-events: none;
             z-index: 2;
         }
@@ -171,39 +192,46 @@
 
         .vortex-arm {
             fill: none;
-            stroke: rgba(28, 25, 23, 0.14);
+            stroke: rgba(28, 25, 23, 0.16);
             stroke-width: 1.5;
+            stroke-linecap: round;
+        }
+
+        .vortex-arm-soft {
+            fill: none;
+            stroke: rgba(28, 25, 23, 0.09);
+            stroke-width: 1.1;
             stroke-linecap: round;
         }
 
         .vortex-arm-accent {
             fill: none;
-            stroke: rgba(194, 89, 27, 0.16);
-            stroke-width: 1.2;
-            stroke-dasharray: 18 14;
+            stroke: rgba(194, 89, 27, 0.2);
+            stroke-width: 1.3;
+            stroke-dasharray: 16 12;
             stroke-linecap: round;
         }
 
-        /* Merkez Kara Delik: Keskin Çizgi Yerine Yumuşak Karanlık Girdap Çekirdeği */
+        /* Merkez Kara Delik */
         .black-hole {
             position: relative;
             z-index: 20;
-            width: 210px;
-            height: 210px;
+            width: 204px;
+            height: 204px;
             border-radius: 50%;
             background: radial-gradient(
                 circle at 50% 50%,
                 #020305 0%,
                 #05070b 52%,
-                rgba(12, 14, 20, 0.92) 68%,
-                rgba(28, 25, 23, 0.45) 82%,
+                rgba(12, 14, 20, 0.94) 68%,
+                rgba(28, 25, 23, 0.45) 83%,
                 rgba(28, 25, 23, 0) 100%
             );
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 24px;
+            padding: 22px;
             transition: transform 0.3s ease;
         }
 
@@ -233,35 +261,29 @@
         .search-box input::placeholder { color: #e7e5e4; }
         .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
 
-        /*
-         * Işın Parçaları Akış Örüntüsü:
-         * - Tüm halkalar saat yönünde (0 -> 360deg) döner.
-         * - Her düğüm çemberin en üst noktasında (top: 0%, left: 50%) başlar ve açısal konum (start-angle)
-         *   ile dengelenir; böylece teğet yön her zaman sağa doğru akar ve parlak uç önde gider.
-         * - Merkeze yakın halkalarda (orbit-1, 2) ışınlar kütleçekimsel çekimle uzun, uzaklaştıkça (orbit-6, 7) daha normal boyuttadır.
-         */
+        /* Dönen Kol Akış Halkaları (İlk halka karadelikle çakışmayacak genişlikte) */
         .orbit-stream {
             position: absolute;
             border-radius: 50%;
             pointer-events: none;
         }
 
-        .stream-1 { width: 280px; height: 280px; animation: spin 26s linear infinite; }
-        .stream-2 { width: 375px; height: 375px; animation: spin 34s linear infinite; }
-        .stream-3 { width: 475px; height: 475px; animation: spin 44s linear infinite; }
-        .stream-4 { width: 575px; height: 575px; animation: spin 56s linear infinite; }
-        .stream-5 { width: 685px; height: 685px; animation: spin 70s linear infinite; }
-        .stream-6 { width: 795px; height: 795px; animation: spin 86s linear infinite; }
-        .stream-7 { width: 900px; height: 900px; animation: spin 104s linear infinite; }
+        .stream-1 { width: 320px; height: 320px; animation: spin 28s linear infinite; }
+        .stream-2 { width: 410px; height: 410px; animation: spin 36s linear infinite; }
+        .stream-3 { width: 505px; height: 505px; animation: spin 46s linear infinite; }
+        .stream-4 { width: 600px; height: 600px; animation: spin 58s linear infinite; }
+        .stream-5 { width: 700px; height: 700px; animation: spin 72s linear infinite; }
+        .stream-6 { width: 800px; height: 800px; animation: spin 88s linear infinite; }
+        .stream-7 { width: 900px; height: 900px; animation: spin 105s linear infinite; }
 
         .blackhole-stage:has(.ray-node:hover) .orbit-stream,
         .blackhole-stage:has(.ray-node:hover) .node-upright,
         .blackhole-stage:has(.ray-node:hover) .vortex-cloud,
+        .blackhole-stage:has(.ray-node:hover) .vortex-nebula-ring,
         .blackhole-stage:has(.ray-node:hover) .vortex-svg {
             animation-play-state: paused;
         }
 
-        /* Düğümlerin hepsi çemberin üst noktasından (0°, teğeti tam sağa bakan noktadan) çıkar */
         .ray-node {
             position: absolute;
             top: 0%;
@@ -275,46 +297,42 @@
 
         .ray-node:hover { z-index: 30; }
 
-        /* Başlangıç açılarını dağıtmak için dış sarmalayıcı */
-        .phase-1 { position: absolute; inset: 0; transform: rotate(25deg); pointer-events: none; }
+        .phase-1 { position: absolute; inset: 0; transform: rotate(28deg); pointer-events: none; }
         .phase-2 { position: absolute; inset: 0; transform: rotate(215deg); pointer-events: none; }
-        .phase-3 { position: absolute; inset: 0; transform: rotate(75deg); pointer-events: none; }
-        .phase-4 { position: absolute; inset: 0; transform: rotate(150deg); pointer-events: none; }
+        .phase-3 { position: absolute; inset: 0; transform: rotate(78deg); pointer-events: none; }
+        .phase-4 { position: absolute; inset: 0; transform: rotate(152deg); pointer-events: none; }
         .phase-5 { position: absolute; inset: 0; transform: rotate(305deg); pointer-events: none; }
-        .phase-6 { position: absolute; inset: 0; transform: rotate(112deg); pointer-events: none; }
+        .phase-6 { position: absolute; inset: 0; transform: rotate(114deg); pointer-events: none; }
         .phase-7 { position: absolute; inset: 0; transform: rotate(258deg); pointer-events: none; }
 
-        /* Işın ve yazı ayrı katmanlarda: yazı asla ışının üstüne gelmez */
         .node-stack {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        /* Yazı her zaman düz/yatay kalsın (başlangıç fazı + dönüş iptali) */
-        .stream-1 .node-upright { animation: spin-reverse 26s linear infinite; }
-        .stream-2 .node-upright { animation: spin-reverse 34s linear infinite; }
-        .stream-3 .node-upright { animation: spin-reverse 44s linear infinite; }
-        .stream-4 .node-upright { animation: spin-reverse 56s linear infinite; }
-        .stream-5 .node-upright { animation: spin-reverse 70s linear infinite; }
-        .stream-6 .node-upright { animation: spin-reverse 86s linear infinite; }
-        .stream-7 .node-upright { animation: spin-reverse 104s linear infinite; }
+        .stream-1 .node-upright { animation: spin-reverse 28s linear infinite; }
+        .stream-2 .node-upright { animation: spin-reverse 36s linear infinite; }
+        .stream-3 .node-upright { animation: spin-reverse 46s linear infinite; }
+        .stream-4 .node-upright { animation: spin-reverse 58s linear infinite; }
+        .stream-5 .node-upright { animation: spin-reverse 72s linear infinite; }
+        .stream-6 .node-upright { animation: spin-reverse 88s linear infinite; }
+        .stream-7 .node-upright { animation: spin-reverse 105s linear infinite; }
 
-        .phase-1 .upright-offset { transform: rotate(-25deg); }
+        .phase-1 .upright-offset { transform: rotate(-28deg); }
         .phase-2 .upright-offset { transform: rotate(-215deg); }
-        .phase-3 .upright-offset { transform: rotate(-75deg); }
-        .phase-4 .upright-offset { transform: rotate(-150deg); }
+        .phase-3 .upright-offset { transform: rotate(-78deg); }
+        .phase-4 .upright-offset { transform: rotate(-152deg); }
         .phase-5 .upright-offset { transform: rotate(-305deg); }
-        .phase-6 .upright-offset { transform: rotate(-112deg); }
+        .phase-6 .upright-offset { transform: rotate(-114deg); }
         .phase-7 .upright-offset { transform: rotate(-258deg); }
 
-        /* Işın Parçası: Teğet yönde (sağa doğru) akar; merkeze yakınken uzun, uzakta normal boyut */
         .beam-shard {
             position: relative;
             height: 6px;
             border-radius: 999px;
-            transform: rotate(10deg); /* İçeri doğru hafif sarmal eğim */
+            transform: rotate(10deg);
             transition: filter 0.25s ease, transform 0.25s ease;
         }
 
@@ -336,34 +354,33 @@
             transform: rotate(10deg) scaleX(1.12);
         }
 
-        /* Mesafeye göre uzunluk (yakında uzun, uzakta kompakt) ve renkler */
         .b-about {
-            width: 88px;
+            width: 86px;
             background: linear-gradient(90deg, rgba(180, 83, 9, 0.04), #d97706 50%, #fbbf24 86%, #fffbeb 100%);
             box-shadow: 0 0 14px rgba(217, 119, 6, 0.48);
         }
         .b-cv {
-            width: 76px;
+            width: 74px;
             background: linear-gradient(90deg, rgba(3, 105, 161, 0.04), #0284c7 50%, #38bdf8 86%, #f0f9ff 100%);
             box-shadow: 0 0 13px rgba(2, 132, 199, 0.42);
         }
         .b-publications {
-            width: 66px;
+            width: 64px;
             background: linear-gradient(90deg, rgba(4, 120, 87, 0.04), #059669 50%, #34d399 86%, #ecfdf5 100%);
             box-shadow: 0 0 12px rgba(5, 150, 105, 0.42);
         }
         .b-projects {
-            width: 56px;
+            width: 54px;
             background: linear-gradient(90deg, rgba(194, 65, 12, 0.04), #ea580c 50%, #fb923c 86%, #fff7ed 100%);
             box-shadow: 0 0 11px rgba(234, 88, 12, 0.42);
         }
         .b-talks {
-            width: 48px;
+            width: 46px;
             background: linear-gradient(90deg, rgba(109, 40, 217, 0.04), #7c3aed 50%, #a78bfa 86%, #f5f3ff 100%);
             box-shadow: 0 0 10px rgba(124, 58, 237, 0.4);
         }
         .b-blog {
-            width: 40px;
+            width: 38px;
             background: linear-gradient(90deg, rgba(190, 24, 93, 0.04), #db2777 50%, #f472b6 86%, #fdf2f8 100%);
             box-shadow: 0 0 10px rgba(219, 39, 119, 0.4);
         }
@@ -379,7 +396,7 @@
             font-weight: 600;
             background: var(--surface-soft);
             color: var(--text-ink);
-            padding: 4px 11px;
+            padding: 3px 10px;
             border-radius: 999px;
             border: 1px solid rgba(28, 25, 23, 0.16);
             box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
@@ -394,7 +411,7 @@
 
         .search-results {
             position: absolute;
-            top: 196px;
+            top: 194px;
             width: 265px;
             background: #faf6ee;
             border: 1px solid rgba(194, 89, 27, 0.45);
@@ -413,10 +430,10 @@
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
         @keyframes vortexSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes dustDrift { from { transform: translateY(0px); } to { transform: translateY(-520px); } }
+        @keyframes vortexSpinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes dustDrift { from { transform: translateY(0px); } to { transform: translateY(-460px); } }
         @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 
-        /* Tablet & Mobil Uyum (Kayma Yok) */
         @media (max-width: 1024px) {
             .blackhole-stage {
                 transform: scale(0.66);
@@ -478,15 +495,24 @@
 
     <main class="blackhole-stage">
         <div class="vortex-cloud"></div>
+        <div class="vortex-nebula-ring"></div>
 
-        <!-- Girdap Akış Kolları -->
+        <!-- Referans Görselden İlham Alan Çok Katmanlı Sarmal Girdap Kolları -->
         <svg class="vortex-svg" viewBox="0 0 960 960" aria-hidden="true">
-            <path class="vortex-arm" d="M 480 385 C 585 385, 675 465, 685 585 C 695 705, 595 810, 465 820" />
-            <path class="vortex-arm" d="M 575 480 C 575 585, 495 675, 375 685 C 255 695, 150 595, 140 465" />
-            <path class="vortex-arm" d="M 480 575 C 375 575, 285 495, 275 375 C 265 255, 365 150, 495 140" />
-            <path class="vortex-arm" d="M 385 480 C 385 375, 465 285, 585 275 C 705 265, 810 365, 820 495" />
+            <path class="vortex-arm" d="M 480 380 C 590 380, 685 465, 695 590 C 705 715, 600 820, 465 830" />
+            <path class="vortex-arm" d="M 580 480 C 580 590, 495 685, 370 695 C 245 705, 140 600, 130 465" />
+            <path class="vortex-arm" d="M 480 580 C 370 580, 275 495, 265 370 C 255 245, 360 140, 495 130" />
+            <path class="vortex-arm" d="M 380 480 C 380 370, 465 275, 590 265 C 715 255, 820 360, 830 495" />
+
+            <path class="vortex-arm-soft" d="M 520 390 C 625 415, 715 510, 725 635" />
+            <path class="vortex-arm-soft" d="M 570 520 C 545 625, 450 715, 325 725" />
+            <path class="vortex-arm-soft" d="M 440 570 C 335 545, 245 450, 235 325" />
+            <path class="vortex-arm-soft" d="M 390 440 C 415 335, 510 245, 635 235" />
+
             <path class="vortex-arm-accent" d="M 545 415 C 635 455, 695 555, 665 660" />
             <path class="vortex-arm-accent" d="M 415 545 C 325 505, 265 405, 295 300" />
+            <path class="vortex-arm-accent" d="M 555 545 C 515 635, 415 695, 310 665" />
+            <path class="vortex-arm-accent" d="M 405 415 C 445 325, 545 265, 650 295" />
         </svg>
 
         <div class="black-hole">
