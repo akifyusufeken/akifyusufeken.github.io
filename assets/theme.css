@@ -26,52 +26,55 @@
     color: #05070e;
 }
 
-body.light-theme {
-    background: radial-gradient(circle at 50% 45%, #f2ece0 0%, #e8dfd0 58%, #dcd1be 100%) !important;
-    color: #1c1917 !important;
-}
-
-body.light-theme .blackhole-stage,
-body.light-theme .cosmos-stage {
+/* Sahne kapsayıcıları her zaman şeffaf kalsın (kare kutu oluşmasın) */
+.cosmos-stage,
+.blackhole-stage {
     background: transparent !important;
     border: none !important;
+    box-shadow: none !important;
 }
 
-body.light-theme .theme-switcher-bar,
-body.light-theme .lang-switcher {
-    background: rgba(250, 246, 238, 0.92) !important;
-    border-color: rgba(28, 25, 23, 0.16) !important;
+/* Alt sayfalarda (kartlı yapılarda) açık kum teması */
+body.light-theme:not(.home-sun):not(.home-bh) {
+    background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%);
+    color: #1c1917;
 }
 
-body.light-theme .theme-switch-btn {
+body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
+body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
+    background: rgba(250, 246, 238, 0.92);
+    border-color: rgba(28, 25, 23, 0.16);
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
     color: #57534e;
 }
 
-body.light-theme .theme-switch-btn.active {
+body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn.active {
     background: #1c1917;
     color: #f2ece0;
 }
 
-body.light-theme .space-nav,
-body.light-theme .page-container,
-body.light-theme .item-card,
-body.light-theme .card,
-body.light-theme .panel {
-    background-color: rgba(250, 246, 238, 0.9) !important;
-    border-color: rgba(28, 25, 23, 0.14) !important;
-    color: #1c1917 !important;
+body.light-theme:not(.home-sun):not(.home-bh) .space-nav,
+body.light-theme:not(.home-sun):not(.home-bh) .page-container,
+body.light-theme:not(.home-sun):not(.home-bh) .item-card,
+body.light-theme:not(.home-sun):not(.home-bh) .card,
+body.light-theme:not(.home-sun):not(.home-bh) .panel {
+    background-color: rgba(250, 246, 238, 0.92);
+    border-color: rgba(28, 25, 23, 0.14);
+    color: #1c1917;
 }
 
-body.light-theme h1,
-body.light-theme h2,
-body.light-theme h3,
-body.light-theme strong {
-    color: #1c1917 !important;
+body.light-theme:not(.home-sun):not(.home-bh) h1,
+body.light-theme:not(.home-sun):not(.home-bh) h2,
+body.light-theme:not(.home-sun):not(.home-bh) h3,
+body.light-theme:not(.home-sun):not(.home-bh) strong {
+    color: #1c1917;
 }
 
-body.light-theme p,
-body.light-theme li,
-body.light-theme .muted,
-body.light-theme .subtitle {
-    color: #44403c !important;
+body.light-theme:not(.home-sun):not(.home-bh) p,
+body.light-theme:not(.home-sun):not(.home-bh) li,
+body.light-theme:not(.home-sun):not(.home-bh) .muted,
+body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
+    color: #44403c;
 }
