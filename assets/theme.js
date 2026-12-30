@@ -1,10 +1,12 @@
 (function () {
     const THEME_KEY = 'siteTheme';
     const LANG_KEY = 'siteLang';
+    const BASE_STAGE_SIZE = 960;
+    const MIN_DESKTOP_SCALE = 0.9;
 
     const currentScript = document.currentScript;
     const basePrefix = currentScript
-        ? currentScript.getAttribute('src').replace(/assets\/theme\.js(?:\?.*)?$/, '')
+        ? (currentScript.getAttribute('src') || './assets/theme.js').replace(/assets\/theme\.js(?:\?.*)?$/, '')
         : './';
 
     function getTheme() {
@@ -44,8 +46,10 @@
     }
 
     function applyTheme(theme) {
-        localStorage.setItem(THEME_KEY, theme);
-        const isLight = theme === 'light';
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, normalized);
+
+        const isLight = normalized === 'light';
         const lang = getLang();
 
         if (!isHomeOrBlackhole()) {
@@ -55,7 +59,7 @@
         }
 
         document.querySelectorAll('[data-theme-switch]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-theme-switch') === theme);
+            btn.classList.toggle('active', btn.getAttribute('data-theme-switch') === normalized);
         });
 
         const homeTarget = isLight ? `${basePrefix}blackhole/` : basePrefix;
@@ -63,7 +67,7 @@
             link.setAttribute('href', homeTarget);
         });
 
-        syncHomeBrand(theme, lang);
+        syncHomeBrand(normalized, lang);
     }
 
     function ensureThemeSwitcher() {
@@ -86,7 +90,9 @@
         }
 
         bar.querySelectorAll('[data-theme-switch]').forEach(btn => {
-            btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-switch')));
+            btn.addEventListener('click', () => {
+                applyTheme(btn.getAttribute('data-theme-switch'));
+            });
         });
     }
 
@@ -110,6 +116,36 @@
         syncHomeBrand(theme, lang);
     }
 
+    function updateStageScale() {
+        const stage = document.querySelector('body.home-sun .cosmos-stage, body.home-bh .blackhole-stage');
+        if (!stage) return;
+
+        const vv = window.visualViewport;
+        const viewW = vv ? vv.width : window.innerWidth;
+        const viewH = vv ? vv.height : window.innerHeight;
+        const isMobile = viewW <= 720;
+
+        const reserveW = isMobile ? 24 : 48;
+        const reserveH = isMobile ? 132 : 48;
+        const availW = Math.max(viewW - reserveW, 240);
+        const availH = Math.max(viewH - reserveH, 240);
+
+        const rawScale = Math.min(1, availW / BASE_STAGE_SIZE, availH / BASE_STAGE_SIZE);
+        const scale = isMobile ? Math.max(0.34, rawScale) : Math.max(MIN_DESKTOP_SCALE, rawScale);
+        const offsetY = isMobile ? 24 : 0;
+
+        stage.style.transform = `translateY(${offsetY}px) scale(${scale.toFixed(4)})`;
+    }
+
+    let rafId = null;
+    function scheduleStageScale() {
+        if (rafId !== null) return;
+        rafId = window.requestAnimationFrame(() => {
+            rafId = null;
+            updateStageScale();
+        });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         ensureThemeSwitcher();
         bindHomeSceneLinks();
@@ -122,11 +158,19 @@
 
         applyTheme(getTheme());
         syncLabelsWithLang();
+        updateStageScale();
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => setTimeout(syncLabelsWithLang, 0));
         });
     });
+
+    window.addEventListener('resize', scheduleStageScale, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(scheduleStageScale, 120), { passive: true });
+
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleStageScale, { passive: true });
+    }
 
     window.addEventListener('storage', (e) => {
         if (e.key === THEME_KEY || e.key === LANG_KEY) {
