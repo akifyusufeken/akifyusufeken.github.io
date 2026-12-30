@@ -91,18 +91,46 @@
         menu.className = 'contact-dropdown';
         menu.setAttribute('role', 'menu');
 
-        CONTACT_LINKS.forEach(item => {
+                CONTACT_LINKS.forEach(item => {
             const a = document.createElement('a');
             a.className = 'contact-item';
             a.setAttribute('role', 'menuitem');
             a.href = item.href;
             a.dataset.contactKey = item.key;
-            a.textContent = lang === 'en' ? item.en : item.tr;
+
+            const icon = document.createElement('span');
+            icon.className = 'contact-item-icon';
+
+            if (item.href.startsWith('mailto:')) {
+                icon.textContent = '✉';
+            } else {
+                const img = document.createElement('img');
+                try {
+                    const domain = new URL(item.href).hostname;
+                    img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=32`;
+                } catch {
+                    img.src = '';
+                }
+                img.alt = '';
+                img.loading = 'lazy';
+                img.onerror = () => { icon.textContent = '↗'; };
+                icon.appendChild(img);
+            }
+
+            const text = document.createElement('span');
+            text.className = 'contact-item-label';
+            text.textContent = lang === 'en' ? item.en : item.tr;
+
+            a.appendChild(icon);
+            a.appendChild(text);
+
             if (!item.href.startsWith('mailto:')) {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
             }
             menu.appendChild(a);
+        });
+
         });
 
         btn.addEventListener('click', (e) => {
@@ -139,13 +167,14 @@
         }
     }
 
-    function syncContactLabels(lang) {
+        function syncContactLabels(lang) {
         const btn = document.querySelector('.contact-toggle-btn');
         if (btn) btn.textContent = lang === 'en' ? 'Contact' : 'İletişim';
 
         document.querySelectorAll('.contact-dropdown .contact-item').forEach(a => {
             const found = CONTACT_LINKS.find(x => x.key === a.dataset.contactKey);
-            if (found) a.textContent = lang === 'en' ? found.en : found.tr;
+            const label = a.querySelector('.contact-item-label');
+            if (found && label) label.textContent = lang === 'en' ? found.en : found.tr;
         });
     }
 
