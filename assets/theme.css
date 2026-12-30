@@ -173,3 +173,17 @@ body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
 }
+
+/* %130-%190 arası atlamayı bitir: sahneyi ekran boyutuna göre kesintisiz ölçekle */
+body.home-sun .cosmos-stage,
+body.home-bh .blackhole-stage {
+    transform: scale(min(1, calc((100vw - 40px) / 960px), calc((100dvh - 40px) / 960px))) !important;
+    transform-origin: center center !important;
+}
+
+@media (max-width: 720px) {
+    body.home-sun .cosmos-stage,
+    body.home-bh .blackhole-stage {
+        transform: translateY(24px) scale(min(1, calc((100vw - 24px) / 960px), calc((100dvh - 130px) / 960px))) !important;
+    }
+}
