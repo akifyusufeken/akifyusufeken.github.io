@@ -6,7 +6,7 @@
     const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
 
     const CONTACT_LINKS = [
-        { key: 'linkedin', tr: 'LinkedIn', en: 'LinkedIn', href: 'www.linkedin.com/in/akifyusufeken' },
+        { key: 'linkedin', tr: 'LinkedIn', en: 'LinkedIn', href: 'https://www.linkedin.com/in/akifyusufeken' },
         { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ&scilu=&scisig=ANhW0C4AAAAAaxaseseiEpm-59HOZdzDlTQWIP4&gmla=AD5itAp-p2shWwZQOJF9-NlzniT_MeJe2MFau5izil3jOxt2n69-8ZBOA-6UvNxdLbTFw1GOmYB6c5DrW6hXdNqSAmBwGMyxNAO8Hw80C9Qe2TZY&sciund=10193418837243230998&gmla=AD5itAoX0NGKSMFuLaXpLtxNiPtNSLC6w9nBPKklIV5qEbKVzzZ2fzJlrhn0jSIpT1eHUMINKTOw4hEiURg_KoZ0Yvixfua47pYfxl0&sciund=18086853702179923791' },
         { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
         { key: 'github', tr: 'GitHub', en: 'GitHub', href: 'https://github.com/akifyusufeken' },
