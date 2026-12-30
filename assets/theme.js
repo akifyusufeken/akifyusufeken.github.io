@@ -2,6 +2,9 @@
     const THEME_KEY = 'siteTheme';
     const LANG_KEY = 'siteLang';
 
+    const SUN_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb703'/%3E%3C/svg%3E";
+    const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
+
     const CONTACT_LINKS = [
         { key: 'linkedin', tr: 'LinkedIn', en: 'LinkedIn', href: 'https://www.linkedin.com/' },
         { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' },
@@ -26,6 +29,17 @@
 
     function isHomeOrBlackhole() {
         return document.body.classList.contains('home-sun') || document.body.classList.contains('home-bh');
+    }
+
+    function syncFavicon(isLight) {
+        let link = document.querySelector('link[rel="icon"]');
+        if (!link) {
+            link = document.createElement('link');
+            link.rel = 'icon';
+            link.type = 'image/svg+xml';
+            document.head.appendChild(link);
+        }
+        link.href = isLight ? BH_FAVICON : SUN_FAVICON;
     }
 
     function syncHomeBrand(theme, lang) {
@@ -153,6 +167,7 @@
         });
 
         syncHomeBrand(normalized, lang);
+        syncFavicon(isLight);
     }
 
     function ensureThemeSwitcher() {
