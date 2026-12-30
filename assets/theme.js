@@ -1,7 +1,6 @@
 (function () {
     const THEME_KEY = 'siteTheme';
     const LANG_KEY = 'siteLang';
-    const MIN_STAGE_SCALE = 0.9;
 
     const currentScript = document.currentScript;
     const basePrefix = currentScript
@@ -27,11 +26,9 @@
         const isLight = theme === 'light';
         const labelSpan = homeLink.querySelector('span[data-tr]') || homeLink.lastElementChild;
         if (labelSpan) {
-            if (isLight) {
-                labelSpan.textContent = lang === 'en' ? 'Black Hole · Home' : 'Kara Delik · Ana Sayfa';
-            } else {
-                labelSpan.textContent = lang === 'en' ? 'Sun · Home' : 'Güneş · Ana Sayfa';
-            }
+            labelSpan.textContent = isLight
+                ? (lang === 'en' ? 'Black Hole · Home' : 'Kara Delik · Ana Sayfa')
+                : (lang === 'en' ? 'Sun · Home' : 'Güneş · Ana Sayfa');
         }
 
         const miniSun = homeLink.querySelector('.mini-sun');
@@ -67,7 +64,6 @@
         });
 
         syncHomeBrand(theme, lang);
-        updateStageScale();
     }
 
     function ensureThemeSwitcher() {
@@ -90,10 +86,7 @@
         }
 
         bar.querySelectorAll('[data-theme-switch]').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const chosen = btn.getAttribute('data-theme-switch');
-                applyTheme(chosen);
-            });
+            btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-switch')));
         });
     }
 
@@ -102,11 +95,7 @@
         document.querySelectorAll('.pill-link').forEach(link => {
             link.addEventListener('click', () => {
                 const href = link.getAttribute('href') || '';
-                if (href.includes('blackhole')) {
-                    localStorage.setItem(THEME_KEY, 'light');
-                } else {
-                    localStorage.setItem(THEME_KEY, 'dark');
-                }
+                localStorage.setItem(THEME_KEY, href.includes('blackhole') ? 'light' : 'dark');
             });
         });
     }
@@ -121,65 +110,6 @@
         syncHomeBrand(theme, lang);
     }
 
-    function updateStageScale() {
-        const sunStage = document.querySelector('body.home-sun .cosmos-stage');
-        const bhStage = document.querySelector('body.home-bh .blackhole-stage');
-        const stage = sunStage || bhStage;
-        if (!stage) return;
-
-        const baseSize = 960;
-        const vv = window.visualViewport;
-        const viewW = vv ? vv.width : window.innerWidth;
-        const viewH = vv ? vv.height : window.innerHeight;
-        const isMobile = viewW <= 720;
-
-        if (bhStage) {
-            // Kara delik sahnesinde zoom bölünmesi yapma; sabit 0.90 tabanında tut
-            const bhScale = isMobile ? MIN_STAGE_SCALE : Math.max(MIN_STAGE_SCALE, Math.min(1, viewW / baseSize, viewH / baseSize));
-            bhStage.style.transform = `translateY(${isMobile ? 20 : 0}px) scale(${bhScale.toFixed(4)})`;
-            return;
-        }
-
-        const topReserve = isMobile ? 116 : 36;
-        const sideReserve = isMobile ? 16 : 36;
-        const availW = Math.max(viewW - sideReserve, 240);
-        const availH = Math.max(viewH - topReserve, 240);
-
-        const fitScale = Math.min(1, availW / baseSize, availH / baseSize);
-        const clampedScale = Math.max(MIN_STAGE_SCALE, fitScale);
-        const yOffset = isMobile ? 24 : 0;
-
-        sunStage.style.transform = `translateY(${yOffset}px) scale(${clampedScale.toFixed(4)})`;
-    }
-
-    function guardMaxZoom() {
-        let lastTouchEnd = 0;
-
-        window.addEventListener('wheel', (e) => {
-            const vpScale = window.visualViewport ? window.visualViewport.scale : 1;
-            if (e.ctrlKey && e.deltaY < 0 && (window.devicePixelRatio >= 2 || vpScale >= 2)) {
-                e.preventDefault();
-            }
-        }, { passive: false });
-
-        window.addEventListener('keydown', (e) => {
-            const vpScale = window.visualViewport ? window.visualViewport.scale : 1;
-            if (e.ctrlKey && (e.key === '+' || e.key === '=')) {
-                if (window.devicePixelRatio >= 2 || vpScale >= 2) {
-                    e.preventDefault();
-                }
-            }
-        });
-
-        document.addEventListener('touchend', (e) => {
-            const now = Date.now();
-            if (now - lastTouchEnd <= 280 && e.touches.length === 0) {
-                e.preventDefault();
-            }
-            lastTouchEnd = now;
-        }, { passive: false });
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
         ensureThemeSwitcher();
         bindHomeSceneLinks();
@@ -192,19 +122,11 @@
 
         applyTheme(getTheme());
         syncLabelsWithLang();
-        updateStageScale();
-        guardMaxZoom();
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => setTimeout(syncLabelsWithLang, 0));
         });
     });
-
-    window.addEventListener('resize', updateStageScale);
-    window.addEventListener('orientationchange', () => setTimeout(updateStageScale, 120));
-    if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', updateStageScale);
-    }
 
     window.addEventListener('storage', (e) => {
         if (e.key === THEME_KEY || e.key === LANG_KEY) {
