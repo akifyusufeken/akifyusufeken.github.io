@@ -12,7 +12,7 @@
             key: 'moep',
             tr: 'MoEP OS',
             en: 'MoEP OS',
-            href: 'https://moep.com.tr/',
+            href: 'https://os.marsonearthproject.org/',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f59e0b'/%3E%3C/svg%3E"
         },
         {
@@ -33,14 +33,8 @@
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e9711c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='12' font-weight='700'%3ESC%3C/text%3E%3C/svg%3E"
         },
         { key: 'researchgate', tr: 'ResearchGate', en: 'ResearchGate', href: 'https://www.researchgate.net/' },
-        {
-            key: 'arbis',
-            tr: 'ARBİS',
-            en: 'ARBİS',
-            href: 'https://arbis.tubitak.gov.tr/',
-            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a5f'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif' font-size='11' font-weight='700'%3EAB%3C/text%3E%3C/svg%3E"
-        },
-        { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
+        
+        { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/0009-0007-8023-1739' },
         { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ' },
         {
             key: 'linkedin',
@@ -56,7 +50,7 @@
             href: 'https://github.com/akifyusufeken',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23181717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
         },
-        { key: 'email', tr: 'E-posta', en: 'Email', href: 'mailto:iletisim@akifyusufeken.example' }
+        { key: 'email', tr: 'E-posta', en: 'Email', href: 'akifyusufeken@ogr.iu.edu.tr' }
     ];
 
     function getBasePrefix() {
