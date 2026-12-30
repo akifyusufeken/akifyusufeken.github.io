@@ -1,6 +1,7 @@
 (function () {
     const THEME_KEY = 'siteTheme';
     const LANG_KEY = 'siteLang';
+    const MIN_STAGE_SCALE = 0.9;
 
     const currentScript = document.currentScript;
     const basePrefix = currentScript
@@ -66,6 +67,7 @@
         });
 
         syncHomeBrand(theme, lang);
+        updateStageScale();
     }
 
     function ensureThemeSwitcher() {
@@ -120,19 +122,34 @@
     }
 
     function updateStageScale() {
-        const stage = document.querySelector('body.home-sun .cosmos-stage, body.home-bh .blackhole-stage');
+        const sunStage = document.querySelector('body.home-sun .cosmos-stage');
+        const bhStage = document.querySelector('body.home-bh .blackhole-stage');
+        const stage = sunStage || bhStage;
         if (!stage) return;
 
         const baseSize = 960;
-        const isMobile = window.innerWidth <= 720;
-        const topReserve = isMobile ? 116 : 24;
-        const sideReserve = isMobile ? 16 : 24;
-        const vw = Math.max(window.innerWidth - sideReserve, 240);
-        const vh = Math.max(window.innerHeight - topReserve, 240);
+        const vv = window.visualViewport;
+        const viewW = vv ? vv.width : window.innerWidth;
+        const viewH = vv ? vv.height : window.innerHeight;
+        const isMobile = viewW <= 720;
 
-        const scale = Math.min(1, vw / baseSize, vh / baseSize);
-        const clampedScale = Math.max(scale, 0.24);
-        stage.style.transform = `translateY(${isMobile ? 28 : 0}px) scale(${clampedScale.toFixed(4)})`;
+        if (bhStage) {
+            // Kara delik sahnesinde zoom bölünmesi yapma; sabit 0.90 tabanında tut
+            const bhScale = isMobile ? MIN_STAGE_SCALE : Math.max(MIN_STAGE_SCALE, Math.min(1, viewW / baseSize, viewH / baseSize));
+            bhStage.style.transform = `translateY(${isMobile ? 20 : 0}px) scale(${bhScale.toFixed(4)})`;
+            return;
+        }
+
+        const topReserve = isMobile ? 116 : 36;
+        const sideReserve = isMobile ? 16 : 36;
+        const availW = Math.max(viewW - sideReserve, 240);
+        const availH = Math.max(viewH - topReserve, 240);
+
+        const fitScale = Math.min(1, availW / baseSize, availH / baseSize);
+        const clampedScale = Math.max(MIN_STAGE_SCALE, fitScale);
+        const yOffset = isMobile ? 24 : 0;
+
+        sunStage.style.transform = `translateY(${yOffset}px) scale(${clampedScale.toFixed(4)})`;
     }
 
     function guardMaxZoom() {
