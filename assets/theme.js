@@ -22,7 +22,7 @@
             href: 'https://inspirehep.net/',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2942'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='16' font-weight='700'%3Ei%3C/text%3E%3C/svg%3E"
         },
-        { key: 'science_explorer', tr: 'Science Explorer (ADS)', en: 'Science Explorer (ADS)', href: 'https://ui.adsabs.harvard.edu/' },
+       
         { key: 'arxiv', tr: 'arXiv', en: 'arXiv', href: 'https://arxiv.org/' },
         { key: 'semantic_scholar', tr: 'Semantic Scholar', en: 'Semantic Scholar', href: 'https://www.semanticscholar.org/' },
         {
