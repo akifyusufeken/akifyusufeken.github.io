@@ -41,12 +41,12 @@
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a5f'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif' font-size='11' font-weight='700'%3EAB%3C/text%3E%3C/svg%3E"
         },
         { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
-        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' },
+        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ' },
         {
             key: 'linkedin',
             tr: 'LinkedIn',
             en: 'LinkedIn',
-            href: 'https://www.linkedin.com/',
+            href: 'https://www.linkedin.com/in/akifyusufeken/',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a66c2'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='700'%3Ein%3C/text%3E%3C/svg%3E"
         },
         {
