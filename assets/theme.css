@@ -1,3 +1,4 @@
+/* Ortak Tema ve Geçiş Kontrolleri */
 .theme-switcher-bar {
     display: inline-flex;
     align-items: center;
@@ -19,7 +20,7 @@
     padding: 5px 10px;
     border-radius: 999px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
 }
 
@@ -28,6 +29,7 @@
     color: #05070e;
 }
 
+/* Alt Sayfa Navigasyonu */
 .space-nav {
     position: sticky;
     top: 0;
@@ -46,6 +48,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+    max-width: 100%;
 }
 
 .nav-links {
@@ -62,18 +65,37 @@
     white-space: nowrap;
 }
 
+/* Sahne Kapsayıcıları (Kare Kutu Oluşmasın) */
 .cosmos-stage,
 .blackhole-stage {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transform-origin: center center;
+    will-change: transform;
 }
 
+/* Ana Sahne Yüksek Yakınlaştırma Koruması */
+body.home-sun,
+body.home-bh {
+    min-height: 100dvh;
+    overflow: hidden;
+}
+
+body.home-sun header,
+body.home-bh header,
+body.home-sun .top-controls,
+body.home-bh .top-controls {
+    z-index: 60;
+}
+
+/* Tablet ve Mobil Düzen */
 @media (max-width: 1180px) {
     .space-nav {
         gap: 8px 12px;
         padding: 10px 16px;
     }
+
     .nav-right {
         width: 100%;
         justify-content: space-between;
@@ -81,12 +103,36 @@
 }
 
 @media (max-width: 720px) {
+    body.home-sun header,
+    body.home-bh header {
+        top: 12px;
+        left: 14px;
+        right: 14px;
+        max-width: none;
+    }
+
+    body.home-sun .top-controls,
+    body.home-bh .top-controls {
+        top: 62px;
+        right: 14px;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    body.home-sun .pill-btn,
+    body.home-sun .pill-link,
+    body.home-bh .pill-btn,
+    body.home-bh .pill-link {
+        font-size: 0.72rem;
+        padding: 4px 9px;
+    }
+
     .space-nav {
         padding: 10px 12px;
     }
 
     .nav-right {
-        width: 100%;
         justify-content: flex-start;
         gap: 6px;
     }
@@ -111,6 +157,7 @@
     }
 }
 
+/* Alt Sayfalarda Açık (Kum) Tema */
 body.light-theme:not(.home-sun):not(.home-bh) {
     background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
@@ -122,7 +169,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
-    background: rgba(250, 246, 238, 0.92);
+    background: rgba(250, 246, 238, 0.94);
     border-color: rgba(28, 25, 23, 0.16);
 }
 
@@ -147,17 +194,17 @@ body.light-theme:not(.home-sun):not(.home-bh) .panel {
 
 body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link,
 body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link span {
-    color: #1c1917 !important;
+    color: #1c1917;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a {
-    color: #57534e !important;
+    color: #57534e;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a:hover,
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a.active {
-    color: #1c1917 !important;
-    background: rgba(28, 25, 23, 0.08) !important;
+    color: #1c1917;
+    background: rgba(28, 25, 23, 0.08);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) h1,
@@ -172,18 +219,4 @@ body.light-theme:not(.home-sun):not(.home-bh) li,
 body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
-}
-
-/* %130-%190 arası atlamayı bitir: sahneyi ekran boyutuna göre kesintisiz ölçekle */
-body.home-sun .cosmos-stage,
-body.home-bh .blackhole-stage {
-    transform: scale(min(1, calc((100vw - 40px) / 960px), calc((100dvh - 40px) / 960px))) !important;
-    transform-origin: center center !important;
-}
-
-@media (max-width: 720px) {
-    body.home-sun .cosmos-stage,
-    body.home-bh .blackhole-stage {
-        transform: translateY(24px) scale(min(1, calc((100vw - 24px) / 960px), calc((100dvh - 130px) / 960px))) !important;
-    }
 }
