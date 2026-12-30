@@ -1,0 +1,78 @@
+.theme-switcher-bar {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(10, 15, 30, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 3px;
+    backdrop-filter: blur(8px);
+}
+
+.theme-switch-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-switch-btn.active {
+    background: #ffb703;
+    color: #05070e;
+}
+
+body.light-theme {
+    background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%) !important;
+    color: #1c1917 !important;
+}
+
+body.light-theme .theme-switcher-bar,
+body.light-theme .lang-switcher {
+    background: rgba(250, 246, 238, 0.92) !important;
+    border-color: rgba(28, 25, 23, 0.16) !important;
+}
+
+body.light-theme .theme-switch-btn {
+    color: #57534e;
+}
+
+body.light-theme .theme-switch-btn.active {
+    background: #1c1917;
+    color: #f2ece0;
+}
+
+body.light-theme header,
+body.light-theme nav,
+body.light-theme main,
+body.light-theme section,
+body.light-theme article,
+body.light-theme .card,
+body.light-theme .panel {
+    background-color: rgba(250, 246, 238, 0.88) !important;
+    border-color: rgba(28, 25, 23, 0.14) !important;
+    color: #1c1917 !important;
+}
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme strong {
+    color: #1c1917 !important;
+}
+
+body.light-theme p,
+body.light-theme li,
+body.light-theme span,
+body.light-theme .muted,
+body.light-theme .subtitle {
+    color: #44403c !important;
+}
+
+body.light-theme a {
+    color: #b45309 !important;
+}
