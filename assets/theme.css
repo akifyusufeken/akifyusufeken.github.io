@@ -336,3 +336,28 @@ body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
 }
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-item-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.9rem;
+}
+
+.contact-item-icon img {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    object-fit: contain;
+    display: block;
+}
+
