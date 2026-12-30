@@ -6,10 +6,6 @@
     const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
 
     const CONTACT_LINKS = [
-        { key: 'linkedin', tr: 'LinkedIn', en: 'LinkedIn', href: 'https://www.linkedin.com/in/akifyusufeken' },
-        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ&scilu=&scisig=ANhW0C4AAAAAaxaseseiEpm-59HOZdzDlTQWIP4&gmla=AD5itAp-p2shWwZQOJF9-NlzniT_MeJe2MFau5izil3jOxt2n69-8ZBOA-6UvNxdLbTFw1GOmYB6c5DrW6hXdNqSAmBwGMyxNAO8Hw80C9Qe2TZY&sciund=10193418837243230998&gmla=AD5itAoX0NGKSMFuLaXpLtxNiPtNSLC6w9nBPKklIV5qEbKVzzZ2fzJlrhn0jSIpT1eHUMINKTOw4hEiURg_KoZ0Yvixfua47pYfxl0&sciund=18086853702179923791' },
-        { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
-        { key: 'github', tr: 'GitHub', en: 'GitHub', href: 'https://github.com/akifyusufeken' },
         { key: 'moep', tr: 'MoEP OS', en: 'MoEP OS', href: 'https://moep.com.tr/' },
         { key: 'inspire', tr: 'INSPIRE-HEP', en: 'INSPIRE-HEP', href: 'https://inspirehep.net/' },
         { key: 'science_explorer', tr: 'Science Explorer (ADS)', en: 'Science Explorer (ADS)', href: 'https://ui.adsabs.harvard.edu/' },
@@ -18,20 +14,47 @@
         { key: 'scopus', tr: 'Scopus', en: 'Scopus', href: 'https://www.scopus.com/' },
         { key: 'researchgate', tr: 'ResearchGate', en: 'ResearchGate', href: 'https://www.researchgate.net/' },
         { key: 'arbis', tr: 'ARBİS', en: 'ARBİS', href: 'https://arbis.tubitak.gov.tr/' },
-        { key: 'email', tr: 'E-posta', en: 'Email', href: 'akifyusufeken@ogr.iu.edu.tr' }
+        { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
+        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' }
     ];
 
-    const currentScript = document.currentScript;
-    const basePrefix = currentScript
-        ? (currentScript.getAttribute('src') || './assets/theme.js').replace(/assets\/theme\.js(?:\?.*)?$/, '')
-        : './';
+    function getBasePrefix() {
+        const script = document.currentScript || document.querySelector('script[src*="assets/theme.js"]');
+        if (script) {
+            const src = script.getAttribute('src') || '';
+            const cleaned = src.replace(/assets\/theme\.js(?:\?.*)?$/, '');
+            if (cleaned) return cleaned;
+        }
+        const path = window.location.pathname || '/';
+        if (path.includes('/blackhole/')) return '../';
+        const parts = path.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+        return parts.length > 1 ? '../' : './';
+    }
+
+    const basePrefix = getBasePrefix();
 
     function getTheme() {
-        return localStorage.getItem(THEME_KEY) || 'dark';
+        try {
+            return localStorage.getItem(THEME_KEY) || 'dark';
+        } catch (err) {
+            return 'dark';
+        }
+    }
+
+    function setThemeStorage(theme) {
+        try {
+            localStorage.setItem(THEME_KEY, theme);
+        } catch (err) {
+            // Depolama erişimi kısıtlıysa sessiz geç
+        }
     }
 
     function getLang() {
-        return localStorage.getItem(LANG_KEY) || 'tr';
+        try {
+            return localStorage.getItem(LANG_KEY) || 'tr';
+        } catch (err) {
+            return 'tr';
+        }
     }
 
     function isHomeOrBlackhole() {
@@ -76,6 +99,35 @@
         }
     }
 
+    function createContactIcon(href) {
+        const icon = document.createElement('span');
+        icon.className = 'contact-item-icon';
+
+        if (!href || href.startsWith('mailto:')) {
+            icon.textContent = '✉';
+            return icon;
+        }
+
+        let hostname = '';
+        try {
+            hostname = new URL(href).hostname;
+        } catch (err) {
+            icon.textContent = '↗';
+            return icon;
+        }
+
+        const img = document.createElement('img');
+        img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.addEventListener('error', () => {
+            if (img.parentNode) img.remove();
+            icon.textContent = '↗';
+        });
+        icon.appendChild(img);
+        return icon;
+    }
+
     function buildContactDropdown(lang) {
         const wrapper = document.createElement('div');
         wrapper.className = 'contact-menu-wrap';
@@ -91,37 +143,18 @@
         menu.className = 'contact-dropdown';
         menu.setAttribute('role', 'menu');
 
-                CONTACT_LINKS.forEach(item => {
+        CONTACT_LINKS.forEach(item => {
             const a = document.createElement('a');
             a.className = 'contact-item';
             a.setAttribute('role', 'menuitem');
             a.href = item.href;
             a.dataset.contactKey = item.key;
 
-            const icon = document.createElement('span');
-            icon.className = 'contact-item-icon';
-
-            if (item.href.startsWith('mailto:')) {
-                icon.textContent = '✉';
-            } else {
-                const img = document.createElement('img');
-                try {
-                    const domain = new URL(item.href).hostname;
-                    img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=32`;
-                } catch {
-                    img.src = '';
-                }
-                img.alt = '';
-                img.loading = 'lazy';
-                img.onerror = () => { icon.textContent = '↗'; };
-                icon.appendChild(img);
-            }
-
             const text = document.createElement('span');
             text.className = 'contact-item-label';
             text.textContent = lang === 'en' ? item.en : item.tr;
 
-            a.appendChild(icon);
+            a.appendChild(createContactIcon(item.href));
             a.appendChild(text);
 
             if (!item.href.startsWith('mailto:')) {
@@ -129,8 +162,6 @@
                 a.rel = 'noopener noreferrer';
             }
             menu.appendChild(a);
-        });
-
         });
 
         btn.addEventListener('click', (e) => {
@@ -149,25 +180,17 @@
         const lang = getLang();
         const dropdown = buildContactDropdown(lang);
 
-        const topControls = document.querySelector('.top-controls');
-        if (topControls) {
-            topControls.appendChild(dropdown);
-            return;
-        }
+        const target =
+            document.querySelector('.top-controls') ||
+            document.querySelector('.nav-right') ||
+            document.querySelector('.space-nav');
 
-        const navRight = document.querySelector('.nav-right');
-        if (navRight) {
-            navRight.appendChild(dropdown);
-            return;
-        }
-
-        const spaceNav = document.querySelector('.space-nav');
-        if (spaceNav) {
-            spaceNav.appendChild(dropdown);
+        if (target) {
+            target.appendChild(dropdown);
         }
     }
 
-        function syncContactLabels(lang) {
+    function syncContactLabels(lang) {
         const btn = document.querySelector('.contact-toggle-btn');
         if (btn) btn.textContent = lang === 'en' ? 'Contact' : 'İletişim';
 
@@ -178,9 +201,11 @@
         });
     }
 
-    function applyTheme(theme) {
+    function applyTheme(theme, persist) {
         const normalized = theme === 'light' ? 'light' : 'dark';
-        localStorage.setItem(THEME_KEY, normalized);
+        if (persist !== false) {
+            setThemeStorage(normalized);
+        }
 
         const isLight = normalized === 'light';
         const lang = getLang();
@@ -208,8 +233,7 @@
 
     function ensureThemeSwitcher() {
         if (isHomeOrBlackhole()) return;
-        const langSwitcher = document.querySelector('.lang-switcher');
-        if (!langSwitcher || document.querySelector('.theme-switcher-bar')) return;
+        if (document.querySelector('.theme-switcher-bar')) return;
 
         const lang = getLang();
         const bar = document.createElement('div');
@@ -220,24 +244,34 @@
             <button type="button" class="theme-switch-btn" data-theme-switch="light">${lang === 'en' ? 'Black Hole' : 'Kara Delik'}</button>
         `;
 
-        const navRight = langSwitcher.closest('.nav-right') || langSwitcher.parentElement;
-        if (navRight) {
+        const langSwitcher = document.querySelector('.lang-switcher');
+        const navRight = (langSwitcher && langSwitcher.closest('.nav-right')) || document.querySelector('.nav-right');
+        if (navRight && langSwitcher) {
             navRight.insertBefore(bar, langSwitcher);
+        } else if (navRight) {
+            navRight.prepend(bar);
+        } else {
+            const spaceNav = document.querySelector('.space-nav');
+            if (spaceNav) spaceNav.appendChild(bar);
         }
 
         bar.querySelectorAll('[data-theme-switch]').forEach(btn => {
             btn.addEventListener('click', () => {
-                applyTheme(btn.getAttribute('data-theme-switch'));
+                applyTheme(btn.getAttribute('data-theme-switch'), true);
             });
         });
     }
 
     function bindHomeSceneLinks() {
         if (!isHomeOrBlackhole()) return;
-        document.querySelectorAll('.pill-link').forEach(link => {
+        document.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 const href = link.getAttribute('href') || '';
-                localStorage.setItem(THEME_KEY, href.includes('blackhole') ? 'light' : 'dark');
+                if (href.includes('blackhole')) {
+                    setThemeStorage('light');
+                } else if (document.body.classList.contains('home-bh') && (href === '../' || href === '/' || href.endsWith('/index.html'))) {
+                    setThemeStorage('dark');
+                }
             });
         });
     }
@@ -263,28 +297,36 @@
         }
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function init() {
+        if (document.body.classList.contains('home-bh')) {
+            setThemeStorage('light');
+        } else if (document.body.classList.contains('home-sun')) {
+            setThemeStorage('dark');
+        }
+
         ensureThemeSwitcher();
         ensureContactMenu();
         bindHomeSceneLinks();
 
-        if (document.body.classList.contains('home-bh')) {
-            localStorage.setItem(THEME_KEY, 'light');
-        } else if (document.body.classList.contains('home-sun')) {
-            localStorage.setItem(THEME_KEY, 'dark');
-        }
-
-        applyTheme(getTheme());
+        applyTheme(getTheme(), false);
         syncLabelsWithLang();
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
+            if (btn.dataset.themeLangBound) return;
+            btn.dataset.themeLangBound = '1';
             btn.addEventListener('click', () => setTimeout(syncLabelsWithLang, 0));
         });
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 
     window.addEventListener('storage', (e) => {
         if (e.key === THEME_KEY || e.key === LANG_KEY) {
-            applyTheme(getTheme());
+            applyTheme(getTheme(), false);
             syncLabelsWithLang();
         }
     });
