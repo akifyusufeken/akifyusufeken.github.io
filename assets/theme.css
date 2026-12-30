@@ -123,3 +123,28 @@ body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
 }
+
+.space-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+.space-nav .sun-home-link,
+.space-nav .nav-links a,
+.space-nav .lang-btn,
+.theme-switch-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 1180px) {
+    .space-nav {
+        gap: 8px 12px;
+        padding: 10px 16px;
+    }
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
