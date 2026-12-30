@@ -10,7 +10,15 @@
         { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ&scilu=&scisig=ANhW0C4AAAAAaxaseseiEpm-59HOZdzDlTQWIP4&gmla=AD5itAp-p2shWwZQOJF9-NlzniT_MeJe2MFau5izil3jOxt2n69-8ZBOA-6UvNxdLbTFw1GOmYB6c5DrW6hXdNqSAmBwGMyxNAO8Hw80C9Qe2TZY&sciund=10193418837243230998&gmla=AD5itAoX0NGKSMFuLaXpLtxNiPtNSLC6w9nBPKklIV5qEbKVzzZ2fzJlrhn0jSIpT1eHUMINKTOw4hEiURg_KoZ0Yvixfua47pYfxl0&sciund=18086853702179923791' },
         { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
         { key: 'github', tr: 'GitHub', en: 'GitHub', href: 'https://github.com/akifyusufeken' },
-        { key: 'email', tr: 'E-posta', en: 'Email', href: 'mailto:iletisim@akifyusufeken.example' }
+        { key: 'moep', tr: 'MoEP OS', en: 'MoEP OS', href: 'https://moep.com.tr/' },
+        { key: 'inspire', tr: 'INSPIRE-HEP', en: 'INSPIRE-HEP', href: 'https://inspirehep.net/' },
+        { key: 'science_explorer', tr: 'Science Explorer (ADS)', en: 'Science Explorer (ADS)', href: 'https://ui.adsabs.harvard.edu/' },
+        { key: 'arxiv', tr: 'arXiv', en: 'arXiv', href: 'https://arxiv.org/' },
+        { key: 'semantic_scholar', tr: 'Semantic Scholar', en: 'Semantic Scholar', href: 'https://www.semanticscholar.org/' },
+        { key: 'scopus', tr: 'Scopus', en: 'Scopus', href: 'https://www.scopus.com/' },
+        { key: 'researchgate', tr: 'ResearchGate', en: 'ResearchGate', href: 'https://www.researchgate.net/' },
+        { key: 'arbis', tr: 'ARBİS', en: 'ARBİS', href: 'https://arbis.tubitak.gov.tr/' },
+        { key: 'email', tr: 'E-posta', en: 'Email', href: 'akifyusufeken@ogr.iu.edu.tr' }
     ];
 
     const currentScript = document.currentScript;
