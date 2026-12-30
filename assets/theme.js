@@ -15,30 +15,32 @@
         return localStorage.getItem(LANG_KEY) || 'tr';
     }
 
-    function isRootOrBlackhole() {
-        const path = window.location.pathname;
-        return path === '/' ||
-               (path.endsWith('/index.html') && path.split('/').length <= 2) ||
-               path.endsWith('/blackhole/') ||
-               path.endsWith('/blackhole/index.html');
+    function isHomeOrBlackhole() {
+        return document.body.classList.contains('home-sun') || document.body.classList.contains('home-bh');
     }
 
     function applyTheme(theme) {
         localStorage.setItem(THEME_KEY, theme);
         const isLight = theme === 'light';
-        document.body.classList.toggle('light-theme', isLight);
+
+        if (!isHomeOrBlackhole()) {
+            document.body.classList.toggle('light-theme', isLight);
+        } else {
+            document.body.classList.remove('light-theme');
+        }
 
         document.querySelectorAll('[data-theme-switch]').forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-theme-switch') === theme);
         });
 
         const homeTarget = isLight ? `${basePrefix}blackhole/` : basePrefix;
-        document.querySelectorAll('a[data-home-link], a[href="../"], a[href="../blackhole/"]').forEach(link => {
+        document.querySelectorAll('a[data-home-link]').forEach(link => {
             link.setAttribute('href', homeTarget);
         });
     }
 
     function ensureThemeSwitcher() {
+        if (isHomeOrBlackhole()) return;
         const langSwitcher = document.querySelector('.lang-switcher');
         if (!langSwitcher || document.querySelector('.theme-switcher-bar')) return;
 
@@ -51,41 +53,29 @@
             <button type="button" class="theme-switch-btn" data-theme-switch="light">${lang === 'en' ? 'Black Hole' : 'Kara Delik'}</button>
         `;
 
-        const parent = langSwitcher.parentElement;
-        if (parent && parent !== document.body && parent.classList.contains('top-controls')) {
-            parent.insertBefore(bar, langSwitcher);
-        } else {
-            const wrapper = document.createElement('div');
-            wrapper.className = 'top-controls-sync';
-            const computed = getComputedStyle(langSwitcher);
-            wrapper.style.position = 'fixed';
-            wrapper.style.top = computed.top !== 'auto' ? computed.top : '20px';
-            wrapper.style.right = computed.right !== 'auto' ? computed.right : '24px';
-            wrapper.style.zIndex = '60';
-            wrapper.style.display = 'flex';
-            wrapper.style.alignItems = 'center';
-            wrapper.style.gap = '8px';
-
-            langSwitcher.style.position = 'static';
-            langSwitcher.style.top = 'auto';
-            langSwitcher.style.right = 'auto';
-
-            document.body.appendChild(wrapper);
-            wrapper.appendChild(bar);
-            wrapper.appendChild(langSwitcher);
+        // Sabit (fixed) kutu yerine doğrudan menünün (.nav-right) içine yerleştir
+        const navRight = langSwitcher.closest('.nav-right') || langSwitcher.parentElement;
+        if (navRight) {
+            navRight.insertBefore(bar, langSwitcher);
         }
 
         bar.querySelectorAll('[data-theme-switch]').forEach(btn => {
             btn.addEventListener('click', () => {
                 const chosen = btn.getAttribute('data-theme-switch');
                 applyTheme(chosen);
-                if (isRootOrBlackhole()) {
-                    const onBlackhole = window.location.pathname.includes('/blackhole/');
-                    if (chosen === 'light' && !onBlackhole) {
-                        window.location.href = `${basePrefix}blackhole/`;
-                    } else if (chosen === 'dark' && onBlackhole) {
-                        window.location.href = basePrefix;
-                    }
+            });
+        });
+    }
+
+    function bindHomeSceneLinks() {
+        if (!isHomeOrBlackhole()) return;
+        document.querySelectorAll('.pill-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const href = link.getAttribute('href') || '';
+                if (href.includes('blackhole')) {
+                    localStorage.setItem(THEME_KEY, 'light');
+                } else {
+                    localStorage.setItem(THEME_KEY, 'dark');
                 }
             });
         });
@@ -101,6 +91,14 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         ensureThemeSwitcher();
+        bindHomeSceneLinks();
+
+        if (document.body.classList.contains('home-bh')) {
+            localStorage.setItem(THEME_KEY, 'light');
+        } else if (document.body.classList.contains('home-sun')) {
+            localStorage.setItem(THEME_KEY, 'dark');
+        }
+
         applyTheme(getTheme());
         syncLabelsWithLang();
 
