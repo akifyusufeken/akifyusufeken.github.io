@@ -27,8 +27,14 @@
 }
 
 body.light-theme {
-    background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%) !important;
+    background: radial-gradient(circle at 50% 45%, #f2ece0 0%, #e8dfd0 58%, #dcd1be 100%) !important;
     color: #1c1917 !important;
+}
+
+body.light-theme .blackhole-stage,
+body.light-theme .cosmos-stage {
+    background: transparent !important;
+    border: none !important;
 }
 
 body.light-theme .theme-switcher-bar,
@@ -46,14 +52,12 @@ body.light-theme .theme-switch-btn.active {
     color: #f2ece0;
 }
 
-body.light-theme header,
-body.light-theme nav,
-body.light-theme main,
-body.light-theme section,
-body.light-theme article,
+body.light-theme .space-nav,
+body.light-theme .page-container,
+body.light-theme .item-card,
 body.light-theme .card,
 body.light-theme .panel {
-    background-color: rgba(250, 246, 238, 0.88) !important;
+    background-color: rgba(250, 246, 238, 0.9) !important;
     border-color: rgba(28, 25, 23, 0.14) !important;
     color: #1c1917 !important;
 }
@@ -67,12 +71,7 @@ body.light-theme strong {
 
 body.light-theme p,
 body.light-theme li,
-body.light-theme span,
 body.light-theme .muted,
 body.light-theme .subtitle {
     color: #44403c !important;
-}
-
-body.light-theme a {
-    color: #b45309 !important;
 }
