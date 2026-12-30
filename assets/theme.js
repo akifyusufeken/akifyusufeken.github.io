@@ -19,9 +19,36 @@
         return document.body.classList.contains('home-sun') || document.body.classList.contains('home-bh');
     }
 
+    function syncHomeBrand(theme, lang) {
+        const homeLink = document.querySelector('a[data-home-link]');
+        if (!homeLink) return;
+
+        const isLight = theme === 'light';
+        const labelSpan = homeLink.querySelector('span[data-tr]') || homeLink.lastElementChild;
+        if (labelSpan) {
+            if (isLight) {
+                labelSpan.textContent = lang === 'en' ? 'Black Hole · Home' : 'Kara Delik · Ana Sayfa';
+            } else {
+                labelSpan.textContent = lang === 'en' ? 'Sun · Home' : 'Güneş · Ana Sayfa';
+            }
+        }
+
+        const miniSun = homeLink.querySelector('.mini-sun');
+        if (miniSun) {
+            if (isLight) {
+                miniSun.style.background = 'radial-gradient(circle at 50% 50%, #05070c 62%, #d97706 78%, #1c1917 100%)';
+                miniSun.style.boxShadow = '0 0 10px rgba(28, 25, 23, 0.45)';
+            } else {
+                miniSun.style.background = '';
+                miniSun.style.boxShadow = '';
+            }
+        }
+    }
+
     function applyTheme(theme) {
         localStorage.setItem(THEME_KEY, theme);
         const isLight = theme === 'light';
+        const lang = getLang();
 
         if (!isHomeOrBlackhole()) {
             document.body.classList.toggle('light-theme', isLight);
@@ -37,6 +64,8 @@
         document.querySelectorAll('a[data-home-link]').forEach(link => {
             link.setAttribute('href', homeTarget);
         });
+
+        syncHomeBrand(theme, lang);
     }
 
     function ensureThemeSwitcher() {
@@ -53,7 +82,6 @@
             <button type="button" class="theme-switch-btn" data-theme-switch="light">${lang === 'en' ? 'Black Hole' : 'Kara Delik'}</button>
         `;
 
-        // Sabit (fixed) kutu yerine doğrudan menünün (.nav-right) içine yerleştir
         const navRight = langSwitcher.closest('.nav-right') || langSwitcher.parentElement;
         if (navRight) {
             navRight.insertBefore(bar, langSwitcher);
@@ -83,10 +111,12 @@
 
     function syncLabelsWithLang() {
         const lang = getLang();
+        const theme = getTheme();
         const sunBtn = document.querySelector('[data-theme-switch="dark"]');
         const bhBtn = document.querySelector('[data-theme-switch="light"]');
         if (sunBtn) sunBtn.textContent = lang === 'en' ? 'Sun' : 'Güneş';
         if (bhBtn) bhBtn.textContent = lang === 'en' ? 'Black Hole' : 'Kara Delik';
+        syncHomeBrand(theme, lang);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -108,7 +138,9 @@
     });
 
     window.addEventListener('storage', (e) => {
-        if (e.key === THEME_KEY) applyTheme(getTheme());
-        if (e.key === LANG_KEY) syncLabelsWithLang();
+        if (e.key === THEME_KEY || e.key === LANG_KEY) {
+            applyTheme(getTheme());
+            syncLabelsWithLang();
+        }
     });
 })();
