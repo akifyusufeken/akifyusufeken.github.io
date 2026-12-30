@@ -1,3 +1,4 @@
+/* Ortak Tema & Geçiş Kontrolleri */
 .theme-switcher-bar {
     display: inline-flex;
     align-items: center;
@@ -28,8 +29,11 @@
     color: #05070e;
 }
 
-/* Menü daraldığında/yakınlaştırıldığında öğeler üst üste binmek yerine alt satıra insin */
+/* Alt sayfa navigasyonu (yakınlaştırma ve dar ekranlarda taşmayı önle) */
 .space-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -51,12 +55,124 @@
     gap: 4px;
 }
 
-/* Sahne kapsayıcıları her zaman şeffaf kalsın */
+.space-nav .sun-home-link,
+.space-nav .nav-links a,
+.space-nav .lang-btn,
+.theme-switch-btn {
+    white-space: nowrap;
+}
+
+/* Sahne kapsayıcıları şeffaf kalsın (kare kutu oluşmasın) */
 .cosmos-stage,
 .blackhole-stage {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    will-change: transform;
+}
+
+/* Sabit media query sıçramalarını devre dışı bırak (ölçek JS ile kesintisiz yapılır) */
+@media (max-width: 1024px) {
+    body.home-sun .cosmos-stage,
+    body.home-bh .blackhole-stage {
+        transform: none;
+    }
+}
+
+@media (max-width: 720px) {
+    body.home-sun .cosmos-stage,
+    body.home-bh .blackhole-stage {
+        transform: none;
+    }
+}
+
+@media (max-width: 400px) {
+    body.home-sun .cosmos-stage,
+    body.home-bh .blackhole-stage {
+        transform: none;
+    }
+}
+
+/* Tablet ve mobil uyum */
+@media (max-width: 1180px) {
+    .space-nav {
+        gap: 8px 12px;
+        padding: 10px 16px;
+    }
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 720px) {
+    body.home-sun,
+    body.home-bh {
+        overflow: hidden;
+        touch-action: pan-x pan-y;
+    }
+
+    body.home-sun header,
+    body.home-bh header {
+        top: 12px;
+        left: 14px;
+        right: 14px;
+        max-width: none;
+    }
+
+    body.home-sun .top-controls,
+    body.home-bh .top-controls {
+        top: 62px;
+        right: 14px;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    body.home-sun .pill-btn,
+    body.home-sun .pill-link,
+    body.home-bh .pill-btn,
+    body.home-bh .pill-link {
+        font-size: 0.72rem;
+        padding: 4px 9px;
+    }
+
+    .space-nav {
+        padding: 10px 12px;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+    }
+
+    .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-links a {
+        font-size: 0.78rem;
+        padding: 5px 9px;
+        flex-shrink: 0;
+    }
+
+    .theme-switcher-bar,
+    .lang-switcher {
+        transform: scale(0.95);
+        transform-origin: left center;
+    }
 }
 
 /* Alt sayfalarda (kartlı yapılarda) açık kum teması */
@@ -94,7 +210,6 @@ body.light-theme:not(.home-sun):not(.home-bh) .panel {
     color: #1c1917;
 }
 
-/* Açık temada kaybolan beyaz yazıları koyu renge çevir */
 body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link,
 body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link span {
     color: #1c1917 !important;
@@ -123,28 +238,3 @@ body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
 }
-
-.space-nav {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-}
-
-.space-nav .sun-home-link,
-.space-nav .nav-links a,
-.space-nav .lang-btn,
-.theme-switch-btn {
-    white-space: nowrap;
-}
-
-@media (max-width: 1180px) {
-    .space-nav {
-        gap: 8px 12px;
-        padding: 10px 16px;
-    }
-    .nav-right {
-        width: 100%;
-        justify-content: space-between;
-    }
-}
-
