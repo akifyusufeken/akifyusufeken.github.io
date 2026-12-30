@@ -119,6 +119,50 @@
         syncHomeBrand(theme, lang);
     }
 
+    function updateStageScale() {
+        const stage = document.querySelector('body.home-sun .cosmos-stage, body.home-bh .blackhole-stage');
+        if (!stage) return;
+
+        const baseSize = 960;
+        const isMobile = window.innerWidth <= 720;
+        const topReserve = isMobile ? 116 : 24;
+        const sideReserve = isMobile ? 16 : 24;
+        const vw = Math.max(window.innerWidth - sideReserve, 240);
+        const vh = Math.max(window.innerHeight - topReserve, 240);
+
+        const scale = Math.min(1, vw / baseSize, vh / baseSize);
+        const clampedScale = Math.max(scale, 0.24);
+        stage.style.transform = `translateY(${isMobile ? 28 : 0}px) scale(${clampedScale.toFixed(4)})`;
+    }
+
+    function guardMaxZoom() {
+        let lastTouchEnd = 0;
+
+        window.addEventListener('wheel', (e) => {
+            const vpScale = window.visualViewport ? window.visualViewport.scale : 1;
+            if (e.ctrlKey && e.deltaY < 0 && (window.devicePixelRatio >= 2 || vpScale >= 2)) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        window.addEventListener('keydown', (e) => {
+            const vpScale = window.visualViewport ? window.visualViewport.scale : 1;
+            if (e.ctrlKey && (e.key === '+' || e.key === '=')) {
+                if (window.devicePixelRatio >= 2 || vpScale >= 2) {
+                    e.preventDefault();
+                }
+            }
+        });
+
+        document.addEventListener('touchend', (e) => {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 280 && e.touches.length === 0) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, { passive: false });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         ensureThemeSwitcher();
         bindHomeSceneLinks();
@@ -131,11 +175,19 @@
 
         applyTheme(getTheme());
         syncLabelsWithLang();
+        updateStageScale();
+        guardMaxZoom();
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => setTimeout(syncLabelsWithLang, 0));
         });
     });
+
+    window.addEventListener('resize', updateStageScale);
+    window.addEventListener('orientationchange', () => setTimeout(updateStageScale, 120));
+    if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', updateStageScale);
+    }
 
     window.addEventListener('storage', (e) => {
         if (e.key === THEME_KEY || e.key === LANG_KEY) {
