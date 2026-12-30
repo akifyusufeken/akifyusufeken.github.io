@@ -5,17 +5,58 @@
     const SUN_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb703'/%3E%3C/svg%3E";
     const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
 
+    const SVG_GLOBE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18'/%3E%3C/svg%3E";
+
     const CONTACT_LINKS = [
-        { key: 'moep', tr: 'MoEP OS', en: 'MoEP OS', href: 'https://moep.com.tr/' },
-        { key: 'inspire', tr: 'INSPIRE-HEP', en: 'INSPIRE-HEP', href: 'https://inspirehep.net/' },
+        {
+            key: 'moep',
+            tr: 'MoEP OS',
+            en: 'MoEP OS',
+            href: 'https://moep.com.tr/',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230f172a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f59e0b'/%3E%3C/svg%3E"
+        },
+        {
+            key: 'inspire',
+            tr: 'INSPIRE-HEP',
+            en: 'INSPIRE-HEP',
+            href: 'https://inspirehep.net/',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2942'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='16' font-weight='700'%3Ei%3C/text%3E%3C/svg%3E"
+        },
         { key: 'science_explorer', tr: 'Science Explorer (ADS)', en: 'Science Explorer (ADS)', href: 'https://ui.adsabs.harvard.edu/' },
         { key: 'arxiv', tr: 'arXiv', en: 'arXiv', href: 'https://arxiv.org/' },
         { key: 'semantic_scholar', tr: 'Semantic Scholar', en: 'Semantic Scholar', href: 'https://www.semanticscholar.org/' },
-        { key: 'scopus', tr: 'Scopus', en: 'Scopus', href: 'https://www.scopus.com/' },
+        {
+            key: 'scopus',
+            tr: 'Scopus',
+            en: 'Scopus',
+            href: 'https://www.scopus.com/',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e9711c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='12' font-weight='700'%3ESC%3C/text%3E%3C/svg%3E"
+        },
         { key: 'researchgate', tr: 'ResearchGate', en: 'ResearchGate', href: 'https://www.researchgate.net/' },
-        { key: 'arbis', tr: 'ARBİS', en: 'ARBİS', href: 'https://arbis.tubitak.gov.tr/' },
+        {
+            key: 'arbis',
+            tr: 'ARBİS',
+            en: 'ARBİS',
+            href: 'https://arbis.tubitak.gov.tr/',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e3a5f'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23f8fafc' font-family='sans-serif' font-size='11' font-weight='700'%3EAB%3C/text%3E%3C/svg%3E"
+        },
         { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
-        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' }
+        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' },
+        {
+            key: 'linkedin',
+            tr: 'LinkedIn',
+            en: 'LinkedIn',
+            href: 'https://www.linkedin.com/',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a66c2'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='14' font-weight='700'%3Ein%3C/text%3E%3C/svg%3E"
+        },
+        {
+            key: 'github',
+            tr: 'GitHub',
+            en: 'GitHub',
+            href: 'https://github.com/akifyusufeken',
+            icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23181717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
+        },
+        { key: 'email', tr: 'E-posta', en: 'Email', href: 'mailto:iletisim@akifyusufeken.example' }
     ];
 
     function getBasePrefix() {
@@ -99,32 +140,55 @@
         }
     }
 
-    function createContactIcon(href) {
+    function createContactIcon(item) {
         const icon = document.createElement('span');
         icon.className = 'contact-item-icon';
 
+        const href = item.href || '';
         if (!href || href.startsWith('mailto:')) {
             icon.textContent = '✉';
             return icon;
         }
 
-        let hostname = '';
-        try {
-            hostname = new URL(href).hostname;
-        } catch (err) {
-            icon.textContent = '↗';
-            return icon;
-        }
-
         const img = document.createElement('img');
-        img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`;
         img.alt = '';
         img.loading = 'lazy';
-        img.addEventListener('error', () => {
-            if (img.parentNode) img.remove();
-            icon.textContent = '↗';
+
+        let googleUrl = '';
+        try {
+            const hostname = new URL(href).hostname;
+            googleUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(hostname)}&sz=32`;
+        } catch (err) {
+            googleUrl = '';
+        }
+
+        const fallbackChain = [item.icon, googleUrl].filter(Boolean);
+        let stage = 0;
+
+        function tryNext() {
+            if (stage >= fallbackChain.length) {
+                if (img.parentNode) img.remove();
+                icon.textContent = '↗';
+                return;
+            }
+            const nextSrc = fallbackChain[stage++];
+            if (nextSrc === SVG_GLOBE) {
+                if (img.parentNode) img.remove();
+                icon.textContent = '↗';
+                return;
+            }
+            img.src = nextSrc;
+        }
+
+        img.addEventListener('load', () => {
+            if (img.naturalWidth <= 16 && img.src.includes('google.com/s2/favicons') && item.icon) {
+                img.src = item.icon;
+            }
         });
+        img.addEventListener('error', tryNext);
+
         icon.appendChild(img);
+        tryNext();
         return icon;
     }
 
@@ -154,7 +218,7 @@
             text.className = 'contact-item-label';
             text.textContent = lang === 'en' ? item.en : item.tr;
 
-            a.appendChild(createContactIcon(item.href));
+            a.appendChild(createContactIcon(item));
             a.appendChild(text);
 
             if (!item.href.startsWith('mailto:')) {
