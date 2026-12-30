@@ -50,7 +50,7 @@
             href: 'https://github.com/akifyusufeken',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23181717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
         },
-        { key: 'email', tr: 'E-posta', en: 'Email', href: 'akifyusufeken@ogr.iu.edu.tr' }
+        { key: 'email', tr: 'E-posta', en: 'Email', href: 'https://akifyusufeken@ogr.iu.edu.tr' }
     ];
 
     function getBasePrefix() {
