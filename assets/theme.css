@@ -29,6 +29,76 @@
     color: #05070e;
 }
 
+/* Üst Kısım İletişim Menüsü */
+.contact-menu-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.contact-toggle-btn {
+    background: rgba(10, 15, 30, 0.85);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-toggle-btn:hover {
+    border-color: #ffb703;
+}
+
+.contact-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 225px;
+    background: rgba(10, 15, 30, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    z-index: 120;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-dropdown.open {
+    display: flex;
+}
+
+.contact-item {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 8px 10px;
+    border-radius: 9px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.contact-item:hover {
+    background: rgba(255, 183, 3, 0.16);
+    color: #ffb703;
+}
+
+/* Kara Delik Modunda Alt Sayfa Sol Üst Simge */
+body.theme-blackhole a[data-home-link] .mini-sun,
+body.theme-blackhole a[data-home-link] .brand-icon,
+body.theme-blackhole a[data-home-link] .home-icon {
+    background: radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%) !important;
+    box-shadow: 0 0 10px rgba(2, 3, 5, 0.75) !important;
+    border-color: #1c1917 !important;
+}
+
 /* Alt Sayfa Navigasyonu */
 .space-nav {
     position: sticky;
@@ -40,7 +110,7 @@
     justify-content: space-between;
     gap: 10px 16px;
     max-width: 100%;
-    overflow-x: clip;
+    overflow: visible;
 }
 
 .nav-right {
@@ -65,21 +135,12 @@
     white-space: nowrap;
 }
 
-/* Sahne Kapsayıcıları (Kare Kutu Oluşmasın) */
+/* Sahne Kapsayıcıları */
 .cosmos-stage,
 .blackhole-stage {
     background: transparent;
     border: none;
     box-shadow: none;
-    transform-origin: center center;
-    will-change: transform;
-}
-
-/* Ana Sahne Yüksek Yakınlaştırma Koruması */
-body.home-sun,
-body.home-bh {
-    min-height: 100dvh;
-    overflow: hidden;
 }
 
 body.home-sun header,
@@ -120,21 +181,8 @@ body.home-bh .top-controls {
         justify-content: flex-end;
     }
 
-    body.home-sun .pill-btn,
-    body.home-sun .pill-link,
-    body.home-bh .pill-btn,
-    body.home-bh .pill-link {
-        font-size: 0.72rem;
-        padding: 4px 9px;
-    }
-
     .space-nav {
         padding: 10px 12px;
-    }
-
-    .nav-right {
-        justify-content: flex-start;
-        gap: 6px;
     }
 
     .nav-links {
@@ -155,6 +203,11 @@ body.home-bh .top-controls {
         padding: 5px 9px;
         flex-shrink: 0;
     }
+
+    .contact-dropdown {
+        right: 0;
+        min-width: 205px;
+    }
 }
 
 /* Alt Sayfalarda Açık (Kum) Tema */
@@ -168,9 +221,25 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
-body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
+body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher,
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(28, 25, 23, 0.16);
+    border-color: rgba(28, 25, 23, 0.18);
+    color: #1c1917;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
+    background: rgba(250, 246, 238, 0.98);
+    border-color: rgba(28, 25, 23, 0.18);
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
+    color: #1c1917;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-item:hover {
+    background: rgba(28, 25, 23, 0.08);
+    color: #c2591b;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
