@@ -6,6 +6,7 @@
     border-radius: 999px;
     padding: 3px;
     backdrop-filter: blur(8px);
+    flex-shrink: 0;
 }
 
 .theme-switch-btn {
@@ -19,6 +20,7 @@
     border-radius: 999px;
     cursor: pointer;
     transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .theme-switch-btn.active {
@@ -26,7 +28,30 @@
     color: #05070e;
 }
 
-/* Sahne kapsayıcıları her zaman şeffaf kalsın (kare kutu oluşmasın) */
+/* Menü daraldığında/yakınlaştırıldığında öğeler üst üste binmek yerine alt satıra insin */
+.space-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+.nav-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Sahne kapsayıcıları her zaman şeffaf kalsın */
 .cosmos-stage,
 .blackhole-stage {
     background: transparent !important;
@@ -38,6 +63,10 @@
 body.light-theme:not(.home-sun):not(.home-bh) {
     background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .stars {
+    opacity: 0.12;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
@@ -60,9 +89,25 @@ body.light-theme:not(.home-sun):not(.home-bh) .page-container,
 body.light-theme:not(.home-sun):not(.home-bh) .item-card,
 body.light-theme:not(.home-sun):not(.home-bh) .card,
 body.light-theme:not(.home-sun):not(.home-bh) .panel {
-    background-color: rgba(250, 246, 238, 0.92);
+    background-color: rgba(250, 246, 238, 0.94);
     border-color: rgba(28, 25, 23, 0.14);
     color: #1c1917;
+}
+
+/* Açık temada kaybolan beyaz yazıları koyu renge çevir */
+body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link,
+body.light-theme:not(.home-sun):not(.home-bh) .sun-home-link span {
+    color: #1c1917 !important;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .nav-links a {
+    color: #57534e !important;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .nav-links a:hover,
+body.light-theme:not(.home-sun):not(.home-bh) .nav-links a.active {
+    color: #1c1917 !important;
+    background: rgba(28, 25, 23, 0.08) !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) h1,
