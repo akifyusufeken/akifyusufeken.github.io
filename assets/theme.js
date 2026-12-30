@@ -1,8 +1,15 @@
 (function () {
     const THEME_KEY = 'siteTheme';
     const LANG_KEY = 'siteLang';
-    const BASE_STAGE_SIZE = 960;
-    const MIN_DESKTOP_SCALE = 0.9;
+
+    const CONTACT_LINKS = [
+        { key: 'linkedin', tr: 'LinkedIn', en: 'LinkedIn', href: 'https://www.linkedin.com/' },
+        { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/' },
+        { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/' },
+        { key: 'github', tr: 'GitHub', en: 'GitHub', href: 'https://github.com/akifyusufeken' },
+        { key: 'substack', tr: 'Substack (Yörüngedeki Kitaplar)', en: 'Substack', href: 'https://substack.com/' },
+        { key: 'email', tr: 'E-posta', en: 'Email', href: 'mailto:iletisim@akifyusufeken.example' }
+    ];
 
     const currentScript = document.currentScript;
     const basePrefix = currentScript
@@ -33,16 +40,92 @@
                 : (lang === 'en' ? 'Sun · Home' : 'Güneş · Ana Sayfa');
         }
 
-        const miniSun = homeLink.querySelector('.mini-sun');
-        if (miniSun) {
+        const iconEl = homeLink.querySelector('.mini-sun, .brand-icon, .home-icon') || homeLink.firstElementChild;
+        if (iconEl && iconEl !== labelSpan) {
+            iconEl.classList.toggle('is-blackhole', isLight);
             if (isLight) {
-                miniSun.style.background = 'radial-gradient(circle at 50% 50%, #05070c 62%, #d97706 78%, #1c1917 100%)';
-                miniSun.style.boxShadow = '0 0 10px rgba(28, 25, 23, 0.45)';
+                iconEl.style.setProperty('background', 'radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%)', 'important');
+                iconEl.style.setProperty('box-shadow', '0 0 10px rgba(2, 3, 5, 0.75)', 'important');
+                iconEl.style.setProperty('border-color', '#1c1917', 'important');
             } else {
-                miniSun.style.background = '';
-                miniSun.style.boxShadow = '';
+                iconEl.style.removeProperty('background');
+                iconEl.style.removeProperty('box-shadow');
+                iconEl.style.removeProperty('border-color');
             }
         }
+    }
+
+    function buildContactDropdown(lang) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'contact-menu-wrap';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'contact-toggle-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-haspopup', 'menu');
+        btn.textContent = lang === 'en' ? 'Contact' : 'İletişim';
+
+        const menu = document.createElement('div');
+        menu.className = 'contact-dropdown';
+        menu.setAttribute('role', 'menu');
+
+        CONTACT_LINKS.forEach(item => {
+            const a = document.createElement('a');
+            a.className = 'contact-item';
+            a.setAttribute('role', 'menuitem');
+            a.href = item.href;
+            a.dataset.contactKey = item.key;
+            a.textContent = lang === 'en' ? item.en : item.tr;
+            if (!item.href.startsWith('mailto:')) {
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+            }
+            menu.appendChild(a);
+        });
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        wrapper.appendChild(btn);
+        wrapper.appendChild(menu);
+        return wrapper;
+    }
+
+    function ensureContactMenu() {
+        if (document.querySelector('.contact-menu-wrap')) return;
+        const lang = getLang();
+        const dropdown = buildContactDropdown(lang);
+
+        const topControls = document.querySelector('.top-controls');
+        if (topControls) {
+            topControls.appendChild(dropdown);
+            return;
+        }
+
+        const navRight = document.querySelector('.nav-right');
+        if (navRight) {
+            navRight.appendChild(dropdown);
+            return;
+        }
+
+        const spaceNav = document.querySelector('.space-nav');
+        if (spaceNav) {
+            spaceNav.appendChild(dropdown);
+        }
+    }
+
+    function syncContactLabels(lang) {
+        const btn = document.querySelector('.contact-toggle-btn');
+        if (btn) btn.textContent = lang === 'en' ? 'Contact' : 'İletişim';
+
+        document.querySelectorAll('.contact-dropdown .contact-item').forEach(a => {
+            const found = CONTACT_LINKS.find(x => x.key === a.dataset.contactKey);
+            if (found) a.textContent = lang === 'en' ? found.en : found.tr;
+        });
     }
 
     function applyTheme(theme) {
@@ -57,6 +140,8 @@
         } else {
             document.body.classList.remove('light-theme');
         }
+
+        document.body.classList.toggle('theme-blackhole', isLight);
 
         document.querySelectorAll('[data-theme-switch]').forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-theme-switch') === normalized);
@@ -114,40 +199,22 @@
         if (sunBtn) sunBtn.textContent = lang === 'en' ? 'Sun' : 'Güneş';
         if (bhBtn) bhBtn.textContent = lang === 'en' ? 'Black Hole' : 'Kara Delik';
         syncHomeBrand(theme, lang);
+        syncContactLabels(lang);
     }
 
-    function updateStageScale() {
-        const stage = document.querySelector('body.home-sun .cosmos-stage, body.home-bh .blackhole-stage');
-        if (!stage) return;
-
-        const vv = window.visualViewport;
-        const viewW = vv ? vv.width : window.innerWidth;
-        const viewH = vv ? vv.height : window.innerHeight;
-        const isMobile = viewW <= 720;
-
-        const reserveW = isMobile ? 24 : 48;
-        const reserveH = isMobile ? 132 : 48;
-        const availW = Math.max(viewW - reserveW, 240);
-        const availH = Math.max(viewH - reserveH, 240);
-
-        const rawScale = Math.min(1, availW / BASE_STAGE_SIZE, availH / BASE_STAGE_SIZE);
-        const scale = isMobile ? Math.max(0.34, rawScale) : Math.max(MIN_DESKTOP_SCALE, rawScale);
-        const offsetY = isMobile ? 24 : 0;
-
-        stage.style.transform = `translateY(${offsetY}px) scale(${scale.toFixed(4)})`;
-    }
-
-    let rafId = null;
-    function scheduleStageScale() {
-        if (rafId !== null) return;
-        rafId = window.requestAnimationFrame(() => {
-            rafId = null;
-            updateStageScale();
-        });
-    }
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.contact-menu-wrap')) {
+            document.querySelectorAll('.contact-dropdown.open').forEach(menu => {
+                menu.classList.remove('open');
+                const btn = menu.previousElementSibling;
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         ensureThemeSwitcher();
+        ensureContactMenu();
         bindHomeSceneLinks();
 
         if (document.body.classList.contains('home-bh')) {
@@ -158,19 +225,11 @@
 
         applyTheme(getTheme());
         syncLabelsWithLang();
-        updateStageScale();
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => setTimeout(syncLabelsWithLang, 0));
         });
     });
-
-    window.addEventListener('resize', scheduleStageScale, { passive: true });
-    window.addEventListener('orientationchange', () => setTimeout(scheduleStageScale, 120), { passive: true });
-
-    if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', scheduleStageScale, { passive: true });
-    }
 
     window.addEventListener('storage', (e) => {
         if (e.key === THEME_KEY || e.key === LANG_KEY) {
