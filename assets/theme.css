@@ -29,7 +29,7 @@
     color: #05070e;
 }
 
-/* Üst Kısım İletişim Menüsü */
+/* Üst Kısım İletişim Menüsü (Varsayılan / Güneş: Sarı) */
 .contact-menu-wrap {
     position: relative;
     display: inline-flex;
@@ -38,22 +38,23 @@
 }
 
 .contact-toggle-btn {
-    background: rgba(10, 15, 30, 0.85);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #ffb703;
+    color: #05070e;
+    border: 1px solid rgba(255, 183, 3, 0.9);
     border-radius: 999px;
-    padding: 6px 12px;
+    padding: 6px 13px;
     font-family: inherit;
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    backdrop-filter: blur(8px);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 4px 14px rgba(255, 183, 3, 0.25);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .contact-toggle-btn:hover {
-    border-color: #ffb703;
+    background: #ffd166;
+    border-color: #ffd166;
 }
 
 .contact-dropdown {
@@ -88,6 +89,28 @@
 .contact-item:hover {
     background: rgba(255, 183, 3, 0.16);
     color: #ffb703;
+}
+
+/* Kara Delik Ana Sayfasında Buton Renkleri */
+body.home-bh .pill-btn.active,
+body.home-bh .pill-link.active,
+body.theme-blackhole .pill-btn.active {
+    background: #1c1917;
+    color: #f2ece0;
+}
+
+body.home-bh .contact-toggle-btn,
+body.theme-blackhole .contact-toggle-btn {
+    background: #1c1917;
+    color: #f2ece0;
+    border-color: #1c1917;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.22);
+}
+
+body.home-bh .contact-toggle-btn:hover,
+body.theme-blackhole .contact-toggle-btn:hover {
+    background: #292524;
+    border-color: #292524;
 }
 
 /* Kara Delik Modunda Alt Sayfa Sol Üst Simge */
@@ -221,11 +244,35 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
-body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher,
-body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
+body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(28, 25, 23, 0.18);
-    color: #1c1917;
+    border-color: rgba(28, 25, 23, 0.16);
+}
+
+/* Dil değiştirme tuşunu Kara Delik / açık temada siyaha çek */
+body.light-theme:not(.home-sun):not(.home-bh) .lang-btn,
+body.light-theme:not(.home-sun):not(.home-bh) .pill-btn {
+    color: #57534e;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .lang-btn.active,
+body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher .active,
+body.light-theme:not(.home-sun):not(.home-bh) .pill-btn.active {
+    background: #1c1917 !important;
+    color: #f2ece0 !important;
+}
+
+/* İletişim butonu Kara Delik / açık temada siyah */
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
+    background: #1c1917 !important;
+    color: #f2ece0 !important;
+    border-color: #1c1917 !important;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.2) !important;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover {
+    background: #292524 !important;
+    border-color: #292524 !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
