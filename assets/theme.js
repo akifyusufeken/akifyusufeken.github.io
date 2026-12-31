@@ -77,9 +77,7 @@
     function setThemeStorage(theme) {
         try {
             localStorage.setItem(THEME_KEY, theme);
-        } catch (err) {
-            // Depolama erişimi kısıtlıysa sessiz geç
-        }
+        } catch (err) {}
     }
 
     function getLang() {
@@ -92,6 +90,33 @@
 
     function isHomeOrBlackhole() {
         return document.body.classList.contains('home-sun') || document.body.classList.contains('home-bh');
+    }
+
+    function closeAllMenus(exceptMenu) {
+        document.querySelectorAll('.contact-dropdown.open, .mobile-sections-menu.open').forEach(menu => {
+            if (menu === exceptMenu) return;
+            menu.classList.remove('open');
+            const btn = menu.previousElementSibling;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    function positionMenuBelowButton(btn, menu) {
+        if (!btn || !menu) return;
+        if (window.innerWidth > 720) {
+            menu.style.left = '';
+            menu.style.right = '0px';
+            menu.style.top = 'calc(100% + 8px)';
+            return;
+        }
+        const rect = btn.getBoundingClientRect();
+        const menuWidth = Math.min(220, window.innerWidth - 20);
+        const left = Math.max(10, Math.min(window.innerWidth - menuWidth - 10, rect.right - menuWidth));
+        menu.style.position = 'fixed';
+        menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+        menu.style.left = `${Math.round(left)}px`;
+        menu.style.right = 'auto';
+        menu.style.width = `${menuWidth}px`;
     }
 
     function syncFavicon(isLight) {
@@ -259,13 +284,13 @@
         });
 
         btn.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            document.querySelectorAll('.mobile-sections-menu.open').forEach(m => {
-                m.classList.remove('open');
-                m.previousElementSibling?.setAttribute('aria-expanded', 'false');
-            });
-            const isOpen = menu.classList.toggle('open');
-            btn.setAttribute('aria-expanded', String(isOpen));
+            const willOpen = !menu.classList.contains('open');
+            closeAllMenus(willOpen ? menu : null);
+            menu.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen) positionMenuBelowButton(btn, menu);
         });
 
         wrapper.appendChild(btn);
@@ -300,7 +325,7 @@
     }
 
     function createTelescopeSvg() {
-        return `<svg class="telescope-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 15-7 2 4-15 7-2-4Z"/><path d="m10 15.5 2 6.5"/><path d="m7 17-2 5"/><circle cx="19.5" cy="8.5" r="1.5"/></svg>`;
+        return `<svg class="telescope-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 15-7 2 4-15 7-2-4Z"/><path d="m10 15.5 2 6.5"/><path d="m7 17-2 5"/><circle cx="19.5" cy="8.5" r="1.5"/></svg>`;
     }
 
     function syncMobileSectionsLabel(lang) {
@@ -362,13 +387,13 @@
         });
 
         btn.addEventListener('click', (e) => {
+            e.preventDefault();
             e.stopPropagation();
-            document.querySelectorAll('.contact-dropdown.open').forEach(m => {
-                m.classList.remove('open');
-                m.previousElementSibling?.setAttribute('aria-expanded', 'false');
-            });
-            const isOpen = menu.classList.toggle('open');
-            btn.setAttribute('aria-expanded', String(isOpen));
+            const willOpen = !menu.classList.contains('open');
+            closeAllMenus(willOpen ? menu : null);
+            menu.classList.toggle('open', willOpen);
+            btn.setAttribute('aria-expanded', String(willOpen));
+            if (willOpen) positionMenuBelowButton(btn, menu);
         });
 
         wrap.appendChild(btn);
@@ -465,20 +490,13 @@
     }
 
     document.addEventListener('click', (e) => {
-        if (!e.target.closest('.contact-menu-wrap')) {
-            document.querySelectorAll('.contact-dropdown.open').forEach(menu => {
-                menu.classList.remove('open');
-                const btn = menu.previousElementSibling;
-                if (btn) btn.setAttribute('aria-expanded', 'false');
-            });
+        if (!e.target.closest('.contact-menu-wrap, .mobile-sections-wrap')) {
+            closeAllMenus(null);
         }
-        if (!e.target.closest('.mobile-sections-wrap')) {
-            document.querySelectorAll('.mobile-sections-menu.open').forEach(menu => {
-                menu.classList.remove('open');
-                const btn = menu.previousElementSibling;
-                if (btn) btn.setAttribute('aria-expanded', 'false');
-            });
-        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllMenus(null);
     });
 
     function init() {
@@ -498,8 +516,14 @@
 
         updateStageScale();
         requestAnimationFrame(updateStageScale);
-        window.addEventListener('resize', updateStageScale, { passive: true });
-        window.addEventListener('orientationchange', () => setTimeout(updateStageScale, 120));
+        window.addEventListener('resize', () => {
+            updateStageScale();
+            closeAllMenus(null);
+        }, { passive: true });
+        window.addEventListener('orientationchange', () => {
+            closeAllMenus(null);
+            setTimeout(updateStageScale, 120);
+        });
         if (window.visualViewport) {
             window.visualViewport.addEventListener('resize', updateStageScale, { passive: true });
         }
