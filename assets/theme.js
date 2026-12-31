@@ -144,46 +144,26 @@
         return wrap;
     }
 
-    let isScaling = false;
-
     function updateStageScale() {
-        if (isScaling) return;
         const stage = document.querySelector('.cosmos-stage, .blackhole-stage');
         if (!stage) return;
 
-        isScaling = true;
-        try {
-            const wrap = ensureStageFitWrap(stage);
-            const vv = window.visualViewport;
-            const vw = vv ? vv.width : window.innerWidth;
-            const vh = vv ? vv.height : window.innerHeight;
+        ensureStageFitWrap(stage);
+        const vv = window.visualViewport;
+        const vw = vv ? vv.width : window.innerWidth;
+        const vh = vv ? vv.height : window.innerHeight;
 
-            const isMobile = vw <= 720;
-            const topReserve = isMobile ? 124 : 96;
-            const sidePadding = isMobile ? 16 : 32;
+        const isMobile = vw <= 720;
+        const topReserve = isMobile ? 120 : 88;
+        const sidePadding = isMobile ? 16 : 32;
 
-            stage.style.setProperty('--stage-scale', '1');
-            const rect = stage.getBoundingClientRect();
-            const baseW = rect.width || stage.offsetWidth || 960;
-            const baseH = rect.height || stage.offsetHeight || 960;
+        const availW = Math.max(240, vw - sidePadding);
+        const availH = Math.max(240, vh - topReserve);
 
-            const availW = Math.max(240, vw - sidePadding);
-            const availH = Math.max(260, vh - topReserve);
+        const baseSize = 960;
+        const scale = Math.min(availW / baseSize, availH / baseSize, 1.15);
 
-            const fitScale = Math.min(availW / baseW, availH / baseH, 1.15);
-            const scale = Number(Math.max(0.28, fitScale).toFixed(4));
-
-            stage.style.setProperty('--stage-scale', String(scale));
-            stage.style.marginLeft = '0';
-            stage.style.marginRight = '0';
-            stage.style.left = '0';
-
-            if (wrap) {
-                wrap.style.height = `${Math.ceil(baseH * scale + topReserve)}px`;
-            }
-        } finally {
-            isScaling = false;
-        }
+        stage.style.setProperty('--stage-scale', String(Number(scale.toFixed(4))));
     }
 
     function createContactIcon(item) {
