@@ -3,7 +3,7 @@
     const LANG_KEY = 'siteLang';
 
     const SUN_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb703'/%3E%3C/svg%3E";
-    const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c084fc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2305020a'/%3E%3C/svg%3E";
+    const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
 
     const SVG_GLOBE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18'/%3E%3C/svg%3E";
 
@@ -121,9 +121,9 @@
         if (iconEl && iconEl !== labelSpan) {
             iconEl.classList.toggle('is-blackhole', isLight);
             if (isLight) {
-                iconEl.style.setProperty('background', 'radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%)', 'important');
-                iconEl.style.setProperty('box-shadow', '0 0 12px rgba(76, 29, 149, 0.65)', 'important');
-                iconEl.style.setProperty('border-color', '#4c1d95', 'important');
+                iconEl.style.setProperty('background', 'radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%)', 'important');
+                iconEl.style.setProperty('box-shadow', '0 0 10px rgba(2, 3, 5, 0.75)', 'important');
+                iconEl.style.setProperty('border-color', '#1c1917', 'important');
             } else {
                 iconEl.style.removeProperty('background');
                 iconEl.style.removeProperty('box-shadow');
@@ -295,143 +295,61 @@
         });
     }
 
-    function syncMobileDrawerControls() {
-        const drawer = document.querySelector('.mobile-nav-drawer');
-        if (!drawer) return;
-
-        const lang = getLang();
-        const theme = getTheme();
-
-        const titleEl = drawer.querySelector('.mobile-drawer-title');
-        if (titleEl) {
-            titleEl.textContent = lang === 'en' ? 'Navigation' : 'Menü';
-        }
-
-        const sourceThemeBtns = document.querySelectorAll('.nav-right .theme-switch-btn');
-        const drawerThemeBtns = drawer.querySelectorAll('.theme-switch-btn');
-        drawerThemeBtns.forEach((btn, i) => {
-            const mode = btn.getAttribute('data-theme-switch');
-            btn.textContent = mode === 'light'
-                ? (lang === 'en' ? 'Black Hole' : 'Kara Delik')
-                : (lang === 'en' ? 'Sun' : 'Güneş');
-            btn.classList.toggle('active', mode === theme);
-            if (!btn.dataset.bound) {
-                btn.dataset.bound = '1';
-                btn.addEventListener('click', () => {
-                    const src = sourceThemeBtns[i];
-                    if (src) src.click();
-                    else applyTheme(mode, true);
-                });
-            }
-        });
-
-        const sourceLangBtns = document.querySelectorAll('.nav-right .lang-btn');
-        const drawerLangBtns = drawer.querySelectorAll('.lang-btn');
-        drawerLangBtns.forEach((btn, i) => {
-            const src = sourceLangBtns[i];
-            if (src) {
-                btn.textContent = src.textContent;
-                btn.classList.toggle('active', src.classList.contains('active'));
-            }
-            if (!btn.dataset.bound) {
-                btn.dataset.bound = '1';
-                btn.addEventListener('click', () => {
-                    if (src) src.click();
-                    setTimeout(syncLabelsWithLang, 0);
-                });
-            }
-        });
+    function syncMobileSectionsLabel(lang) {
+        const btn = document.querySelector('.mobile-sections-btn');
+        if (!btn) return;
+        const activeLink = document.querySelector('.space-nav .nav-links a.active');
+        const activeText = activeLink ? activeLink.textContent.trim() : '';
+        const base = lang === 'en' ? 'Sections' : 'Bölümler';
+        btn.textContent = activeText ? `${base}: ${activeText}` : base;
     }
 
-    function ensureMobileDrawer() {
+    function ensureMobileSectionsButton() {
         if (isHomeOrBlackhole()) return;
-        const nav = document.querySelector('.space-nav');
-        const navLinks = nav?.querySelector('.nav-links');
-        const navRight = nav?.querySelector('.nav-right');
-        if (!nav || !navLinks || !navRight) return;
-        if (document.querySelector('.mobile-drawer-toggle')) {
-            syncMobileDrawerControls();
+        const navRight = document.querySelector('.space-nav .nav-right');
+        const navLinks = document.querySelector('.space-nav .nav-links');
+        if (!navRight || !navLinks) return;
+        if (navRight.querySelector('.mobile-sections-wrap')) {
+            syncMobileSectionsLabel(getLang());
             return;
         }
 
-        const homeLink = nav.querySelector('.sun-home-link');
-        const leftGroup = document.createElement('div');
-        leftGroup.className = 'nav-left-group';
+        const wrap = document.createElement('div');
+        wrap.className = 'mobile-sections-wrap';
 
-        const toggleBtn = document.createElement('button');
-        toggleBtn.type = 'button';
-        toggleBtn.className = 'mobile-drawer-toggle';
-        toggleBtn.setAttribute('aria-label', 'Menu');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-        toggleBtn.innerHTML = '<span class="mobile-drawer-lines"><span></span><span></span><span></span></span>';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mobile-sections-btn';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-haspopup', 'menu');
 
-        leftGroup.appendChild(toggleBtn);
-        if (homeLink) leftGroup.appendChild(homeLink);
-        nav.insertBefore(leftGroup, navLinks);
+        const menu = document.createElement('div');
+        menu.className = 'mobile-sections-menu';
+        menu.setAttribute('role', 'menu');
 
-        const drawer = document.createElement('aside');
-        drawer.className = 'mobile-nav-drawer';
-        drawer.setAttribute('aria-hidden', 'true');
+        Array.from(navLinks.querySelectorAll('a')).forEach(link => {
+            const item = document.createElement('a');
+            item.href = link.getAttribute('href') || '#';
+            item.textContent = link.textContent.trim();
+            item.setAttribute('role', 'menuitem');
+            if (link.classList.contains('active')) item.classList.add('active');
+            menu.appendChild(item);
+        });
 
-        const linksHtml = Array.from(navLinks.querySelectorAll('a'))
-            .map(a => {
-                const href = a.getAttribute('href') || '#';
-                const active = a.classList.contains('active') ? ' active' : '';
-                const label = a.textContent.trim();
-                return `<a href="${href}" class="${active.trim()}"><span>${label}</span><span>→</span></a>`;
-            })
-            .join('');
-
-        drawer.innerHTML = `
-            <div>
-                <div class="mobile-drawer-top">
-                    <span class="mobile-drawer-title">Menü</span>
-                    <button type="button" class="mobile-drawer-close" aria-label="Close">×</button>
-                </div>
-                <nav class="mobile-drawer-links">${linksHtml}</nav>
-            </div>
-            <div class="mobile-drawer-footer">
-                <div class="mobile-drawer-row" id="drawerThemeSlot"></div>
-                <div class="mobile-drawer-row" id="drawerLangSlot"></div>
-            </div>
-        `;
-        document.body.appendChild(drawer);
-
-        const themeBar = navRight.querySelector('.theme-switcher-bar');
-        const langBar = navRight.querySelector('.lang-switcher');
-        const themeSlot = drawer.querySelector('#drawerThemeSlot');
-        const langSlot = drawer.querySelector('#drawerLangSlot');
-
-        if (themeBar && themeSlot) {
-            themeSlot.appendChild(themeBar.cloneNode(true));
-        }
-        if (langBar && langSlot) {
-            langSlot.appendChild(langBar.cloneNode(true));
-        }
-
-        const setOpen = (open) => {
-            drawer.classList.toggle('open', open);
-            drawer.setAttribute('aria-hidden', String(!open));
-            toggleBtn.setAttribute('aria-expanded', String(open));
-            document.documentElement.style.overflow = open ? 'hidden' : '';
-            document.body.style.overflow = open ? 'hidden' : '';
-        };
-
-        toggleBtn.addEventListener('click', (e) => {
+        btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const willOpen = !drawer.classList.contains('open');
-            setOpen(willOpen);
-            if (willOpen) syncMobileDrawerControls();
+            document.querySelectorAll('.contact-dropdown.open').forEach(m => {
+                m.classList.remove('open');
+                m.previousElementSibling?.setAttribute('aria-expanded', 'false');
+            });
+            const isOpen = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', String(isOpen));
         });
 
-        drawer.querySelector('.mobile-drawer-close')?.addEventListener('click', () => setOpen(false));
-        drawer.querySelectorAll('.mobile-drawer-links a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && drawer.classList.contains('open')) setOpen(false);
-        });
-
-        syncMobileDrawerControls();
+        wrap.appendChild(btn);
+        wrap.appendChild(menu);
+        navRight.appendChild(wrap);
+        syncMobileSectionsLabel(getLang());
     }
 
     function applyTheme(theme, persist) {
@@ -462,7 +380,6 @@
 
         syncHomeBrand(normalized, lang);
         syncFavicon(isLight);
-        syncMobileDrawerControls();
     }
 
     function ensureThemeSwitcher() {
@@ -519,12 +436,19 @@
         if (bhBtn) bhBtn.textContent = lang === 'en' ? 'Black Hole' : 'Kara Delik';
         syncHomeBrand(theme, lang);
         syncContactLabels(lang);
-        syncMobileDrawerControls();
+        syncMobileSectionsLabel(lang);
     }
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.contact-menu-wrap')) {
             document.querySelectorAll('.contact-dropdown.open').forEach(menu => {
+                menu.classList.remove('open');
+                const btn = menu.previousElementSibling;
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+        if (!e.target.closest('.mobile-sections-wrap')) {
+            document.querySelectorAll('.mobile-sections-menu.open').forEach(menu => {
                 menu.classList.remove('open');
                 const btn = menu.previousElementSibling;
                 if (btn) btn.setAttribute('aria-expanded', 'false');
@@ -541,7 +465,7 @@
 
         ensureThemeSwitcher();
         ensureContactMenu();
-        ensureMobileDrawer();
+        ensureMobileSectionsButton();
         bindHomeSceneLinks();
 
         applyTheme(getTheme(), false);
