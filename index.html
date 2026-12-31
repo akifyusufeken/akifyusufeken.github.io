@@ -10,306 +10,114 @@
     <script src="./assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-dark-deep: #04060d;
-            --bg-dark-nebula: #090e1f;
-            --orbit-line-dark: rgba(255, 255, 255, 0.12);
+            --bg-dark-deep: #040201;
+            --bg-dark-nebula: #1b0b04;
+            --orbit-line-dark: rgba(255, 224, 178, 0.14);
             --text-dark: #f8fafc;
-            --text-dark-muted: #94a3b8;
+            --text-dark-muted: #cbd5e1;
             --accent-gold: #ffb703;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html, body {
-            width: 100%;
-            min-height: 100dvh;
-            height: 100dvh;
-            overflow: hidden;
-        }
-
+        html, body { width: 100%; min-height: 100dvh; height: 100dvh; overflow: hidden; }
         body {
-            background: radial-gradient(circle at 50% 45%, var(--bg-dark-nebula) 0%, var(--bg-dark-deep) 75%);
+            background: radial-gradient(circle at 50% 48%, #2e1104 0%, #120602 48%, #020308 88%);
             color: var(--text-dark);
             font-family: 'Space Grotesk', sans-serif;
             position: relative;
             animation: pageFadeIn 0.65s ease-out;
         }
-
-        .stars, .stars-slow {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .stars {
-            background-image:
-                radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-                radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,0.8), transparent),
-                radial-gradient(2px 2px at 45% 12%, #fff, transparent),
-                radial-gradient(1px 1px at 67% 84%, rgba(255,255,255,0.7), transparent),
-                radial-gradient(1.5px 1.5px at 82% 29%, #fff, transparent),
-                radial-gradient(1px 1px at 91% 65%, rgba(255,255,255,0.85), transparent);
-            background-size: 420px 420px;
-            animation: driftUp 90s linear infinite;
-        }
-
-        .stars-slow {
-            background-image:
-                radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,0.6), transparent),
-                radial-gradient(1.5px 1.5px at 36% 35%, rgba(255,245,210,0.8), transparent),
-                radial-gradient(1px 1px at 74% 15%, rgba(200,225,255,0.8), transparent);
-            background-size: 600px 600px;
-            animation: driftDown 130s linear infinite;
-        }
-
-        .top-controls {
-            position: fixed;
-            top: 20px;
-            right: 24px;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        #starfieldCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .top-controls { position: fixed; top: 20px; right: 24px; z-index: 50; display: flex; align-items: center; gap: 8px; }
         .pill-group {
-            display: flex;
-            align-items: center;
-            background: rgba(10, 15, 30, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 999px;
-            padding: 3px;
-            backdrop-filter: blur(10px);
+            display: flex; align-items: center;
+            background: rgba(15, 10, 8, 0.86);
+            border: 1px solid rgba(255, 210, 140, 0.22);
+            border-radius: 999px; padding: 3px; backdrop-filter: blur(10px);
         }
-
         .pill-btn, .pill-link {
-            text-decoration: none;
-            background: transparent;
-            border: none;
-            color: var(--text-dark-muted);
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 5px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
+            text-decoration: none; background: transparent; border: none;
+            color: var(--text-dark-muted); font-family: inherit; font-size: 0.76rem; font-weight: 600;
+            padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0;
         }
-
-        .pill-btn.active, .pill-link.active {
-            background: var(--accent-gold);
-            color: #05070e;
-        }
-
-        .pill-link:hover:not(.active),
-        .pill-btn:hover:not(.active) {
-            color: #ffffff;
-        }
-
-        header {
-            position: fixed;
-            top: 22px;
-            left: 26px;
-            max-width: calc(100% - 260px);
-            text-align: left;
-            z-index: 25;
-            pointer-events: none;
-        }
-
-        header h1 {
-            font-size: 1.38rem;
-            font-weight: 600;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            color: #ffffff;
-        }
-
-        header p {
-            font-size: 0.8rem;
-            color: var(--text-dark-muted);
-            margin-top: 3px;
-            letter-spacing: 1px;
-        }
-
-        .cosmos-stage {
-            position: relative;
-            width: 960px;
-            height: 960px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 5;
-        }
-
+        .pill-btn.active, .pill-link.active { background: var(--accent-gold); color: #05070e; }
+        .pill-link:hover:not(.active), .pill-btn:hover:not(.active) { color: #ffffff; }
+        header { position: fixed; top: 22px; left: 26px; max-width: calc(100% - 260px); text-align: left; z-index: 25; pointer-events: none; }
+        header h1 { font-size: 1.38rem; font-weight: 600; letter-spacing: 2.2px; text-transform: uppercase; color: #ffffff; }
+        header p { font-size: 0.8rem; color: #e2c7a4; margin-top: 3px; letter-spacing: 1px; }
+        .cosmos-stage { position: relative; width: 960px; height: 960px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; z-index: 5; }
+        .orbital-scale-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
         .core-body {
-            position: relative;
-            z-index: 20;
-            width: 188px;
-            height: 188px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fffbe6 0%, #ffd166 35%, #ffb703 70%, #e85d04 100%);
-            box-shadow: 0 0 40px rgba(255, 183, 3, 0.65), 0 0 85px rgba(247, 127, 0, 0.35);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            animation: sunPulse 6s ease-in-out infinite;
+            position: relative; z-index: 20; width: 220px; height: 220px; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
+            box-shadow:
+                0 0 34px rgba(255, 224, 102, 0.82),
+                0 0 90px rgba(255, 140, 20, 0.48),
+                0 0 175px rgba(217, 70, 15, 0.28);
             transition: transform 0.3s ease;
         }
-
-        .core-body:focus-within { transform: scale(1.06); }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            background: rgba(8, 12, 24, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            border-radius: 20px;
-            padding: 7px 12px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #fff;
-            font-family: inherit;
-            font-size: 0.84rem;
-        }
-
-        .search-box input::placeholder { color: #cbd5e1; }
-        .search-box svg { width: 15px; height: 15px; stroke: var(--accent-gold); flex-shrink: 0; margin-left: 6px; }
-
-        .orbit {
+        .core-body:focus-within { transform: scale(1.04); }
+        #sunCanvas {
             position: absolute;
-            border: 1px solid var(--orbit-line-dark);
+            inset: -105px;
+            width: calc(100% + 210px);
+            height: calc(100% + 210px);
             border-radius: 50%;
             pointer-events: none;
+            z-index: -1;
         }
-
-        .orbit-1 { width: 270px; height: 270px; animation: spin 26s linear infinite; }
-        .orbit-2 { width: 365px; height: 365px; animation: spin-reverse 36s linear infinite; }
-        .orbit-3 { width: 465px; height: 465px; animation: spin 46s linear infinite; }
-        .orbit-4 { width: 565px; height: 565px; animation: spin-reverse 58s linear infinite; }
-        .orbit-5 { width: 675px; height: 675px; animation: spin 72s linear infinite; }
-        .orbit-6 { width: 785px; height: 785px; animation: spin-reverse 88s linear infinite; }
-        .orbit-7 { width: 890px; height: 890px; animation: spin 105s linear infinite; }
-
-        .cosmos-stage:has(.orbit-node:hover) .orbit,
-        .cosmos-stage:has(.orbit-node:hover) .node-counter {
-            animation-play-state: paused;
+        .search-box {
+            position: relative; z-index: 2; display: flex; align-items: center; width: 100%;
+            background: rgba(12, 8, 6, 0.78); border: 1px solid rgba(255, 240, 195, 0.42);
+            border-radius: 20px; padding: 7px 12px; backdrop-filter: blur(4px);
         }
-
-        .orbit-node {
-            position: absolute;
-            pointer-events: auto;
-            text-decoration: none;
-            color: inherit;
-            transform: translate(-50%, -50%);
-            z-index: 10;
-        }
-
+        .search-box input { width: 100%; background: transparent; border: none; outline: none; color: #fff; font-family: inherit; font-size: 0.84rem; }
+        .search-box input::placeholder { color: #fde68a; opacity: 0.85; }
+        .search-box svg { width: 15px; height: 15px; stroke: var(--accent-gold); flex-shrink: 0; margin-left: 6px; }
+        .orbit { position: absolute; border: 1px solid var(--orbit-line-dark); border-radius: 50%; pointer-events: none; }
+        .orbit-1 { width: 288px; height: 288px; animation: spin 18s linear infinite; }
+        .orbit-2 { width: 382px; height: 382px; animation: spin 29s linear infinite; }
+        .orbit-3 { width: 478px; height: 478px; animation: spin 44s linear infinite; }
+        .orbit-4 { width: 576px; height: 576px; animation: spin 62s linear infinite; }
+        .orbit-5 { width: 682px; height: 682px; animation: spin 88s linear infinite; }
+        .orbit-6 { width: 790px; height: 790px; animation: spin 120s linear infinite; }
+        .orbit-7 { width: 894px; height: 894px; animation: spin 158s linear infinite; }
+        .cosmos-stage:has(.orbit-node:hover) .orbit, .cosmos-stage:has(.orbit-node:hover) .node-counter { animation-play-state: paused; }
+        .orbit-node { position: absolute; pointer-events: auto; text-decoration: none; color: inherit; transform: translate(-50%, -50%); z-index: 10; }
         .orbit-node:hover { z-index: 30; }
         .node-counter { display: flex; flex-direction: column; align-items: center; }
-
-        .orbit-1 .node-counter { animation: spin-reverse 26s linear infinite; }
-        .orbit-2 .node-counter { animation: spin 36s linear infinite; }
-        .orbit-3 .node-counter { animation: spin-reverse 46s linear infinite; }
-        .orbit-4 .node-counter { animation: spin 58s linear infinite; }
-        .orbit-5 .node-counter { animation: spin-reverse 72s linear infinite; }
-        .orbit-6 .node-counter { animation: spin 88s linear infinite; }
-        .orbit-7 .node-counter { animation: spin-reverse 105s linear infinite; }
-
-        .node-visual {
-            position: relative;
-            border-radius: 50%;
-            margin-bottom: 6px;
-            transition: transform 0.25s ease;
-        }
-
-        .orbit-node:hover .node-visual { transform: scale(1.26); }
-
+        .orbit-1 .node-counter { animation: spin-reverse 18s linear infinite; }
+        .orbit-2 .node-counter { animation: spin-reverse 29s linear infinite; }
+        .orbit-3 .node-counter { animation: spin-reverse 44s linear infinite; }
+        .orbit-4 .node-counter { animation: spin-reverse 62s linear infinite; }
+        .orbit-5 .node-counter { animation: spin-reverse 88s linear infinite; }
+        .orbit-6 .node-counter { animation: spin-reverse 120s linear infinite; }
+        .orbit-7 .node-counter { animation: spin-reverse 158s linear infinite; }
+        .node-visual { position: relative; border-radius: 50%; margin-bottom: 6px; overflow: visible; transition: transform 0.25s ease; }
+        .orbit-node:hover .node-visual { transform: scale(1.22); }
         .n-about { top: 0%; left: 50%; }
-        .n-about .node-visual { width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #d4d4d8, #71717a 75%, #3f3f46); box-shadow: 0 0 10px rgba(161, 161, 170, 0.5); }
-
+        .n-about .node-visual { width: 22px; height: 22px; background: radial-gradient(circle at 72% 35%, rgba(255,255,255,0.28), transparent 48%), radial-gradient(circle at 22% 72%, rgba(0,0,0,0.72), transparent 62%), radial-gradient(circle at 32% 28%, #d4d4d8, #71717a 68%, #27272a); box-shadow: -3px 2px 10px rgba(0,0,0,0.65), 0 0 12px rgba(212,212,216,0.22); }
         .n-cv { top: 85%; left: 15%; }
-        .n-cv .node-visual { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207); box-shadow: 0 0 14px rgba(234, 179, 8, 0.55); }
-
+        .n-cv .node-visual { width: 26px; height: 26px; background: repeating-linear-gradient(15deg, rgba(254,249,195,0.55) 0 3px, rgba(202,138,4,0.25) 3px 7px), radial-gradient(circle at 22% 75%, rgba(24,14,4,0.75), transparent 65%), radial-gradient(circle at 30% 25%, #fef9c3, #eab308 65%, #854d0e); box-shadow: 0 0 16px rgba(234, 179, 8, 0.45); }
         .n-publications { top: 15%; left: 85%; }
-        .n-publications .node-visual {
-            width: 24px; height: 24px;
-            background:
-                radial-gradient(circle at 65% 35%, rgba(74, 222, 128, 0.85) 0 26%, transparent 28%),
-                radial-gradient(circle at 32% 68%, rgba(34, 197, 94, 0.8) 0 22%, transparent 24%),
-                radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 75%, #172554);
-            box-shadow: 0 0 16px rgba(59, 130, 246, 0.7);
-        }
-
+        .n-publications .node-visual { width: 30px; height: 30px; background: radial-gradient(circle at 28% 28%, rgba(255,255,255,0.35), transparent 55%), radial-gradient(circle at 64% 38%, rgba(74, 222, 128, 0.85) 0 24%, transparent 26%), radial-gradient(circle at 36% 66%, rgba(21, 128, 61, 0.85) 0 22%, transparent 24%), radial-gradient(circle at 75% 75%, rgba(2, 6, 23, 0.82), transparent 58%), radial-gradient(circle at 32% 28%, #93c5fd, #2563eb 68%, #0f172a); box-shadow: 0 0 20px rgba(56, 189, 248, 0.55); }
         .n-projects { top: 85%; left: 85%; }
-        .n-projects .node-visual { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #fdba74, #ea580c 65%, #7c2d12); box-shadow: 0 0 14px rgba(234, 88, 12, 0.6); }
-
+        .n-projects .node-visual { width: 24px; height: 24px; background: radial-gradient(circle at 75% 75%, rgba(15,5,2,0.78), transparent 60%), radial-gradient(circle at 30% 28%, #fed7aa, #ea580c 62%, #6c1e0b); box-shadow: 0 0 15px rgba(234, 88, 12, 0.5); }
         .n-talks { top: 18%; left: 16%; }
-        .n-talks .node-visual {
-            width: 32px; height: 32px;
-            background: repeating-linear-gradient(-12deg, #fde68a 0px, #fde68a 5px, #d97706 5px, #d97706 10px, #fef3c7 10px, #fef3c7 14px, #92400e 14px, #92400e 19px);
-            box-shadow: 0 0 18px rgba(217, 119, 6, 0.55);
-        }
-
+        .n-talks .node-visual { width: 40px; height: 40px; background: radial-gradient(circle at 76% 74%, rgba(10,6,3,0.78), transparent 62%), repeating-linear-gradient(-11deg, #fef3c7 0 5px, #d97706 5px 10px, #fde68a 10px 14px, #78350f 14px 20px, #fbbf24 20px 25px); box-shadow: 0 0 22px rgba(217, 119, 6, 0.5); }
         .n-blog { top: 50%; left: 100%; }
-        .n-blog .node-visual { width: 28px; height: 28px; background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04 70%, #713f12); box-shadow: 0 0 16px rgba(202, 138, 4, 0.55); }
-        .n-blog .node-visual::after { content: ""; position: absolute; width: 48px; height: 14px; border: 2.5px solid rgba(253, 224, 71, 0.75); border-radius: 50%; transform: rotate(-22deg); pointer-events: none; top: 7px; left: -10px; }
-
+        .n-blog .node-visual { width: 34px; height: 34px; background: radial-gradient(circle at 72% 72%, rgba(15,10,4,0.75), transparent 62%), repeating-linear-gradient(-18deg, #fef9c3 0 4px, #ca8a04 4px 8px, #854d0e 8px 13px); box-shadow: 0 0 18px rgba(202, 138, 4, 0.45); }
+        .n-blog .node-visual::before { content: ""; position: absolute; width: 64px; height: 18px; border-top: 3px solid rgba(253, 224, 71, 0.78); border-bottom: 2px solid rgba(202, 138, 4, 0.45); border-radius: 50%; transform: rotate(-22deg); top: 8px; left: -15px; pointer-events: none; }
         .n-outreach { top: 93%; left: 30%; }
-        .n-outreach .node-visual { width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 65%, #0e7490); box-shadow: 0 0 16px rgba(34, 211, 238, 0.65); }
-        .n-outreach .node-visual::after { content: ""; position: absolute; width: 34px; height: 9px; border: 1.5px solid rgba(165, 243, 252, 0.55); border-radius: 50%; transform: rotate(65deg); pointer-events: none; top: 7px; left: -5px; }
-
-        .node-label {
-            font-size: 0.78rem;
-            font-weight: 500;
-            background: rgba(6, 10, 20, 0.88);
-            color: #f1f5f9;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            white-space: nowrap;
-            transition: all 0.25s ease;
-        }
-
-        .orbit-node:hover .node-label {
-            background: #ffffff;
-            color: #05070e;
-            font-weight: 600;
-        }
-
-        .search-results {
-            position: absolute;
-            top: 202px;
-            width: 265px;
-            background: rgba(10, 15, 30, 0.96);
-            border: 1px solid rgba(255, 183, 3, 0.45);
-            border-radius: 14px;
-            padding: 8px;
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            z-index: 40;
-        }
-
-        .search-results a { color: #e2e8f0; text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
+        .n-outreach .node-visual { width: 30px; height: 30px; background: radial-gradient(circle at 74% 72%, rgba(4,20,30,0.78), transparent 62%), radial-gradient(circle at 30% 28%, #cffafe, #22d3ee 60%, #0e7490 95%); box-shadow: 0 0 20px rgba(34, 211, 238, 0.55); }
+        .n-outreach .node-visual::after { content: ""; position: absolute; width: 46px; height: 12px; border: 1.5px solid rgba(165, 243, 252, 0.52); border-radius: 50%; transform: rotate(68deg); top: 9px; left: -8px; pointer-events: none; }
+        .node-label { font-size: 0.78rem; font-weight: 500; background: rgba(12, 8, 6, 0.88); color: #f8fafc; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 210, 140, 0.22); white-space: nowrap; transition: all 0.25s ease; }
+        .orbit-node:hover .node-label { background: #ffffff; color: #05070e; font-weight: 600; }
+        .search-results { position: absolute; top: 222px; width: 265px; background: rgba(15, 10, 8, 0.96); border: 1px solid rgba(255, 183, 3, 0.45); border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 5px; z-index: 40; }
+        .search-results a { color: #f1f5f9; text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
         .search-results a:hover { background: rgba(255, 183, 3, 0.18); color: var(--accent-gold); }
-
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes sunPulse { 0%, 100% { box-shadow: 0 0 40px rgba(255, 183, 3, 0.65), 0 0 85px rgba(247, 127, 0, 0.35); } 50% { box-shadow: 0 0 55px rgba(255, 183, 3, 0.85), 0 0 105px rgba(247, 127, 0, 0.5); } }
-        @keyframes driftUp { from { transform: translateY(0px); } to { transform: translateY(-420px); } }
-        @keyframes driftDown { from { transform: translateY(0px); } to { transform: translateY(600px); } }
         @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         @media (max-width: 720px) {
@@ -318,14 +126,8 @@
                 left: 16px;
                 max-width: calc(100% - 32px);
             }
-            header h1 {
-                font-size: 1.02rem;
-                letter-spacing: 1.3px;
-            }
-            header p {
-                font-size: 0.72rem;
-                letter-spacing: 0.5px;
-            }
+            header h1 { font-size: 1.02rem; letter-spacing: 1.3px; }
+            header p { font-size: 0.72rem; letter-spacing: 0.5px; }
             .top-controls {
                 top: 62px;
                 left: 16px;
@@ -333,16 +135,12 @@
                 flex-wrap: wrap;
                 justify-content: flex-end;
             }
-            .node-label {
-                font-size: 1.08rem;
-                padding: 4px 12px;
-            }
+            .node-label { font-size: 1.08rem; padding: 4px 12px; }
         }
     </style>
 </head>
 <body class="home-sun">
-    <div class="stars"></div>
-    <div class="stars-slow"></div>
+    <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
 
     <header>
         <h1>Akif Yusuf Eken</h1>
@@ -361,7 +159,14 @@
     </div>
 
     <main class="cosmos-stage">
+        <svg class="orbital-scale-svg" viewBox="0 0 960 960" aria-hidden="true">
+            <circle cx="480" cy="480" r="447" fill="none" stroke="rgba(255,224,178,0.12)" stroke-width="1" stroke-dasharray="2 6" />
+            <line x1="480" y1="24" x2="480" y2="936" stroke="rgba(255,224,178,0.06)" stroke-width="1" stroke-dasharray="4 8" />
+            <line x1="24" y1="480" x2="936" y2="480" stroke="rgba(255,224,178,0.06)" stroke-width="1" stroke-dasharray="4 8" />
+        </svg>
+
         <div class="core-body">
+            <canvas id="sunCanvas" width="430" height="430" aria-hidden="true"></canvas>
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -372,68 +177,13 @@
             <div class="search-results" id="searchResults"></div>
         </div>
 
-        <div class="orbit orbit-1">
-            <a href="./about/" class="orbit-node n-about">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-2">
-            <a href="./cv/" class="orbit-node n-cv">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-3">
-            <a href="./publications/" class="orbit-node n-publications">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-4">
-            <a href="./projects/" class="orbit-node n-projects">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Projeler" data-en="Projects">Projeler</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-5">
-            <a href="./talks/" class="orbit-node n-talks">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-6">
-            <a href="./blog/" class="orbit-node n-blog">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Blog" data-en="Blog">Blog</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-7">
-            <a href="./outreach/" class="orbit-node n-outreach">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span>
-                </div>
-            </a>
-        </div>
+        <div class="orbit orbit-1"><a href="./about/" class="orbit-node n-about"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span></div></a></div>
+        <div class="orbit orbit-2"><a href="./cv/" class="orbit-node n-cv"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span></div></a></div>
+        <div class="orbit orbit-3"><a href="./publications/" class="orbit-node n-publications"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span></div></a></div>
+        <div class="orbit orbit-4"><a href="./projects/" class="orbit-node n-projects"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Projeler" data-en="Projects">Projeler</span></div></a></div>
+        <div class="orbit orbit-5"><a href="./talks/" class="orbit-node n-talks"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span></div></a></div>
+        <div class="orbit orbit-6"><a href="./blog/" class="orbit-node n-blog"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Blog" data-en="Blog">Blog</span></div></a></div>
+        <div class="orbit orbit-7"><a href="./outreach/" class="orbit-node n-outreach"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span></div></a></div>
     </main>
 
     <script>
@@ -450,59 +200,150 @@
         let currentLang = localStorage.getItem('siteLang') || 'tr';
         const searchInput = document.getElementById('siteSearch');
         const resultsBox = document.getElementById('searchResults');
-
         function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('siteLang', lang);
-            document.documentElement.lang = lang;
-            document.querySelectorAll('[data-tr]').forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${lang}`);
-            });
+            currentLang = lang; localStorage.setItem('siteLang', lang); document.documentElement.lang = lang;
+            document.querySelectorAll('[data-tr]').forEach(el => { el.innerHTML = el.getAttribute(`data-${lang}`); });
             searchInput.placeholder = searchInput.getAttribute(`data-ph-${lang}`);
-            document.querySelectorAll('[data-set-lang]').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-            });
+            document.querySelectorAll('[data-set-lang]').forEach(btn => { btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang); });
         }
-
-        document.querySelectorAll('[data-set-lang]').forEach(btn => {
-            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
-        });
-
+        document.querySelectorAll('[data-set-lang]').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang'))));
         applyLanguage(currentLang);
-
         searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().trim();
-            resultsBox.innerHTML = '';
-            if (!query) {
-                resultsBox.style.display = 'none';
-                return;
-            }
-            const matches = siteIndex.filter(item =>
-                item.tr.toLowerCase().includes(query) ||
-                item.en.toLowerCase().includes(query) ||
-                item.keywords.toLowerCase().includes(query)
-            );
-            if (matches.length > 0) {
-                matches.forEach(match => {
-                    const link = document.createElement('a');
-                    link.href = match.url;
-                    link.textContent = match[currentLang];
-                    resultsBox.appendChild(link);
-                });
-            } else {
-                const noResult = document.createElement('div');
-                noResult.style.cssText = 'color:#94a3b8; font-size:0.8rem; padding:6px 10px;';
-                noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.';
-                resultsBox.appendChild(noResult);
-            }
+            const query = e.target.value.toLowerCase().trim(); resultsBox.innerHTML = '';
+            if (!query) { resultsBox.style.display = 'none'; return; }
+            const matches = siteIndex.filter(item => item.tr.toLowerCase().includes(query) || item.en.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query));
+            if (matches.length > 0) matches.forEach(match => { const link = document.createElement('a'); link.href = match.url; link.textContent = match[currentLang]; resultsBox.appendChild(link); });
+            else { const noResult = document.createElement('div'); noResult.style.cssText = 'color:#94a3b8; font-size:0.8rem; padding:6px 10px;'; noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.'; resultsBox.appendChild(noResult); }
             resultsBox.style.display = 'flex';
         });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.core-body')) resultsBox.style.display = 'none'; });
 
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.core-body')) {
-                resultsBox.style.display = 'none';
+        const starCanvas = document.getElementById('starfieldCanvas');
+        const sCtx = starCanvas.getContext('2d');
+        let stars = [];
+        function initStars() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            starCanvas.width = window.innerWidth * dpr; starCanvas.height = window.innerHeight * dpr;
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = Math.min(200, Math.floor((window.innerWidth * window.innerHeight) / 8500));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+                r: Math.random() * 1.4 + 0.25, a: Math.random() * 0.7 + 0.15, phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        const sunCanvas = document.getElementById('sunCanvas');
+        const sunCtx = sunCanvas.getContext('2d');
+        const cx = sunCanvas.width / 2, cy = sunCanvas.height / 2, sunR = 110;
+
+        const plasmaOffscreen = document.createElement('canvas');
+        plasmaOffscreen.width = 256;
+        plasmaOffscreen.height = 256;
+        const pCtx = plasmaOffscreen.getContext('2d');
+
+        const wisps = Array.from({ length: 110 }, () => ({
+            angle: Math.random() * Math.PI * 2,
+            dist: Math.sqrt(Math.random()) * 98,
+            rx: 8 + Math.random() * 18,
+            ry: 5 + Math.random() * 12,
+            rot: Math.random() * Math.PI * 2,
+            speed: (Math.random() * 0.0012 + 0.0003) * (Math.random() > 0.5 ? 1 : -1),
+            warm: Math.random() > 0.42
+        }));
+
+        const flares = Array.from({ length: 76 }, (_, i) => ({
+            angle: (i / 76) * Math.PI * 2 + (Math.random() - 0.5) * 0.07,
+            len: 7 + Math.random() * 34,
+            width: 1.4 + Math.random() * 4.2,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        let lastTime = 0;
+        function render(now) {
+            if (now - lastTime < 33) { requestAnimationFrame(render); return; }
+            lastTime = now;
+            const t = now * 0.001;
+
+            sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (const st of stars) {
+                const alpha = st.a * (0.62 + 0.38 * Math.sin(t * 1.5 + st.phase));
+                sCtx.fillStyle = `rgba(255,244,225,${alpha.toFixed(2)})`;
+                sCtx.beginPath(); sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2); sCtx.fill();
             }
-        });
+
+            sunCtx.clearRect(0, 0, sunCanvas.width, sunCanvas.height);
+
+            const corona = sunCtx.createRadialGradient(cx, cy, sunR * 0.85, cx, cy, cx);
+            corona.addColorStop(0, 'rgba(255, 224, 110, 0.78)');
+            corona.addColorStop(0.24, 'rgba(255, 145, 25, 0.40)');
+            corona.addColorStop(0.56, 'rgba(180, 52, 8, 0.12)');
+            corona.addColorStop(1, 'rgba(120, 25, 0, 0)');
+            sunCtx.fillStyle = corona;
+            sunCtx.beginPath(); sunCtx.arc(cx, cy, cx, 0, Math.PI * 2); sunCtx.fill();
+
+            for (const fl of flares) {
+                const a = fl.angle + t * 0.008;
+                const l = fl.len * (0.82 + 0.18 * Math.sin(t * 1.5 + fl.phase));
+                const x0 = cx + Math.cos(a) * (sunR - 3);
+                const y0 = cy + Math.sin(a) * (sunR - 3);
+                const x1 = cx + Math.cos(a) * (sunR + l);
+                const y1 = cy + Math.sin(a) * (sunR + l);
+                const g = sunCtx.createLinearGradient(x0, y0, x1, y1);
+                g.addColorStop(0, 'rgba(255, 245, 185, 0.68)');
+                g.addColorStop(0.5, 'rgba(255, 128, 22, 0.30)');
+                g.addColorStop(1, 'rgba(180, 40, 0, 0)');
+                sunCtx.strokeStyle = g;
+                sunCtx.lineWidth = fl.width;
+                sunCtx.lineCap = 'round';
+                sunCtx.beginPath(); sunCtx.moveTo(x0, y0); sunCtx.lineTo(x1, y1); sunCtx.stroke();
+            }
+
+            pCtx.clearRect(0, 0, 256, 256);
+            pCtx.globalCompositeOperation = 'source-over';
+            const pBase = pCtx.createRadialGradient(128, 128, 10, 128, 128, 126);
+            pBase.addColorStop(0, '#fffef4');
+            pBase.addColorStop(0.36, '#ffd447');
+            pBase.addColorStop(0.78, '#f97316');
+            pBase.addColorStop(1, '#9a3412');
+            pCtx.fillStyle = pBase;
+            pCtx.fillRect(0, 0, 256, 256);
+
+            pCtx.globalCompositeOperation = 'lighter';
+            for (const w of wisps) {
+                const a = w.angle + t * w.speed * 14;
+                const x = 128 + Math.cos(a) * (w.dist * 0.88);
+                const y = 128 + Math.sin(a) * (w.dist * 0.88);
+                const wg = pCtx.createRadialGradient(x, y, 1, x, y, w.rx);
+                if (w.warm) {
+                    wg.addColorStop(0, 'rgba(255, 248, 200, 0.13)');
+                    wg.addColorStop(1, 'rgba(255, 180, 30, 0)');
+                } else {
+                    wg.addColorStop(0, 'rgba(234, 88, 12, 0.11)');
+                    wg.addColorStop(1, 'rgba(124, 45, 18, 0)');
+                }
+                pCtx.fillStyle = wg;
+                pCtx.beginPath();
+                pCtx.ellipse(x, y, w.rx, w.ry, w.rot + t * 0.02, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+
+            sunCtx.save();
+            sunCtx.beginPath(); sunCtx.arc(cx, cy, sunR, 0, Math.PI * 2); sunCtx.clip();
+            sunCtx.drawImage(plasmaOffscreen, cx - sunR, cy - sunR, sunR * 2, sunR * 2);
+
+            const limb = sunCtx.createRadialGradient(cx, cy, sunR * 0.54, cx, cy, sunR);
+            limb.addColorStop(0, 'rgba(0,0,0,0)');
+            limb.addColorStop(0.82, 'rgba(124, 45, 18, 0.24)');
+            limb.addColorStop(1, 'rgba(38, 9, 3, 0.62)');
+            sunCtx.fillStyle = limb;
+            sunCtx.fillRect(0, 0, sunCanvas.width, sunCanvas.height);
+            sunCtx.restore();
+
+            requestAnimationFrame(render);
+        }
+        initStars();
+        window.addEventListener('resize', initStars, { passive: true });
+        requestAnimationFrame(render);
     </script>
 </body>
 </html>
