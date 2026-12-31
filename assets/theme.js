@@ -3,7 +3,7 @@
     const LANG_KEY = 'siteLang';
 
     const SUN_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23ffb703'/%3E%3C/svg%3E";
-    const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='%23d97706'/%3E%3Ccircle cx='32' cy='32' r='19' fill='%23050608'/%3E%3C/svg%3E";
+    const BH_FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c084fc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2305020a'/%3E%3C/svg%3E";
 
     const SVG_GLOBE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18'/%3E%3C/svg%3E";
 
@@ -121,9 +121,9 @@
         if (iconEl && iconEl !== labelSpan) {
             iconEl.classList.toggle('is-blackhole', isLight);
             if (isLight) {
-                iconEl.style.setProperty('background', 'radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%)', 'important');
-                iconEl.style.setProperty('box-shadow', '0 0 10px rgba(2, 3, 5, 0.75)', 'important');
-                iconEl.style.setProperty('border-color', '#1c1917', 'important');
+                iconEl.style.setProperty('background', 'radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%)', 'important');
+                iconEl.style.setProperty('box-shadow', '0 0 12px rgba(76, 29, 149, 0.65)', 'important');
+                iconEl.style.setProperty('border-color', '#4c1d95', 'important');
             } else {
                 iconEl.style.removeProperty('background');
                 iconEl.style.removeProperty('box-shadow');
@@ -260,6 +260,10 @@
 
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
+            document.querySelectorAll('.mobile-sections-menu.open').forEach(m => {
+                m.classList.remove('open');
+                m.previousElementSibling?.setAttribute('aria-expanded', 'false');
+            });
             const isOpen = menu.classList.toggle('open');
             btn.setAttribute('aria-expanded', String(isOpen));
         });
@@ -295,13 +299,34 @@
         });
     }
 
+    function createTelescopeSvg() {
+        return `<svg class="telescope-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 14 15-7 2 4-15 7-2-4Z"/><path d="m10 15.5 2 6.5"/><path d="m7 17-2 5"/><circle cx="19.5" cy="8.5" r="1.5"/></svg>`;
+    }
+
     function syncMobileSectionsLabel(lang) {
         const btn = document.querySelector('.mobile-sections-btn');
-        if (!btn) return;
-        const activeLink = document.querySelector('.space-nav .nav-links a.active');
-        const activeText = activeLink ? activeLink.textContent.trim() : '';
-        const base = lang === 'en' ? 'Sections' : 'Bölümler';
-        btn.textContent = activeText ? `${base}: ${activeText}` : base;
+        const navLinks = document.querySelector('.space-nav .nav-links');
+        const menu = document.querySelector('.mobile-sections-menu');
+        if (!btn || !navLinks) return;
+
+        const sourceLinks = Array.from(navLinks.querySelectorAll('a'));
+        const activeLink = sourceLinks.find(a => a.classList.contains('active'));
+        const activeText = activeLink
+            ? (activeLink.getAttribute(`data-${lang}`) || activeLink.textContent.trim())
+            : (lang === 'en' ? 'Home' : 'Ana Sayfa');
+
+        btn.innerHTML = `${createTelescopeSvg()}<span>${activeText}</span>`;
+        btn.setAttribute('aria-label', activeText);
+
+        if (menu) {
+            const menuItems = Array.from(menu.querySelectorAll('a'));
+            sourceLinks.forEach((src, i) => {
+                const dst = menuItems[i];
+                if (!dst) return;
+                dst.textContent = src.getAttribute(`data-${lang}`) || src.textContent.trim();
+                dst.classList.toggle('active', src.classList.contains('active'));
+            });
+        }
     }
 
     function ensureMobileSectionsButton() {
