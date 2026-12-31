@@ -10,193 +10,40 @@
     <script src="./assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-sand-light: #f3ede1;
-            --bg-sand-mid: #e8dfd0;
-            --bg-sand-edge: #dcd1be;
-            --text-ink: #1c1917;
-            --text-stone: #57534e;
-            --accent-rust: #c2591b;
+            --bg-sand-light: #f3ede1; --bg-sand-mid: #e8dfd0; --bg-sand-edge: #dcd1be;
+            --text-ink: #1c1917; --text-stone: #57534e; --accent-rust: #c2591b;
             --surface-soft: rgba(250, 246, 238, 0.94);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html, body {
-            width: 100%;
-            min-height: 100dvh;
-            height: 100dvh;
-            overflow: hidden;
-        }
-
+        html, body { width: 100%; min-height: 100dvh; height: 100dvh; overflow: hidden; }
         body {
             background: radial-gradient(circle at 50% 50%, var(--bg-sand-light) 0%, var(--bg-sand-mid) 58%, var(--bg-sand-edge) 100%);
-            color: var(--text-ink);
-            font-family: 'Space Grotesk', sans-serif;
-            position: relative;
+            color: var(--text-ink); font-family: 'Space Grotesk', sans-serif; position: relative;
         }
-
-        header {
-            position: fixed;
-            top: 22px;
-            left: 26px;
-            max-width: calc(100% - 260px);
-            text-align: left;
-            z-index: 25;
-            pointer-events: none;
-        }
-
-        header h1 {
-            font-size: 1.38rem;
-            font-weight: 700;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            color: var(--text-ink);
-        }
-
-        header p {
-            font-size: 0.8rem;
-            color: var(--text-stone);
-            margin-top: 3px;
-            letter-spacing: 1px;
-        }
-
-        .top-controls {
-            position: fixed;
-            top: 20px;
-            right: 24px;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pill-group {
-            display: flex;
-            align-items: center;
-            background: var(--surface-soft);
-            border: 1px solid rgba(28, 25, 23, 0.16);
-            border-radius: 999px;
-            padding: 3px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06);
-        }
-
-        .pill-btn, .pill-link {
-            text-decoration: none;
-            background: transparent;
-            border: none;
-            color: var(--text-stone);
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 5px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .pill-btn.active, .pill-link.active {
-            background: var(--text-ink);
-            color: #f2ece0;
-        }
-
-        .blackhole-stage {
-            position: relative;
-            width: 960px;
-            height: 960px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 5;
-        }
-
-        #bhCanvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 4;
-        }
-
-        .spiral-lines-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 3;
-            animation: spiralSpin 82s linear infinite;
-        }
-
-        .line-strand {
-            fill: none;
-            stroke: rgba(28, 25, 23, 0.16);
-            stroke-width: 1.15;
-            stroke-linecap: round;
-        }
-
-        .line-strand-faint {
-            fill: none;
-            stroke: rgba(28, 25, 23, 0.08);
-            stroke-width: 1;
-            stroke-linecap: round;
-        }
-
+        header { position: fixed; top: 22px; left: 26px; max-width: calc(100% - 260px); text-align: left; z-index: 25; pointer-events: none; }
+        header h1 { font-size: 1.38rem; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-ink); }
+        header p { font-size: 0.8rem; color: var(--text-stone); margin-top: 3px; letter-spacing: 1px; }
+        .top-controls { position: fixed; top: 20px; right: 24px; z-index: 50; display: flex; align-items: center; gap: 8px; }
+        .pill-group { display: flex; align-items: center; background: var(--surface-soft); border: 1px solid rgba(28, 25, 23, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06); }
+        .pill-btn, .pill-link { text-decoration: none; background: transparent; border: none; color: var(--text-stone); font-family: inherit; font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; }
+        .pill-btn.active, .pill-link.active { background: var(--text-ink); color: #f2ece0; }
+        .blackhole-stage { position: relative; width: 960px; height: 960px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; z-index: 5; }
+        #bhCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+        .spiral-lines-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; animation: spiralSpin 82s linear infinite; }
+        .line-strand { fill: none; stroke: rgba(28, 25, 23, 0.16); stroke-width: 1.15; stroke-linecap: round; }
+        .line-strand-faint { fill: none; stroke: rgba(28, 25, 23, 0.08); stroke-width: 1; stroke-linecap: round; }
         .black-hole {
-            position: relative;
-            z-index: 20;
-            width: 198px;
-            height: 198px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 50% 50%, #010203 0%, #030508 78%, rgba(6,8,12,0.95) 100%);
-            box-shadow:
-                0 0 0 2px rgba(254, 243, 199, 0.92),
-                0 0 26px rgba(251, 191, 36, 0.65),
-                -24px 0 62px rgba(255, 251, 235, 0.72),
-                24px 0 42px rgba(194, 89, 27, 0.28);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            transition: transform 0.3s ease;
+            position: relative; z-index: 20; width: 198px; height: 198px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #010203 0%, #030508 78%, rgba(6,8,12,0.96) 100%);
+            box-shadow: 0 0 0 2px rgba(254, 243, 199, 0.95), 0 0 30px rgba(251, 191, 36, 0.72), -28px 0 70px rgba(255, 251, 235, 0.78), 22px 0 38px rgba(194, 89, 27, 0.25);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; transition: transform 0.3s ease;
         }
-
         .black-hole:focus-within { transform: scale(1.04); }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            background: rgba(24, 24, 27, 0.84);
-            border: 1px solid rgba(250, 246, 238, 0.32);
-            border-radius: 20px;
-            padding: 7px 12px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #fafaf9;
-            font-family: inherit;
-            font-size: 0.84rem;
-        }
-
+        .search-box { display: flex; align-items: center; width: 100%; background: rgba(12, 14, 20, 0.92); border: 1px solid rgba(250, 246, 238, 0.32); border-radius: 20px; padding: 7px 12px; }
+        .search-box input { width: 100%; background: transparent; border: none; outline: none; color: #fafaf9; font-family: inherit; font-size: 0.84rem; }
         .search-box input::placeholder { color: #e7e5e4; }
         .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
-
-        .orbit-stream {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
+        .orbit-stream { position: absolute; border-radius: 50%; pointer-events: none; }
         .stream-1 { width: 325px; height: 325px; animation: spin 20s linear infinite; }
         .stream-2 { width: 410px; height: 410px; animation: spin 31s linear infinite; }
         .stream-3 { width: 500px; height: 500px; animation: spin 46s linear infinite; }
@@ -204,26 +51,9 @@
         .stream-5 { width: 695px; height: 695px; animation: spin 86s linear infinite; }
         .stream-6 { width: 795px; height: 795px; animation: spin 114s linear infinite; }
         .stream-7 { width: 895px; height: 895px; animation: spin 148s linear infinite; }
-
-        .blackhole-stage:has(.ray-node:hover) .orbit-stream,
-        .blackhole-stage:has(.ray-node:hover) .node-upright,
-        .blackhole-stage:has(.ray-node:hover) .spiral-lines-svg {
-            animation-play-state: paused;
-        }
-
-        .ray-node {
-            position: absolute;
-            top: 0%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: auto;
-            text-decoration: none;
-            color: var(--text-ink);
-            z-index: 12;
-        }
-
+        .blackhole-stage:has(.ray-node:hover) .orbit-stream, .blackhole-stage:has(.ray-node:hover) .node-upright, .blackhole-stage:has(.ray-node:hover) .spiral-lines-svg { animation-play-state: paused; }
+        .ray-node { position: absolute; top: 0%; left: 50%; transform: translate(-50%, -50%); pointer-events: auto; text-decoration: none; color: var(--text-ink); z-index: 12; }
         .ray-node:hover { z-index: 30; }
-
         .phase-1 { position: absolute; inset: 0; transform: rotate(30deg); pointer-events: none; }
         .phase-2 { position: absolute; inset: 0; transform: rotate(215deg); pointer-events: none; }
         .phase-3 { position: absolute; inset: 0; transform: rotate(80deg); pointer-events: none; }
@@ -231,9 +61,7 @@
         .phase-5 { position: absolute; inset: 0; transform: rotate(305deg); pointer-events: none; }
         .phase-6 { position: absolute; inset: 0; transform: rotate(116deg); pointer-events: none; }
         .phase-7 { position: absolute; inset: 0; transform: rotate(258deg); pointer-events: none; }
-
         .node-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-
         .stream-1 .node-upright { animation: spin-reverse 20s linear infinite; }
         .stream-2 .node-upright { animation: spin-reverse 31s linear infinite; }
         .stream-3 .node-upright { animation: spin-reverse 46s linear infinite; }
@@ -241,7 +69,6 @@
         .stream-5 .node-upright { animation: spin-reverse 86s linear infinite; }
         .stream-6 .node-upright { animation: spin-reverse 114s linear infinite; }
         .stream-7 .node-upright { animation: spin-reverse 148s linear infinite; }
-
         .phase-1 .upright-offset { transform: rotate(-30deg); }
         .phase-2 .upright-offset { transform: rotate(-215deg); }
         .phase-3 .upright-offset { transform: rotate(-80deg); }
@@ -249,30 +76,9 @@
         .phase-5 .upright-offset { transform: rotate(-305deg); }
         .phase-6 .upright-offset { transform: rotate(-116deg); }
         .phase-7 .upright-offset { transform: rotate(-258deg); }
-
-        .beam-shard {
-            position: relative;
-            height: 7px;
-            border-radius: 999px;
-            transform: rotate(12deg);
-            transition: filter 0.25s ease, transform 0.25s ease;
-        }
-
-        .beam-shard::after {
-            content: "";
-            position: absolute;
-            right: -3px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #1c1917;
-            box-shadow: 0 0 8px rgba(217, 119, 6, 0.75);
-        }
-
+        .beam-shard { position: relative; height: 7px; border-radius: 999px; transform: rotate(12deg); transition: filter 0.25s ease, transform 0.25s ease; }
+        .beam-shard::after { content: ""; position: absolute; right: -3px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: #0c0d12; box-shadow: 0 0 8px rgba(251, 191, 36, 0.8); }
         .ray-node:hover .beam-shard { filter: brightness(1.15); transform: rotate(12deg) scaleX(1.1); }
-
         .b-about { width: 96px; background: linear-gradient(90deg, rgba(59,130,246,0.12), #f59e0b 55%, #fffbeb 100%); }
         .b-cv { width: 82px; background: linear-gradient(90deg, rgba(59,130,246,0.15), #0284c7 55%, #e0f2fe 100%); }
         .b-publications { width: 70px; background: linear-gradient(90deg, rgba(59,130,246,0.12), #059669 55%, #d1fae5 100%); }
@@ -280,41 +86,11 @@
         .b-talks { width: 50px; background: linear-gradient(90deg, rgba(59,130,246,0.12), #7c3aed 55%, #ede9fe 100%); }
         .b-blog { width: 42px; background: linear-gradient(90deg, rgba(59,130,246,0.12), #db2777 55%, #fce7f3 100%); }
         .b-outreach { width: 34px; background: linear-gradient(90deg, rgba(59,130,246,0.12), #0891b2 55%, #cffafe 100%); }
-
-        .ray-label {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            background: var(--text-ink);
-            color: #f2ece0;
-            padding: 3px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(28, 25, 23, 0.2);
-            box-shadow: 0 4px 12px rgba(28, 25, 23, 0.14);
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
+        .ray-label { display: inline-block; font-size: 0.78rem; font-weight: 600; background: #0c0d12; color: #f8fafc; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(251, 191, 36, 0.35); box-shadow: 0 4px 14px rgba(12, 13, 18, 0.25); white-space: nowrap; transition: all 0.2s ease; }
         .ray-node:hover .ray-label { background: var(--accent-rust); border-color: var(--accent-rust); color: #fffbeb; }
-
-        .search-results {
-            position: absolute;
-            top: 192px;
-            width: 265px;
-            background: #faf6ee;
-            border: 1px solid rgba(194, 89, 27, 0.45);
-            border-radius: 14px;
-            padding: 8px;
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            box-shadow: 0 14px 32px rgba(28, 25, 23, 0.16);
-            z-index: 40;
-        }
-
-        .search-results a { color: var(--text-ink); text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
-        .search-results a:hover { background: rgba(194, 89, 27, 0.14); color: var(--accent-rust); }
-
+        .search-results { position: absolute; top: 192px; width: 265px; background: #0c0d12; border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 5px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); z-index: 40; }
+        .search-results a { color: #f1f5f9; text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
+        .search-results a:hover { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
         @keyframes spiralSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -325,7 +101,6 @@
         <h1>Akif Yusuf Eken</h1>
         <p data-tr="Astronomi &amp; Uzay Bilimleri" data-en="Astronomy &amp; Space Sciences">Astronomi &amp; Uzay Bilimleri</p>
     </header>
-
     <div class="top-controls">
         <div class="pill-group" aria-label="Scene Switcher">
             <a href="./sun-v2.html" class="pill-link" data-tr="Güneş" data-en="Sun">Güneş</a>
@@ -336,10 +111,8 @@
             <button type="button" class="pill-btn" data-set-lang="en">EN</button>
         </div>
     </div>
-
     <main class="blackhole-stage">
         <canvas id="bhCanvas" width="960" height="960" aria-hidden="true"></canvas>
-
         <svg class="spiral-lines-svg" viewBox="0 0 960 960" aria-hidden="true">
             <path class="line-strand" d="M 480 385 C 585 385, 675 465, 685 590 C 695 715, 595 815, 460 825" />
             <path class="line-strand-faint" d="M 496 388 C 602 396, 692 480, 702 605 C 712 730, 610 830, 474 840" />
@@ -350,18 +123,13 @@
             <path class="line-strand" d="M 385 480 C 385 375, 465 285, 590 275 C 715 265, 815 365, 825 500" />
             <path class="line-strand-faint" d="M 388 464 C 396 358, 480 268, 605 258 C 730 248, 830 350, 840 486" />
         </svg>
-
         <div class="black-hole">
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
             <div class="search-results" id="searchResults"></div>
         </div>
-
         <div class="orbit-stream stream-1"><div class="phase-1"><a href="./about/" class="ray-node"><div class="node-stack"><div class="beam-shard b-about"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span></div></div></div></a></div></div>
         <div class="orbit-stream stream-2"><div class="phase-2"><a href="./cv/" class="ray-node"><div class="node-stack"><div class="beam-shard b-cv"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span></div></div></div></a></div></div>
         <div class="orbit-stream stream-3"><div class="phase-3"><a href="./publications/" class="ray-node"><div class="node-stack"><div class="beam-shard b-publications"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span></div></div></div></a></div></div>
@@ -370,7 +138,6 @@
         <div class="orbit-stream stream-6"><div class="phase-6"><a href="./blog/" class="ray-node"><div class="node-stack"><div class="beam-shard b-blog"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Blog" data-en="Blog">Blog</span></div></div></div></a></div></div>
         <div class="orbit-stream stream-7"><div class="phase-7"><a href="./outreach/" class="ray-node"><div class="node-stack"><div class="beam-shard b-outreach"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span></div></div></div></a></div></div>
     </main>
-
     <script>
         const siteIndex = [
             { tr: "Kol I · Hakkımda", en: "Arm I · About Me", url: "./about/", keywords: "hakkımda about astronomi astronomy" },
@@ -381,105 +148,62 @@
             { tr: "Kol VI · Blog", en: "Arm VI · Blog", url: "./blog/", keywords: "blog yazı yörüngedeki kitaplar" },
             { tr: "Kol VII · Bilim İletişimi", en: "Arm VII · Outreach", url: "./outreach/", keywords: "bilim iletişimi outreach gözlem" }
         ];
-
         let currentLang = localStorage.getItem('siteLang') || 'tr';
         const searchInput = document.getElementById('siteSearch');
         const resultsBox = document.getElementById('searchResults');
-
         function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('siteLang', lang);
-            document.documentElement.lang = lang;
-            document.querySelectorAll('[data-tr]').forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${lang}`);
-            });
+            currentLang = lang; localStorage.setItem('siteLang', lang); document.documentElement.lang = lang;
+            document.querySelectorAll('[data-tr]').forEach(el => { el.innerHTML = el.getAttribute(`data-${lang}`); });
             searchInput.placeholder = searchInput.getAttribute(`data-ph-${lang}`);
-            document.querySelectorAll('.pill-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-            });
+            document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang));
         }
-
-        document.querySelectorAll('.pill-btn').forEach(btn => {
-            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
-        });
+        document.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang'))));
         applyLanguage(currentLang);
-
         searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().trim();
-            resultsBox.innerHTML = '';
+            const query = e.target.value.toLowerCase().trim(); resultsBox.innerHTML = '';
             if (!query) { resultsBox.style.display = 'none'; return; }
-            const matches = siteIndex.filter(item =>
-                item.tr.toLowerCase().includes(query) ||
-                item.en.toLowerCase().includes(query) ||
-                item.keywords.toLowerCase().includes(query)
-            );
-            if (matches.length > 0) {
-                matches.forEach(match => {
-                    const link = document.createElement('a');
-                    link.href = match.url;
-                    link.textContent = match[currentLang];
-                    resultsBox.appendChild(link);
-                });
-            } else {
-                const noResult = document.createElement('div');
-                noResult.style.cssText = 'color:#57534e; font-size:0.8rem; padding:6px 10px;';
-                noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.';
-                resultsBox.appendChild(noResult);
-            }
+            const matches = siteIndex.filter(item => item.tr.toLowerCase().includes(query) || item.en.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query));
+            if (matches.length > 0) matches.forEach(match => { const link = document.createElement('a'); link.href = match.url; link.textContent = match[currentLang]; resultsBox.appendChild(link); });
+            else { const noResult = document.createElement('div'); noResult.style.cssText = 'color:#94a3b8; font-size:0.8rem; padding:6px 10px;'; noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.'; resultsBox.appendChild(noResult); }
             resultsBox.style.display = 'flex';
         });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.black-hole')) resultsBox.style.display = 'none'; });
 
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.black-hole')) resultsBox.style.display = 'none';
-        });
-
-        // Görelilik yığılma diski & Doppler ışıması
         const bhCanvas = document.getElementById('bhCanvas');
         const ctx = bhCanvas.getContext('2d');
         const cx = 480, cy = 480;
-
-        const filaments = Array.from({ length: 72 }, (_, i) => ({
-            radius: 108 + Math.random() * 86,
-            angle: Math.random() * Math.PI * 2,
-            arc: Math.random() * 0.65 + 0.25,
-            speed: (0.012 + Math.random() * 0.018) * (120 / (108 + i * 0.9)),
-            width: Math.random() * 2.2 + 0.6
+        const filaments = Array.from({ length: 110 }, (_, i) => ({
+            radius: 104 + Math.random() * 115, angle: Math.random() * Math.PI * 2,
+            arc: Math.random() * 0.72 + 0.22, speed: (0.011 + Math.random() * 0.019) * (120 / (104 + i * 0.85)),
+            width: Math.random() * 2.4 + 0.5
         }));
-
         let lastBh = 0;
         function drawDisk(now) {
             if (now - lastBh < 33) { requestAnimationFrame(drawDisk); return; }
             lastBh = now;
             ctx.clearRect(0, 0, 960, 960);
 
-            // Merceklenmiş üst/alt hale
-            const halo = ctx.createRadialGradient(cx, cy, 92, cx, cy, 245);
-            halo.addColorStop(0, 'rgba(255,251,235,0)');
-            halo.addColorStop(0.32, 'rgba(251,191,36,0.36)');
-            halo.addColorStop(0.58, 'rgba(217,119,6,0.16)');
-            halo.addColorStop(1, 'rgba(194,89,27,0)');
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.scale(1.22, 0.72);
-            ctx.fillStyle = halo;
-            ctx.beginPath();
-            ctx.arc(0, 0, 245, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            // Diferansiyel iplikçikler (sol taraf Doppler etkisiyle daha parlak)
-            for (const f of filaments) {
-                f.angle += f.speed * 0.22;
-                const doppler = 0.55 + 0.45 * Math.cos(f.angle - Math.PI);
-                ctx.strokeStyle = doppler > 0.75
-                    ? `rgba(255, 251, 235, ${(doppler * 0.68).toFixed(2)})`
-                    : `rgba(217, 119, 6, ${(doppler * 0.42).toFixed(2)})`;
-                ctx.lineWidth = f.width;
-                ctx.beginPath();
-                ctx.arc(cx, cy, f.radius, f.angle, f.angle + f.arc);
-                ctx.stroke();
+            // Merceklenmiş üst ve alt foton kemerleri (EHT/GR görünümü)
+            for (const yOff of [-104, 104]) {
+                const arcGlow = ctx.createRadialGradient(cx, cy + yOff, 12, cx, cy + yOff, 165);
+                arcGlow.addColorStop(0, 'rgba(255, 251, 235, 0.34)');
+                arcGlow.addColorStop(0.45, 'rgba(251, 191, 36, 0.16)');
+                arcGlow.addColorStop(1, 'rgba(194, 89, 27, 0)');
+                ctx.save(); ctx.translate(cx, cy + yOff); ctx.scale(1.65, 0.34);
+                ctx.fillStyle = arcGlow; ctx.beginPath(); ctx.arc(0, 0, 165, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
             }
 
+            // Diferansiyel iplikçikler (Doppler asimetrisi)
+            for (const f of filaments) {
+                f.angle += f.speed * 0.22;
+                const doppler = 0.5 + 0.5 * Math.cos(f.angle - Math.PI);
+                ctx.strokeStyle = doppler > 0.74
+                    ? `rgba(255, 251, 235, ${(doppler * 0.74).toFixed(2)})`
+                    : `rgba(217, 119, 6, ${(doppler * 0.45).toFixed(2)})`;
+                ctx.lineWidth = f.width;
+                ctx.beginPath(); ctx.arc(cx, cy, f.radius, f.angle, f.angle + f.arc); ctx.stroke();
+            }
             requestAnimationFrame(drawDisk);
         }
         requestAnimationFrame(drawDisk);
