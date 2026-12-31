@@ -10,9 +10,9 @@
     <script src="./assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-dark-deep: #03050b;
-            --bg-dark-nebula: #0a1024;
-            --orbit-line-dark: rgba(255, 255, 255, 0.14);
+            --bg-dark-deep: #020409;
+            --bg-dark-nebula: #091126;
+            --orbit-line-dark: rgba(215, 228, 255, 0.16);
             --text-dark: #f8fafc;
             --text-dark-muted: #94a3b8;
             --accent-gold: #ffb703;
@@ -34,32 +34,13 @@
             position: relative;
         }
 
-        .stars, .stars-slow {
+        #starfieldCanvas {
             position: fixed;
             inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 0;
-        }
-
-        .stars {
-            background-image:
-                radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent),
-                radial-gradient(1px 1px at 28% 72%, rgba(255,255,255,0.8), transparent),
-                radial-gradient(2px 2px at 45% 12%, #fff, transparent),
-                radial-gradient(1px 1px at 67% 84%, rgba(255,255,255,0.7), transparent),
-                radial-gradient(1.5px 1.5px at 82% 29%, #fff, transparent),
-                radial-gradient(1px 1px at 91% 65%, rgba(255,255,255,0.85), transparent);
-            background-size: 420px 420px;
-            animation: driftUp 110s linear infinite;
-        }
-
-        .stars-slow {
-            background-image:
-                radial-gradient(1px 1px at 8% 88%, rgba(255,255,255,0.55), transparent),
-                radial-gradient(1.5px 1.5px at 36% 35%, rgba(255,245,210,0.75), transparent),
-                radial-gradient(1px 1px at 74% 15%, rgba(200,225,255,0.75), transparent);
-            background-size: 620px 620px;
-            animation: driftDown 150s linear infinite;
         }
 
         .top-controls {
@@ -139,8 +120,7 @@
             z-index: 5;
         }
 
-        /* Astronomik Ölçek ve Eksen Çizgileri (Tek sabit SVG katmanı - hafif) */
-        .orbital-grid-svg {
+        .orbital-scale-svg {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -149,44 +129,47 @@
             z-index: 2;
         }
 
-        /* Güneş ve Katmanlı Korona */
         .core-body {
             position: relative;
             z-index: 20;
-            width: 188px;
-            height: 188px;
+            width: 214px;
+            height: 214px;
             border-radius: 50%;
-            background: radial-gradient(
-                circle at 38% 36%,
-                #fffdf2 0%,
-                #ffe066 28%,
-                #ffb703 58%,
-                #f77f00 82%,
-                #c2410c 100%
-            );
-            box-shadow:
-                0 0 28px rgba(255, 224, 102, 0.8),
-                0 0 65px rgba(255, 183, 3, 0.48),
-                0 0 115px rgba(232, 93, 4, 0.28);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            animation: sunPulse 7s ease-in-out infinite;
+            padding: 18px;
+            box-shadow:
+                0 0 36px rgba(255, 226, 130, 0.85),
+                0 0 88px rgba(255, 165, 20, 0.45),
+                0 0 155px rgba(234, 88, 12, 0.25);
             transition: transform 0.3s ease;
         }
 
-        .core-body:focus-within { transform: scale(1.05); }
+        .core-body:focus-within { transform: scale(1.04); }
+
+        #sunCanvas {
+            position: absolute;
+            inset: -52px;
+            width: calc(100% + 104px);
+            height: calc(100% + 104px);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+        }
 
         .search-box {
+            position: relative;
+            z-index: 2;
             display: flex;
             align-items: center;
             width: 100%;
-            background: rgba(8, 12, 24, 0.84);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(8, 12, 24, 0.78);
+            border: 1px solid rgba(255, 245, 210, 0.35);
             border-radius: 20px;
             padding: 7px 12px;
+            backdrop-filter: blur(4px);
         }
 
         .search-box input {
@@ -199,10 +182,9 @@
             font-size: 0.84rem;
         }
 
-        .search-box input::placeholder { color: #cbd5e1; }
+        .search-box input::placeholder { color: #e2e8f0; }
         .search-box svg { width: 15px; height: 15px; stroke: var(--accent-gold); flex-shrink: 0; margin-left: 6px; }
 
-        /* Sıkıştırılmış Kepler Oranında Yörüngeler (İç hızlı, dış belirgin yavaş) */
         .orbit {
             position: absolute;
             border: 1px solid var(--orbit-line-dark);
@@ -210,13 +192,13 @@
             pointer-events: none;
         }
 
-        .orbit-1 { width: 270px; height: 270px; animation: spin 18s linear infinite; }
-        .orbit-2 { width: 365px; height: 365px; animation: spin 29s linear infinite; }
-        .orbit-3 { width: 465px; height: 465px; animation: spin 44s linear infinite; }
-        .orbit-4 { width: 565px; height: 565px; animation: spin 62s linear infinite; }
-        .orbit-5 { width: 675px; height: 675px; animation: spin 88s linear infinite; }
-        .orbit-6 { width: 785px; height: 785px; animation: spin 120s linear infinite; }
-        .orbit-7 { width: 890px; height: 890px; animation: spin 158s linear infinite; }
+        .orbit-1 { width: 276px; height: 276px; animation: spin 18s linear infinite; }
+        .orbit-2 { width: 370px; height: 370px; animation: spin 29s linear infinite; }
+        .orbit-3 { width: 470px; height: 470px; animation: spin 44s linear infinite; }
+        .orbit-4 { width: 572px; height: 572px; animation: spin 62s linear infinite; }
+        .orbit-5 { width: 682px; height: 682px; animation: spin 88s linear infinite; }
+        .orbit-6 { width: 790px; height: 790px; animation: spin 120s linear infinite; }
+        .orbit-7 { width: 894px; height: 894px; animation: spin 158s linear infinite; }
 
         .cosmos-stage:has(.orbit-node:hover) .orbit,
         .cosmos-stage:has(.orbit-node:hover) .node-counter {
@@ -247,44 +229,100 @@
             position: relative;
             border-radius: 50%;
             margin-bottom: 6px;
+            overflow: visible;
             transition: transform 0.25s ease;
         }
 
-        .orbit-node:hover .node-visual { transform: scale(1.24); }
+        .orbit-node:hover .node-visual { transform: scale(1.22); }
 
         .n-about { top: 0%; left: 50%; }
-        .n-about .node-visual { width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #e4e4e7, #71717a 75%, #3f3f46); box-shadow: 0 0 10px rgba(161, 161, 170, 0.45); }
+        .n-about .node-visual {
+            width: 22px; height: 22px;
+            background:
+                radial-gradient(circle at 72% 35%, rgba(255,255,255,0.28), transparent 48%),
+                radial-gradient(circle at 22% 72%, rgba(0,0,0,0.72), transparent 62%),
+                radial-gradient(circle at 32% 28%, #d4d4d8, #71717a 68%, #27272a);
+            box-shadow: -3px 2px 10px rgba(0,0,0,0.65), 0 0 12px rgba(212,212,216,0.22);
+        }
 
         .n-cv { top: 85%; left: 15%; }
-        .n-cv .node-visual { width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207); box-shadow: 0 0 14px rgba(234, 179, 8, 0.5); }
+        .n-cv .node-visual {
+            width: 26px; height: 26px;
+            background:
+                repeating-linear-gradient(15deg, rgba(254,249,195,0.55) 0 3px, rgba(202,138,4,0.25) 3px 7px),
+                radial-gradient(circle at 22% 75%, rgba(24,14,4,0.75), transparent 65%),
+                radial-gradient(circle at 30% 25%, #fef9c3, #eab308 65%, #854d0e);
+            box-shadow: 0 0 16px rgba(234, 179, 8, 0.45);
+        }
 
         .n-publications { top: 15%; left: 85%; }
         .n-publications .node-visual {
-            width: 24px; height: 24px;
+            width: 30px; height: 30px;
             background:
-                radial-gradient(circle at 65% 35%, rgba(74, 222, 128, 0.85) 0 26%, transparent 28%),
-                radial-gradient(circle at 32% 68%, rgba(34, 197, 94, 0.8) 0 22%, transparent 24%),
-                radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 75%, #172554);
-            box-shadow: 0 0 16px rgba(59, 130, 246, 0.65);
+                radial-gradient(circle at 28% 28%, rgba(255,255,255,0.35), transparent 55%),
+                radial-gradient(circle at 64% 38%, rgba(74, 222, 128, 0.85) 0 24%, transparent 26%),
+                radial-gradient(circle at 36% 66%, rgba(21, 128, 61, 0.85) 0 22%, transparent 24%),
+                radial-gradient(circle at 75% 75%, rgba(2, 6, 23, 0.82), transparent 58%),
+                radial-gradient(circle at 32% 28%, #93c5fd, #2563eb 68%, #0f172a);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.55);
         }
 
         .n-projects { top: 85%; left: 85%; }
-        .n-projects .node-visual { width: 20px; height: 20px; background: radial-gradient(circle at 30% 30%, #fdba74, #ea580c 65%, #7c2d12); box-shadow: 0 0 14px rgba(234, 88, 12, 0.55); }
+        .n-projects .node-visual {
+            width: 24px; height: 24px;
+            background:
+                radial-gradient(circle at 75% 75%, rgba(15,5,2,0.78), transparent 60%),
+                radial-gradient(circle at 30% 28%, #fed7aa, #ea580c 62%, #6c1e0b);
+            box-shadow: 0 0 15px rgba(234, 88, 12, 0.5);
+        }
 
         .n-talks { top: 18%; left: 16%; }
         .n-talks .node-visual {
-            width: 32px; height: 32px;
-            background: repeating-linear-gradient(-12deg, #fde68a 0px, #fde68a 5px, #d97706 5px, #d97706 10px, #fef3c7 10px, #fef3c7 14px, #92400e 14px, #92400e 19px);
-            box-shadow: 0 0 18px rgba(217, 119, 6, 0.55);
+            width: 40px; height: 40px;
+            background:
+                radial-gradient(circle at 76% 74%, rgba(10,6,3,0.78), transparent 62%),
+                repeating-linear-gradient(-11deg, #fef3c7 0 5px, #d97706 5px 10px, #fde68a 10px 14px, #78350f 14px 20px, #fbbf24 20px 25px);
+            box-shadow: 0 0 22px rgba(217, 119, 6, 0.5);
         }
 
         .n-blog { top: 50%; left: 100%; }
-        .n-blog .node-visual { width: 28px; height: 28px; background: radial-gradient(circle at 35% 30%, #fef08a, #ca8a04 70%, #713f12); box-shadow: 0 0 16px rgba(202, 138, 4, 0.5); }
-        .n-blog .node-visual::after { content: ""; position: absolute; width: 48px; height: 14px; border: 2.5px solid rgba(253, 224, 71, 0.72); border-radius: 50%; transform: rotate(-22deg); pointer-events: none; top: 7px; left: -10px; }
+        .n-blog .node-visual {
+            width: 34px; height: 34px;
+            background:
+                radial-gradient(circle at 72% 72%, rgba(15,10,4,0.75), transparent 62%),
+                repeating-linear-gradient(-18deg, #fef9c3 0 4px, #ca8a04 4px 8px, #854d0e 8px 13px);
+            box-shadow: 0 0 18px rgba(202, 138, 4, 0.45);
+        }
+        .n-blog .node-visual::before {
+            content: "";
+            position: absolute;
+            width: 64px; height: 18px;
+            border-top: 3px solid rgba(253, 224, 71, 0.78);
+            border-bottom: 2px solid rgba(202, 138, 4, 0.45);
+            border-radius: 50%;
+            transform: rotate(-22deg);
+            top: 8px; left: -15px;
+            pointer-events: none;
+        }
 
         .n-outreach { top: 93%; left: 30%; }
-        .n-outreach .node-visual { width: 24px; height: 24px; background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 65%, #0e7490); box-shadow: 0 0 16px rgba(34, 211, 238, 0.6); }
-        .n-outreach .node-visual::after { content: ""; position: absolute; width: 34px; height: 9px; border: 1.5px solid rgba(165, 243, 252, 0.55); border-radius: 50%; transform: rotate(65deg); pointer-events: none; top: 7px; left: -5px; }
+        .n-outreach .node-visual {
+            width: 30px; height: 30px;
+            background:
+                radial-gradient(circle at 74% 72%, rgba(4,20,30,0.78), transparent 62%),
+                radial-gradient(circle at 30% 28%, #cffafe, #22d3ee 60%, #0e7490 95%);
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.55);
+        }
+        .n-outreach .node-visual::after {
+            content: "";
+            position: absolute;
+            width: 46px; height: 12px;
+            border: 1.5px solid rgba(165, 243, 252, 0.52);
+            border-radius: 50%;
+            transform: rotate(68deg);
+            top: 9px; left: -8px;
+            pointer-events: none;
+        }
 
         .node-label {
             font-size: 0.78rem;
@@ -306,7 +344,7 @@
 
         .search-results {
             position: absolute;
-            top: 202px;
+            top: 214px;
             width: 265px;
             background: rgba(10, 15, 30, 0.96);
             border: 1px solid rgba(255, 183, 3, 0.45);
@@ -323,17 +361,10 @@
 
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes sunPulse {
-            0%, 100% { box-shadow: 0 0 28px rgba(255, 224, 102, 0.78), 0 0 65px rgba(255, 183, 3, 0.45), 0 0 115px rgba(232, 93, 4, 0.25); }
-            50% { box-shadow: 0 0 36px rgba(255, 232, 130, 0.92), 0 0 82px rgba(255, 183, 3, 0.6), 0 0 135px rgba(232, 93, 4, 0.35); }
-        }
-        @keyframes driftUp { from { transform: translateY(0px); } to { transform: translateY(-420px); } }
-        @keyframes driftDown { from { transform: translateY(0px); } to { transform: translateY(600px); } }
     </style>
 </head>
 <body class="home-sun">
-    <div class="stars"></div>
-    <div class="stars-slow"></div>
+    <canvas id="starfieldCanvas" aria-hidden="true"></canvas>
 
     <header>
         <h1>Akif Yusuf Eken</h1>
@@ -352,14 +383,14 @@
     </div>
 
     <main class="cosmos-stage">
-        <!-- Sabit, hafif SVG ölçek ve eksen çizgileri -->
-        <svg class="orbital-grid-svg" viewBox="0 0 960 960" aria-hidden="true">
-            <line x1="480" y1="20" x2="480" y2="940" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 8" />
-            <line x1="20" y1="480" x2="940" y2="480" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 8" />
-            <circle cx="480" cy="480" r="392.5" fill="none" stroke="rgba(255,183,3,0.12)" stroke-width="1" stroke-dasharray="2 10" />
+        <svg class="orbital-scale-svg" viewBox="0 0 960 960" aria-hidden="true">
+            <circle cx="480" cy="480" r="447" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="2 6" />
+            <line x1="480" y1="24" x2="480" y2="936" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 8" />
+            <line x1="24" y1="480" x2="936" y2="480" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 8" />
         </svg>
 
         <div class="core-body">
+            <canvas id="sunCanvas" width="318" height="318" aria-hidden="true"></canvas>
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -370,68 +401,13 @@
             <div class="search-results" id="searchResults"></div>
         </div>
 
-        <div class="orbit orbit-1">
-            <a href="./about/" class="orbit-node n-about">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-2">
-            <a href="./cv/" class="orbit-node n-cv">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-3">
-            <a href="./publications/" class="orbit-node n-publications">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-4">
-            <a href="./projects/" class="orbit-node n-projects">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Projeler" data-en="Projects">Projeler</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-5">
-            <a href="./talks/" class="orbit-node n-talks">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-6">
-            <a href="./blog/" class="orbit-node n-blog">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Blog" data-en="Blog">Blog</span>
-                </div>
-            </a>
-        </div>
-
-        <div class="orbit orbit-7">
-            <a href="./outreach/" class="orbit-node n-outreach">
-                <div class="node-counter">
-                    <div class="node-visual"></div>
-                    <span class="node-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span>
-                </div>
-            </a>
-        </div>
+        <div class="orbit orbit-1"><a href="./about/" class="orbit-node n-about"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span></div></a></div>
+        <div class="orbit orbit-2"><a href="./cv/" class="orbit-node n-cv"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span></div></a></div>
+        <div class="orbit orbit-3"><a href="./publications/" class="orbit-node n-publications"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span></div></a></div>
+        <div class="orbit orbit-4"><a href="./projects/" class="orbit-node n-projects"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Projeler" data-en="Projects">Projeler</span></div></a></div>
+        <div class="orbit orbit-5"><a href="./talks/" class="orbit-node n-talks"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span></div></a></div>
+        <div class="orbit orbit-6"><a href="./blog/" class="orbit-node n-blog"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Blog" data-en="Blog">Blog</span></div></a></div>
+        <div class="orbit orbit-7"><a href="./outreach/" class="orbit-node n-outreach"><div class="node-counter"><div class="node-visual"></div><span class="node-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span></div></a></div>
     </main>
 
     <script>
@@ -465,16 +441,12 @@
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
         });
-
         applyLanguage(currentLang);
 
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.toLowerCase().trim();
             resultsBox.innerHTML = '';
-            if (!query) {
-                resultsBox.style.display = 'none';
-                return;
-            }
+            if (!query) { resultsBox.style.display = 'none'; return; }
             const matches = siteIndex.filter(item =>
                 item.tr.toLowerCase().includes(query) ||
                 item.en.toLowerCase().includes(query) ||
@@ -497,10 +469,106 @@
         });
 
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.core-body')) {
-                resultsBox.style.display = 'none';
-            }
+            if (!e.target.closest('.core-body')) resultsBox.style.display = 'none';
         });
+
+        // Yıldız alanı (hafif, tek canvas)
+        const starCanvas = document.getElementById('starfieldCanvas');
+        const sCtx = starCanvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            starCanvas.width = window.innerWidth * dpr;
+            starCanvas.height = window.innerHeight * dpr;
+            sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = Math.min(180, Math.floor((window.innerWidth * window.innerHeight) / 9000));
+            stars = Array.from({ length: count }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 1.4 + 0.3,
+                a: Math.random() * 0.7 + 0.2,
+                tw: Math.random() * 0.015 + 0.004
+            }));
+        }
+
+        // Güneş granülasyonu & korona
+        const sunCanvas = document.getElementById('sunCanvas');
+        const sunCtx = sunCanvas.getContext('2d');
+        const granules = Array.from({ length: 140 }, () => {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.sqrt(Math.random()) * 98;
+            return {
+                angle,
+                dist,
+                r: Math.random() * 7 + 2.5,
+                speed: (Math.random() * 0.002 + 0.0008) * (1 - dist / 140),
+                hue: Math.random() > 0.35 ? '255,214,90' : '255,115,15',
+                alpha: Math.random() * 0.28 + 0.08
+            };
+        });
+
+        let lastTime = 0;
+        function render(now) {
+            if (now - lastTime < 33) { requestAnimationFrame(render); return; }
+            lastTime = now;
+            const t = now * 0.001;
+
+            sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            for (const st of stars) {
+                const alpha = st.a * (0.65 + 0.35 * Math.sin(t * 2.2 * st.tw * 90 + st.x));
+                sCtx.fillStyle = `rgba(240,246,255,${alpha.toFixed(2)})`;
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+
+            const cx = sunCanvas.width / 2;
+            const cy = sunCanvas.height / 2;
+            const sunR = 107;
+            sunCtx.clearRect(0, 0, sunCanvas.width, sunCanvas.height);
+
+            // Dış korona
+            const corona = sunCtx.createRadialGradient(cx, cy, sunR * 0.85, cx, cy, cx);
+            corona.addColorStop(0, 'rgba(255, 190, 40, 0.55)');
+            corona.addColorStop(0.45, 'rgba(234, 88, 12, 0.18)');
+            corona.addColorStop(1, 'rgba(234, 88, 12, 0)');
+            sunCtx.fillStyle = corona;
+            sunCtx.beginPath();
+            sunCtx.arc(cx, cy, cx, 0, Math.PI * 2);
+            sunCtx.fill();
+
+            // Güneş diski
+            sunCtx.save();
+            sunCtx.beginPath();
+            sunCtx.arc(cx, cy, sunR, 0, Math.PI * 2);
+            sunCtx.clip();
+
+            const disc = sunCtx.createRadialGradient(cx - 28, cy - 28, 12, cx, cy, sunR);
+            disc.addColorStop(0, '#fffdf0');
+            disc.addColorStop(0.32, '#ffd147');
+            disc.addColorStop(0.72, '#f97316');
+            disc.addColorStop(1, '#9a3412');
+            sunCtx.fillStyle = disc;
+            sunCtx.fillRect(0, 0, sunCanvas.width, sunCanvas.height);
+
+            for (const g of granules) {
+                const a = g.angle + t * g.speed * 18;
+                const x = cx + Math.cos(a) * g.dist;
+                const y = cy + Math.sin(a) * g.dist;
+                sunCtx.fillStyle = `rgba(${g.hue},${g.alpha})`;
+                sunCtx.beginPath();
+                sunCtx.arc(x, y, g.r, 0, Math.PI * 2);
+                sunCtx.fill();
+            }
+            sunCtx.restore();
+
+            requestAnimationFrame(render);
+        }
+
+        initStars();
+        window.addEventListener('resize', initStars, { passive: true });
+        requestAnimationFrame(render);
     </script>
 </body>
 </html>
