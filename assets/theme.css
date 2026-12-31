@@ -249,25 +249,54 @@ body.home-bh .top-controls {
     body.home-sun header,
     body.home-bh header {
         top: 12px;
-        left: 14px;
-        right: 14px;
-        max-width: none;
+        left: 10px;
+        right: auto;
+        max-width: 44vw;
+    }
+
+    body.home-sun header h1,
+    body.home-bh header h1 {
+        font-size: 0.78rem;
+        letter-spacing: 0.6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    body.home-sun header p,
+    body.home-bh header p {
+        font-size: 0.58rem;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     body.home-sun .top-controls,
     body.home-bh .top-controls {
-        top: 62px;
-        right: 14px;
-        left: 14px;
-        gap: 6px;
-        flex-wrap: wrap;
+        top: 12px;
+        right: 10px;
+        left: auto;
+        gap: 4px;
+        flex-wrap: nowrap;
         justify-content: flex-end;
+        max-width: calc(56vw - 14px);
+    }
+
+    .top-controls .pill-group {
+        padding: 2px;
+    }
+
+    .top-controls .pill-btn,
+    .top-controls .pill-link {
+        font-size: 0.64rem;
+        padding: 4px 6px;
     }
 
     .theme-switch-btn,
     .contact-toggle-btn {
-        font-size: 0.72rem;
-        padding: 5px 9px;
+        font-size: 0.64rem;
+        padding: 4px 7px;
     }
 
     .space-nav {
@@ -295,7 +324,7 @@ body.home-bh .top-controls {
 
     .contact-dropdown {
         right: 0;
-        min-width: min(205px, calc(100vw - 24px));
+        min-width: min(205px, calc(100vw - 20px));
     }
 }
 
