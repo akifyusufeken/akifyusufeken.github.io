@@ -436,3 +436,69 @@ body.light-theme:not(.home-sun):not(.home-bh) .muted,
 body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     color: #44403c;
 }
+
+/* Alt sayfa mobil navigasyon & tema uyumu */
+@media (max-width: 720px) {
+    .subpage-header,
+    header.site-header {
+        padding: 10px 14px;
+        gap: 8px;
+    }
+
+    .subpage-nav,
+    nav.nav-links {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 2px;
+    }
+
+    .subpage-nav::-webkit-scrollbar,
+    nav.nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .subpage-nav a,
+    nav.nav-links a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 0.84rem;
+        padding: 6px 11px;
+        border-radius: 999px;
+    }
+
+    .subpage-controls,
+    .header-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .subpage-controls .pill-group {
+        flex-shrink: 0;
+    }
+}
+
+/* Kara delik alt sayfalarında yeni mor aksan uyumu */
+body.theme-bh .pill-btn.active,
+body.theme-bh .pill-link.active,
+body.theme-bh .nav-links a.active {
+    background: #6b21a8;
+    color: #faf5ff;
+}
+
+body.theme-bh .content-card,
+body.theme-bh main .card {
+    border-color: rgba(126, 34, 206, 0.22);
+}
+
+/* Güneş alt sayfalarında sıcak korona kenarlığı */
+body.theme-sun .content-card,
+body.theme-sun main .card {
+    border-color: rgba(255, 183, 3, 0.24);
+}
