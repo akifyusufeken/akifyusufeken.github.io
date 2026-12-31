@@ -22,7 +22,6 @@
             href: 'https://inspirehep.net/',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2942'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='16' font-weight='700'%3Ei%3C/text%3E%3C/svg%3E"
         },
-       
         { key: 'arxiv', tr: 'arXiv', en: 'arXiv', href: 'https://arxiv.org/' },
         { key: 'semantic_scholar', tr: 'Semantic Scholar', en: 'Semantic Scholar', href: 'https://www.semanticscholar.org/' },
         {
@@ -33,7 +32,6 @@
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e9711c'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-size='12' font-weight='700'%3ESC%3C/text%3E%3C/svg%3E"
         },
         { key: 'researchgate', tr: 'ResearchGate', en: 'ResearchGate', href: 'https://www.researchgate.net/' },
-        
         { key: 'orcid', tr: 'ORCID', en: 'ORCID', href: 'https://orcid.org/0009-0007-8023-1739' },
         { key: 'scholar', tr: 'Google Akademik', en: 'Google Scholar', href: 'https://scholar.google.com/citations?hl=tr&user=RyiXcz8AAAAJ' },
         {
@@ -50,10 +48,7 @@
             href: 'https://github.com/akifyusufeken',
             icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23181717'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E"
         },
-
         { key: 'email', tr: 'E-posta', en: 'Email', href: 'mailto:akifyusufeken@ogr.iu.edu.tr' }
-
-
     ];
 
     function getBasePrefix() {
@@ -134,6 +129,60 @@
                 iconEl.style.removeProperty('box-shadow');
                 iconEl.style.removeProperty('border-color');
             }
+        }
+    }
+
+    function ensureStageFitWrap(stage) {
+        if (!stage) return null;
+        let wrap = stage.parentElement;
+        if (!wrap || !wrap.classList.contains('stage-fit-wrap')) {
+            wrap = document.createElement('div');
+            wrap.className = 'stage-fit-wrap';
+            stage.parentNode.insertBefore(wrap, stage);
+            wrap.appendChild(stage);
+        }
+        return wrap;
+    }
+
+    let isScaling = false;
+
+    function updateStageScale() {
+        if (isScaling) return;
+        const stage = document.querySelector('.cosmos-stage, .blackhole-stage');
+        if (!stage) return;
+
+        isScaling = true;
+        try {
+            const wrap = ensureStageFitWrap(stage);
+            const vv = window.visualViewport;
+            const vw = vv ? vv.width : window.innerWidth;
+            const vh = vv ? vv.height : window.innerHeight;
+
+            const isMobile = vw <= 720;
+            const topReserve = isMobile ? 124 : 96;
+            const sidePadding = isMobile ? 16 : 32;
+
+            stage.style.setProperty('--stage-scale', '1');
+            const rect = stage.getBoundingClientRect();
+            const baseW = rect.width || stage.offsetWidth || 960;
+            const baseH = rect.height || stage.offsetHeight || 960;
+
+            const availW = Math.max(240, vw - sidePadding);
+            const availH = Math.max(260, vh - topReserve);
+
+            const fitScale = Math.min(availW / baseW, availH / baseH, 1.15);
+            const scale = Number(Math.max(0.28, fitScale).toFixed(4));
+
+            stage.style.setProperty('--stage-scale', String(scale));
+            stage.style.marginLeft = '0';
+            stage.style.marginRight = '0';
+            stage.style.left = '0';
+
+            if (wrap) {
+                wrap.style.height = `${Math.ceil(baseH * scale + topReserve)}px`;
+            }
+        } finally {
+            isScaling = false;
         }
     }
 
@@ -218,12 +267,7 @@
             a.appendChild(createContactIcon(item));
             a.appendChild(text);
 
-            if (!item.href.startsWith('mailto:')) {
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-            }
-
-                        if (item.href.startsWith('mailto:')) {
+            if (item.href.startsWith('mailto:')) {
                 a.removeAttribute('target');
                 a.removeAttribute('rel');
             } else {
@@ -231,7 +275,6 @@
                 a.rel = 'noopener noreferrer';
             }
 
-            
             menu.appendChild(a);
         });
 
@@ -381,6 +424,22 @@
 
         applyTheme(getTheme(), false);
         syncLabelsWithLang();
+
+        updateStageScale();
+        requestAnimationFrame(updateStageScale);
+        window.addEventListener('resize', updateStageScale, { passive: true });
+        window.addEventListener('orientationchange', () => setTimeout(updateStageScale, 120));
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', updateStageScale, { passive: true });
+        }
+
+        const stage = document.querySelector('.cosmos-stage, .blackhole-stage');
+        if (stage && typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(() => {
+                requestAnimationFrame(updateStageScale);
+            });
+            ro.observe(document.documentElement);
+        }
 
         document.querySelectorAll('[data-set-lang]').forEach(btn => {
             if (btn.dataset.themeLangBound) return;
