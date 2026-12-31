@@ -123,35 +123,35 @@ body {
     display: block;
 }
 
-/* Kara Delik Ana Sayfasında Buton Renkleri (Mor Foton Uyumlu) */
+/* Kara Delik Ana Sayfasında Buton Renkleri (Koyu Mor) */
 body.home-bh .pill-btn.active,
 body.home-bh .pill-link.active,
 body.theme-blackhole .pill-btn.active {
-    background: #6b21a8;
-    color: #faf5ff;
+    background: #4c1d95 !important;
+    color: #faf5ff !important;
 }
 
 body.home-bh .contact-toggle-btn,
 body.theme-blackhole .contact-toggle-btn {
-    background: #0c0d12;
-    color: #faf5ff;
-    border-color: rgba(192, 132, 252, 0.55);
-    box-shadow: 0 4px 14px rgba(107, 33, 168, 0.25);
+    background: #3b0764 !important;
+    color: #faf5ff !important;
+    border-color: #7e22ce !important;
+    box-shadow: 0 4px 14px rgba(59, 7, 100, 0.35) !important;
 }
 
 body.home-bh .contact-toggle-btn:hover,
 body.theme-blackhole .contact-toggle-btn:hover {
-    background: #6b21a8;
-    border-color: #c084fc;
+    background: #4c1d95 !important;
+    border-color: #a855f7 !important;
 }
 
 /* Kara Delik Modunda Alt Sayfa Sol Üst Simge */
 body.theme-blackhole a[data-home-link] .mini-sun,
 body.theme-blackhole a[data-home-link] .brand-icon,
 body.theme-blackhole a[data-home-link] .home-icon {
-    background: radial-gradient(circle at 50% 50%, #05020a 58%, #c084fc 78%, #6b21a8 100%) !important;
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.55) !important;
-    border-color: #6b21a8 !important;
+    background: radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%) !important;
+    box-shadow: 0 0 12px rgba(76, 29, 149, 0.65) !important;
+    border-color: #4c1d95 !important;
 }
 
 /* Alt Sayfa Navigasyonu */
@@ -320,68 +320,78 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
         flex-shrink: 0;
     }
 
-    /* Alt Sayfalarda Kompakt Tek Satır Menü + Hizalı Kontrol Şeridi */
-    .space-nav {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        padding: 9px 12px;
+    /* Alt Sayfalarda Tek Satır Kaydırılabilir Menü + Sabit Hizalı Alt Kontrol Şeridi */
+    body:not(.home-sun):not(.home-bh) .space-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
     }
 
-    .sun-home-link {
-        font-size: 0.9rem;
+    body:not(.home-sun):not(.home-bh) .sun-home-link {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.92rem;
+        width: fit-content;
     }
 
-    .nav-links {
-        width: 100%;
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 6px;
-        padding: 2px 0 4px;
+    body:not(.home-sun):not(.home-bh) .nav-links {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        gap: 6px !important;
+        padding: 2px 0 4px !important;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
     }
 
-    .nav-links::-webkit-scrollbar {
+    body:not(.home-sun):not(.home-bh) .nav-links::-webkit-scrollbar {
         display: none;
     }
 
-    .nav-links a {
-        font-size: 0.78rem;
-        padding: 6px 11px;
-        border-radius: 999px;
-        flex-shrink: 0;
+    body:not(.home-sun):not(.home-bh) .nav-links a {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 0.78rem !important;
+        padding: 6px 11px !important;
+        border-radius: 999px !important;
     }
 
-    .nav-right {
-        width: 100%;
-        display: flex;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        overflow-x: auto;
+    body:not(.home-sun):not(.home-bh) .nav-right {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
         scrollbar-width: none;
-        padding-top: 4px;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 6px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .nav-right::-webkit-scrollbar {
+    body:not(.home-sun):not(.home-bh) .nav-right::-webkit-scrollbar {
         display: none;
     }
 
-    .nav-right .theme-switcher-bar,
-    .nav-right .lang-switcher,
-    .nav-right .contact-menu-wrap {
-        flex-shrink: 0;
+    body:not(.home-sun):not(.home-bh) .nav-right .theme-switcher-bar,
+    body:not(.home-sun):not(.home-bh) .nav-right .lang-switcher,
+    body:not(.home-sun):not(.home-bh) .nav-right .contact-menu-wrap {
+        flex: 0 0 auto !important;
     }
 
-    .nav-right .theme-switch-btn,
-    .nav-right .lang-btn,
-    .nav-right .contact-toggle-btn {
-        font-size: 0.72rem;
-        padding: 5px 9px;
+    body:not(.home-sun):not(.home-bh) .nav-right .theme-switch-btn,
+    body:not(.home-sun):not(.home-bh) .nav-right .lang-btn,
+    body:not(.home-sun):not(.home-bh) .nav-right .contact-toggle-btn {
+        font-size: 0.72rem !important;
+        padding: 5px 9px !important;
     }
 
     .contact-dropdown {
@@ -390,7 +400,7 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
     }
 }
 
-/* Alt Sayfalarda Açık (Kum) Tema + Yeni Mor Foton Uyumlu Aksanlar */
+/* Alt Sayfalarda Açık (Kum) Tema + Koyu Mor Aksanlar */
 body.light-theme:not(.home-sun):not(.home-bh) {
     background: radial-gradient(circle at 50% 25%, #f3ede1 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
@@ -401,17 +411,17 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .space-nav {
-    border-bottom-color: rgba(126, 34, 206, 0.22);
+    border-bottom-color: rgba(76, 29, 149, 0.28);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-right {
-    border-top-color: rgba(28, 25, 23, 0.1);
+    border-top-color: rgba(28, 25, 23, 0.12);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(126, 34, 206, 0.24);
+    border-color: rgba(76, 29, 149, 0.32);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn,
@@ -422,25 +432,28 @@ body.light-theme:not(.home-sun):not(.home-bh) .pill-btn {
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn.active,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher .active,
 body.light-theme:not(.home-sun):not(.home-bh) .pill-btn.active {
-    background: #6b21a8 !important;
+    background: #3b0764 !important;
     color: #faf5ff !important;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
-    background: #0c0d12 !important;
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn,
+body.light-theme:not(.home-sun):not(.home-bh) button.contact-toggle-btn,
+body.light-theme:not(.home-sun):not(.home-bh) .nav-right .contact-toggle-btn {
+    background: #3b0764 !important;
     color: #faf5ff !important;
-    border-color: rgba(192, 132, 252, 0.52) !important;
-    box-shadow: 0 4px 14px rgba(107, 33, 168, 0.2) !important;
+    border-color: #6b21a8 !important;
+    box-shadow: 0 4px 14px rgba(59, 7, 100, 0.28) !important;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover {
-    background: #6b21a8 !important;
-    border-color: #c084fc !important;
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover,
+body.light-theme:not(.home-sun):not(.home-bh) button.contact-toggle-btn:hover {
+    background: #4c1d95 !important;
+    border-color: #9333ea !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
     background: #0c0d12;
-    border-color: rgba(192, 132, 252, 0.42);
+    border-color: rgba(147, 51, 234, 0.52);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
@@ -448,7 +461,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-item:hover {
-    background: rgba(192, 132, 252, 0.18);
+    background: rgba(126, 34, 206, 0.28);
     color: #e9d5ff;
 }
 
@@ -457,8 +470,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn.active {
-    background: #6b21a8;
-    color: #faf5ff;
+    background: #3b0764 !important;
+    color: #faf5ff !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .space-nav,
@@ -467,7 +480,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .item-card,
 body.light-theme:not(.home-sun):not(.home-bh) .card,
 body.light-theme:not(.home-sun):not(.home-bh) .panel {
     background-color: rgba(250, 246, 238, 0.94);
-    border-color: rgba(126, 34, 206, 0.2);
+    border-color: rgba(76, 29, 149, 0.24);
     color: #1c1917;
 }
 
@@ -482,8 +495,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .nav-links a {
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a:hover,
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a.active {
-    color: #faf5ff;
-    background: #6b21a8;
+    color: #faf5ff !important;
+    background: #3b0764 !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) h1,
