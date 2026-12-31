@@ -389,4 +389,34 @@ body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
 }
 
 .contact-item-icon img {
-    
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Tablet Sahne Sığdırma (Mevcut Kuralları Bozmadan) */
+@media (max-width: 1280px) and (orientation: landscape) {
+    body.home-sun,
+    body.home-bh {
+        min-height: 100dvh;
+        overflow-y: auto;
+    }
+
+    .cosmos-stage,
+    .blackhole-stage {
+        width: min(960px, 82vw, calc(100dvh - 110px)) !important;
+        height: min(960px, 82vw, calc(100dvh - 110px)) !important;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+    .cosmos-stage,
+    .blackhole-stage {
+        width: min(960px, 92vw) !important;
+        height: min(960px, 92vw) !important;
+        margin-inline: auto;
+    }
+}
