@@ -131,7 +131,10 @@ body {
 }
 
 .mobile-sections-btn {
-    background: rgba(10, 15, 30, 0.9);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(10, 15, 30, 0.92);
     color: #f8fafc;
     border: 1px solid rgba(255, 183, 3, 0.45);
     border-radius: 999px;
@@ -141,6 +144,11 @@ body {
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
+}
+
+.mobile-sections-btn .telescope-icon {
+    color: #ffb703;
+    flex-shrink: 0;
 }
 
 .mobile-sections-menu {
@@ -205,9 +213,9 @@ body.theme-blackhole .contact-toggle-btn:hover {
 body.theme-blackhole a[data-home-link] .mini-sun,
 body.theme-blackhole a[data-home-link] .brand-icon,
 body.theme-blackhole a[data-home-link] .home-icon {
-    background: radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%) !important;
-    box-shadow: 0 0 10px rgba(2, 3, 5, 0.75) !important;
-    border-color: #1c1917 !important;
+    background: radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%) !important;
+    box-shadow: 0 0 12px rgba(76, 29, 149, 0.65) !important;
+    border-color: #4c1d95 !important;
 }
 
 /* Alt Sayfa Navigasyonu */
@@ -301,7 +309,7 @@ body.home-bh .top-controls {
     }
 }
 
-/* Mobil Düzen: .nav-links yerine 5. açılır buton */
+/* Mobil Düzen: .nav-links yerine teleskop + bölüm açılır butonu */
 @media (max-width: 720px) {
     body.home-sun,
     body.home-bh {
@@ -362,7 +370,8 @@ body.home-bh .top-controls {
     }
 
     body:not(.home-sun):not(.home-bh) .space-nav {
-        padding: 10px 12px;
+        padding: 10px 10px;
+        gap: 8px;
     }
 
     body:not(.home-sun):not(.home-bh) .nav-links {
@@ -370,15 +379,62 @@ body.home-bh .top-controls {
     }
 
     body:not(.home-sun):not(.home-bh) .nav-right {
-        width: auto;
+        width: 100%;
         flex-wrap: nowrap;
-        justify-content: flex-end;
+        justify-content: flex-start;
+        align-items: center;
         gap: 6px;
+        overflow-x: auto;
+        overflow-y: visible;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+    }
+
+    body:not(.home-sun):not(.home-bh) .nav-right::-webkit-scrollbar {
+        display: none;
+    }
+
+    body:not(.home-sun):not(.home-bh) .theme-switcher-bar,
+    body:not(.home-sun):not(.home-bh) .lang-switcher,
+    body:not(.home-sun):not(.home-bh) .contact-menu-wrap,
+    body:not(.home-sun):not(.home-bh) .mobile-sections-wrap {
+        flex-shrink: 0;
     }
 
     body:not(.home-sun):not(.home-bh) .mobile-sections-wrap {
         display: inline-flex;
         align-items: center;
+    }
+
+    body:not(.home-sun):not(.home-bh) .theme-switch-btn,
+    body:not(.home-sun):not(.home-bh) .lang-btn,
+    body:not(.home-sun):not(.home-bh) .contact-toggle-btn,
+    body:not(.home-sun):not(.home-bh) .mobile-sections-btn {
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        line-height: 1;
+        padding: 0 10px;
+        border-radius: 999px;
+    }
+
+    body:not(.home-sun):not(.home-bh) .theme-switcher-bar,
+    body:not(.home-sun):not(.home-bh) .lang-switcher {
+        height: 36px;
+        padding: 3px;
+        align-items: center;
+    }
+
+    body:not(.home-sun):not(.home-bh) .contact-toggle-btn {
+        height: 36px;
+        padding: 0 12px;
+    }
+
+    body:not(.home-sun):not(.home-bh) .mobile-sections-btn {
+        height: 36px;
+        padding: 0 11px;
     }
 
     .contact-dropdown {
@@ -387,9 +443,9 @@ body.home-bh .top-controls {
     }
 }
 
-/* Alt Sayfalarda Açık (Kum) Tema */
+/* Alt Sayfalarda Açık (Kum) Tema + Koyu Mor / Altın Uyum */
 body.light-theme:not(.home-sun):not(.home-bh) {
-    background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%);
+    background: radial-gradient(circle at 50% 25%, #f3ede1 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
 }
 
@@ -400,7 +456,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(28, 25, 23, 0.16);
+    border-color: rgba(76, 29, 149, 0.26);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn,
@@ -411,46 +467,52 @@ body.light-theme:not(.home-sun):not(.home-bh) .pill-btn {
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn.active,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher .active,
 body.light-theme:not(.home-sun):not(.home-bh) .pill-btn.active {
-    background: #1c1917 !important;
-    color: #f2ece0 !important;
+    background: #3b0764 !important;
+    color: #faf5ff !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
-    background: #1c1917 !important;
-    color: #f2ece0 !important;
-    border-color: #1c1917 !important;
-    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.2) !important;
+    background: #3b0764 !important;
+    color: #faf5ff !important;
+    border-color: #6b21a8 !important;
+    box-shadow: 0 4px 14px rgba(59, 7, 100, 0.22) !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover {
-    background: #292524 !important;
-    border-color: #292524 !important;
+    background: #4c1d95 !important;
+    border-color: #9333ea !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-btn {
-    background: rgba(250, 246, 238, 0.94);
+    background: rgba(250, 246, 238, 0.96);
     color: #1c1917;
-    border-color: rgba(28, 25, 23, 0.22);
+    border-color: rgba(76, 29, 149, 0.36);
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-btn .telescope-icon {
+    color: #3b0764;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu {
-    background: #0c0d12;
-    border-color: rgba(251, 191, 36, 0.35);
+    background: rgba(250, 246, 238, 0.99);
+    border-color: rgba(76, 29, 149, 0.35);
+    box-shadow: 0 14px 32px rgba(59, 7, 100, 0.16);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a {
-    color: #f8fafc;
+    color: #1c1917;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a:hover,
 body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a.active {
-    background: rgba(251, 191, 36, 0.18);
-    color: #fbbf24;
+    background: rgba(59, 7, 100, 0.14);
+    color: #3b0764;
+    font-weight: 700;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
-    background: rgba(250, 246, 238, 0.98);
-    border-color: rgba(28, 25, 23, 0.18);
+    background: rgba(250, 246, 238, 0.99);
+    border-color: rgba(76, 29, 149, 0.32);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
@@ -458,8 +520,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .contact-item:hover {
-    background: rgba(28, 25, 23, 0.08);
-    color: #c2591b;
+    background: rgba(59, 7, 100, 0.12);
+    color: #3b0764;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
@@ -467,8 +529,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn.active {
-    background: #1c1917;
-    color: #f2ece0;
+    background: #3b0764 !important;
+    color: #faf5ff !important;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .space-nav,
@@ -477,7 +539,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .item-card,
 body.light-theme:not(.home-sun):not(.home-bh) .card,
 body.light-theme:not(.home-sun):not(.home-bh) .panel {
     background-color: rgba(250, 246, 238, 0.94);
-    border-color: rgba(28, 25, 23, 0.14);
+    border-color: rgba(76, 29, 149, 0.22);
     color: #1c1917;
 }
 
@@ -492,8 +554,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .nav-links a {
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a:hover,
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a.active {
-    color: #1c1917;
-    background: rgba(28, 25, 23, 0.08);
+    color: #faf5ff;
+    background: #3b0764;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) h1,
