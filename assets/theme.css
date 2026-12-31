@@ -74,12 +74,12 @@ body {
     max-width: calc(100vw - 24px);
     max-height: 70dvh;
     overflow-y: auto;
-    background: rgba(10, 15, 30, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(10, 15, 30, 0.98);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
     padding: 6px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-    z-index: 120;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    z-index: 220;
     flex-direction: column;
     gap: 2px;
 }
@@ -123,7 +123,7 @@ body {
     display: block;
 }
 
-/* Mobil 5. Açılır Buton (PC ve tablette tamamen gizli) */
+/* Mobil Teleskop Açılır Butonu (PC ve tablette gizli) */
 .mobile-sections-wrap {
     display: none;
     position: relative;
@@ -157,13 +157,13 @@ body {
     top: calc(100% + 8px);
     right: 0;
     min-width: 196px;
-    max-width: calc(100vw - 24px);
-    background: rgba(10, 15, 30, 0.98);
+    max-width: calc(100vw - 20px);
+    background: rgba(10, 15, 30, 0.99);
     border: 1px solid rgba(255, 183, 3, 0.35);
     border-radius: 14px;
     padding: 6px;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
-    z-index: 130;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    z-index: 230;
     flex-direction: column;
     gap: 2px;
 }
@@ -213,9 +213,9 @@ body.theme-blackhole .contact-toggle-btn:hover {
 body.theme-blackhole a[data-home-link] .mini-sun,
 body.theme-blackhole a[data-home-link] .brand-icon,
 body.theme-blackhole a[data-home-link] .home-icon {
-    background: radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%) !important;
-    box-shadow: 0 0 12px rgba(76, 29, 149, 0.65) !important;
-    border-color: #4c1d95 !important;
+    background: radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%) !important;
+    box-shadow: 0 0 10px rgba(2, 3, 5, 0.75) !important;
+    border-color: #1c1917 !important;
 }
 
 /* Alt Sayfa Navigasyonu */
@@ -309,7 +309,7 @@ body.home-bh .top-controls {
     }
 }
 
-/* Mobil Düzen: .nav-links yerine teleskop + bölüm açılır butonu */
+/* Mobil Düzen: Kaydırmasız, tam sığan tek sıra */
 @media (max-width: 720px) {
     body.home-sun,
     body.home-bh {
@@ -370,8 +370,8 @@ body.home-bh .top-controls {
     }
 
     body:not(.home-sun):not(.home-bh) .space-nav {
-        padding: 10px 10px;
-        gap: 8px;
+        padding: 8px 8px;
+        gap: 6px;
     }
 
     body:not(.home-sun):not(.home-bh) .nav-links {
@@ -381,69 +381,63 @@ body.home-bh .top-controls {
     body:not(.home-sun):not(.home-bh) .nav-right {
         width: 100%;
         flex-wrap: nowrap;
-        justify-content: flex-start;
+        justify-content: space-between;
         align-items: center;
-        gap: 6px;
-        overflow-x: auto;
-        overflow-y: visible;
-        scrollbar-width: none;
-        padding-bottom: 2px;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-right::-webkit-scrollbar {
-        display: none;
-    }
-
-    body:not(.home-sun):not(.home-bh) .theme-switcher-bar,
-    body:not(.home-sun):not(.home-bh) .lang-switcher,
-    body:not(.home-sun):not(.home-bh) .contact-menu-wrap,
-    body:not(.home-sun):not(.home-bh) .mobile-sections-wrap {
-        flex-shrink: 0;
+        gap: 4px;
+        overflow: visible;
     }
 
     body:not(.home-sun):not(.home-bh) .mobile-sections-wrap {
         display: inline-flex;
         align-items: center;
-    }
-
-    body:not(.home-sun):not(.home-bh) .theme-switch-btn,
-    body:not(.home-sun):not(.home-bh) .lang-btn,
-    body:not(.home-sun):not(.home-bh) .contact-toggle-btn,
-    body:not(.home-sun):not(.home-bh) .mobile-sections-btn {
-        height: 30px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.72rem;
-        line-height: 1;
-        padding: 0 10px;
-        border-radius: 999px;
+        min-width: 0;
+        flex: 1 1 auto;
+        justify-content: flex-end;
     }
 
     body:not(.home-sun):not(.home-bh) .theme-switcher-bar,
     body:not(.home-sun):not(.home-bh) .lang-switcher {
-        height: 36px;
-        padding: 3px;
+        height: 30px;
+        padding: 2px;
+        flex-shrink: 0;
+    }
+
+    body:not(.home-sun):not(.home-bh) .theme-switch-btn,
+    body:not(.home-sun):not(.home-bh) .lang-btn {
+        height: 26px;
+        font-size: 0.64rem;
+        padding: 0 7px;
+        display: inline-flex;
         align-items: center;
+        justify-content: center;
     }
 
     body:not(.home-sun):not(.home-bh) .contact-toggle-btn {
-        height: 36px;
-        padding: 0 12px;
+        height: 30px;
+        font-size: 0.64rem;
+        padding: 0 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 
     body:not(.home-sun):not(.home-bh) .mobile-sections-btn {
-        height: 36px;
-        padding: 0 11px;
+        height: 30px;
+        max-width: 118px;
+        font-size: 0.64rem;
+        padding: 0 8px;
+        gap: 4px;
+        display: inline-flex;
+        align-items: center;
     }
 
-    .contact-dropdown {
-        right: 0;
-        min-width: min(205px, calc(100vw - 20px));
+    body:not(.home-sun):not(.home-bh) .mobile-sections-btn span {
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 
-/* Alt Sayfalarda Açık (Kum) Tema + Koyu Mor / Altın Uyum */
+/* Alt Sayfalarda Açık (Kum) Tema + Koyu Mor Uyum */
 body.light-theme:not(.home-sun):not(.home-bh) {
     background: radial-gradient(circle at 50% 25%, #f3ede1 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
@@ -456,7 +450,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(76, 29, 149, 0.26);
+    border-color: rgba(76, 29, 149, 0.28);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn,
