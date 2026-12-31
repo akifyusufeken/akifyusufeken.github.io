@@ -49,24 +49,24 @@
             position: relative; z-index: 20; width: 220px; height: 220px; border-radius: 50%;
             display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
             box-shadow:
-                0 0 38px rgba(255, 224, 102, 0.9),
-                0 0 95px rgba(255, 140, 20, 0.55),
-                0 0 180px rgba(217, 70, 15, 0.35);
+                0 0 34px rgba(255, 224, 102, 0.82),
+                0 0 90px rgba(255, 140, 20, 0.48),
+                0 0 175px rgba(217, 70, 15, 0.28);
             transition: transform 0.3s ease;
         }
         .core-body:focus-within { transform: scale(1.04); }
         #sunCanvas {
             position: absolute;
-            inset: -95px;
-            width: calc(100% + 190px);
-            height: calc(100% + 190px);
+            inset: -105px;
+            width: calc(100% + 210px);
+            height: calc(100% + 210px);
             border-radius: 50%;
             pointer-events: none;
             z-index: -1;
         }
         .search-box {
             position: relative; z-index: 2; display: flex; align-items: center; width: 100%;
-            background: rgba(12, 8, 6, 0.8); border: 1px solid rgba(255, 240, 195, 0.42);
+            background: rgba(12, 8, 6, 0.78); border: 1px solid rgba(255, 240, 195, 0.42);
             border-radius: 20px; padding: 7px 12px; backdrop-filter: blur(4px);
         }
         .search-box input { width: 100%; background: transparent; border: none; outline: none; color: #fff; font-family: inherit; font-size: 0.84rem; }
@@ -145,7 +145,7 @@
         </svg>
 
         <div class="core-body">
-            <canvas id="sunCanvas" width="410" height="410" aria-hidden="true"></canvas>
+            <canvas id="sunCanvas" width="430" height="430" aria-hidden="true"></canvas>
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -211,41 +211,32 @@
             }));
         }
 
-        // Referans Güneş: yüksek kontrastlı granülasyon, filamentler, aktif bölgeler & koronal çıkıntılar
+        // Offscreen yumuşak plazma katmanı (benek hissi yerine akıcı SDO/AIA dokusu)
         const sunCanvas = document.getElementById('sunCanvas');
         const sunCtx = sunCanvas.getContext('2d');
         const cx = sunCanvas.width / 2, cy = sunCanvas.height / 2, sunR = 110;
 
-        const cells = Array.from({ length: 420 }, () => {
-            const angle = Math.random() * Math.PI * 2;
-            const dist = Math.sqrt(Math.random()) * (sunR - 3);
-            return {
-                angle, dist, r: Math.random() * 7 + 1.4,
-                speed: (0.0014 + Math.random() * 0.0022) * (1 - dist / 150),
-                type: Math.random()
-            };
-        });
+        const plasmaOffscreen = document.createElement('canvas');
+        plasmaOffscreen.width = 256;
+        plasmaOffscreen.height = 256;
+        const pCtx = plasmaOffscreen.getContext('2d');
 
-        const flares = Array.from({ length: 34 }, (_, i) => ({
-            angle: (i / 34) * Math.PI * 2 + (Math.random() - 0.5) * 0.16,
-            len: 12 + Math.random() * 44,
-            width: 3 + Math.random() * 11,
-            curve: (Math.random() - 0.5) * 0.24,
-            phase: Math.random() * Math.PI * 2
+        const wisps = Array.from({ length: 56 }, () => ({
+            angle: Math.random() * Math.PI * 2,
+            dist: Math.random() * 94,
+            rx: 18 + Math.random() * 34,
+            ry: 7 + Math.random() * 14,
+            rot: Math.random() * Math.PI,
+            speed: (Math.random() * 0.002 + 0.0007) * (Math.random() > 0.5 ? 1 : -1),
+            warm: Math.random() > 0.35
         }));
 
-        const activeRegions = [
-            { x: -34, y: -8, r: 22 },
-            { x: 26, y: 12, r: 28 },
-            { x: -24, y: 36, r: 16 },
-            { x: 48, y: -32, r: 14 }
-        ];
-
-        const filaments = [
-            { a0: 2.1, r0: 42, a1: 2.75, r1: 68 },
-            { a0: 0.4, r0: 54, a1: 0.95, r1: 30 },
-            { a0: 4.4, r0: 46, a1: 5.05, r1: 64 }
-        ];
+        const flares = Array.from({ length: 64 }, (_, i) => ({
+            angle: (i / 64) * Math.PI * 2 + (Math.random() - 0.5) * 0.08,
+            len: 8 + Math.random() * 38,
+            width: 1.8 + Math.random() * 5.2,
+            phase: Math.random() * Math.PI * 2
+        }));
 
         let lastTime = 0;
         function render(now) {
@@ -262,95 +253,76 @@
 
             sunCtx.clearRect(0, 0, sunCanvas.width, sunCanvas.height);
 
-            // Geniş sıcak korona
-            const corona = sunCtx.createRadialGradient(cx, cy, sunR * 0.88, cx, cy, cx);
-            corona.addColorStop(0, 'rgba(255, 224, 110, 0.78)');
-            corona.addColorStop(0.24, 'rgba(255, 145, 25, 0.42)');
-            corona.addColorStop(0.58, 'rgba(180, 52, 8, 0.14)');
+            // Çok katmanlı korona halesi
+            const corona = sunCtx.createRadialGradient(cx, cy, sunR * 0.85, cx, cy, cx);
+            corona.addColorStop(0, 'rgba(255, 224, 110, 0.82)');
+            corona.addColorStop(0.22, 'rgba(255, 145, 25, 0.44)');
+            corona.addColorStop(0.55, 'rgba(180, 52, 8, 0.14)');
             corona.addColorStop(1, 'rgba(120, 25, 0, 0)');
             sunCtx.fillStyle = corona;
             sunCtx.beginPath(); sunCtx.arc(cx, cy, cx, 0, Math.PI * 2); sunCtx.fill();
 
-            // Kenar fışkırmaları & koronal çıkıntılar (referans görseldeki yoğun alev halkası)
+            // İnce radyal koronal spiküller / çıkıntılar
             for (const fl of flares) {
-                const a = fl.angle + t * 0.012;
-                const l = fl.len * (0.86 + 0.14 * Math.sin(t * 1.4 + fl.phase));
-                const x0 = cx + Math.cos(a) * (sunR - 2);
-                const y0 = cy + Math.sin(a) * (sunR - 2);
-                const x1 = cx + Math.cos(a + fl.curve) * (sunR + l);
-                const y1 = cy + Math.sin(a + fl.curve) * (sunR + l);
+                const a = fl.angle + t * 0.009;
+                const l = fl.len * (0.82 + 0.18 * Math.sin(t * 1.6 + fl.phase));
+                const x0 = cx + Math.cos(a) * (sunR - 3);
+                const y0 = cy + Math.sin(a) * (sunR - 3);
+                const x1 = cx + Math.cos(a) * (sunR + l);
+                const y1 = cy + Math.sin(a) * (sunR + l);
                 const g = sunCtx.createLinearGradient(x0, y0, x1, y1);
-                g.addColorStop(0, 'rgba(255, 240, 150, 0.88)');
-                g.addColorStop(0.45, 'rgba(255, 120, 20, 0.5)');
-                g.addColorStop(1, 'rgba(200, 45, 0, 0)');
+                g.addColorStop(0, 'rgba(255, 245, 185, 0.72)');
+                g.addColorStop(0.5, 'rgba(255, 128, 22, 0.34)');
+                g.addColorStop(1, 'rgba(180, 40, 0, 0)');
                 sunCtx.strokeStyle = g;
                 sunCtx.lineWidth = fl.width;
                 sunCtx.lineCap = 'round';
-                sunCtx.beginPath();
-                sunCtx.moveTo(x0, y0);
-                sunCtx.quadraticCurveTo(
-                    cx + Math.cos(a + fl.curve * 0.4) * (sunR + l * 0.58),
-                    cy + Math.sin(a + fl.curve * 0.4) * (sunR + l * 0.58),
-                    x1, y1
-                );
-                sunCtx.stroke();
+                sunCtx.beginPath(); sunCtx.moveTo(x0, y0); sunCtx.lineTo(x1, y1); sunCtx.stroke();
             }
 
-            // Güneş diski
+            // Offscreen plazma dokusunu yumuşak ölçekleyerek çiz
+            pCtx.clearRect(0, 0, 256, 256);
+            pCtx.globalCompositeOperation = 'source-over';
+            const pBase = pCtx.createRadialGradient(128, 128, 8, 128, 128, 126);
+            pBase.addColorStop(0, '#fffef4');
+            pBase.addColorStop(0.32, '#ffd447');
+            pBase.addColorStop(0.75, '#f97316');
+            pBase.addColorStop(1, '#9a3412');
+            pCtx.fillStyle = pBase;
+            pCtx.fillRect(0, 0, 256, 256);
+
+            pCtx.globalCompositeOperation = 'lighter';
+            for (const w of wisps) {
+                const a = w.angle + t * w.speed * 18;
+                const x = 128 + Math.cos(a) * (w.dist * 0.85);
+                const y = 128 + Math.sin(a) * (w.dist * 0.85);
+                const wg = pCtx.createRadialGradient(x, y, 2, x, y, w.rx);
+                if (w.warm) {
+                    wg.addColorStop(0, 'rgba(255, 250, 210, 0.22)');
+                    wg.addColorStop(1, 'rgba(255, 180, 30, 0)');
+                } else {
+                    wg.addColorStop(0, 'rgba(234, 88, 12, 0.16)');
+                    wg.addColorStop(1, 'rgba(124, 45, 18, 0)');
+                }
+                pCtx.fillStyle = wg;
+                pCtx.beginPath();
+                pCtx.ellipse(x, y, w.rx, w.ry, w.rot + t * 0.04, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+
             sunCtx.save();
             sunCtx.beginPath(); sunCtx.arc(cx, cy, sunR, 0, Math.PI * 2); sunCtx.clip();
+            sunCtx.drawImage(plasmaOffscreen, cx - sunR, cy - sunR, sunR * 2, sunR * 2);
 
-            const base = sunCtx.createRadialGradient(cx, cy, 8, cx, cy, sunR);
-            base.addColorStop(0, '#fffef2');
-            base.addColorStop(0.28, '#ffe066');
-            base.addColorStop(0.66, '#fb923c');
-            base.addColorStop(0.9, '#ea580c');
-            base.addColorStop(1, '#9a3412');
-            sunCtx.fillStyle = base;
+            // Yumuşak kenar kararması (limb darkening)
+            const limb = sunCtx.createRadialGradient(cx, cy, sunR * 0.52, cx, cy, sunR);
+            limb.addColorStop(0, 'rgba(0,0,0,0)');
+            limb.addColorStop(0.82, 'rgba(124, 45, 18, 0.22)');
+            limb.addColorStop(1, 'rgba(38, 9, 3, 0.58)');
+            sunCtx.fillStyle = limb;
             sunCtx.fillRect(0, 0, sunCanvas.width, sunCanvas.height);
-
-            // Granülasyon hücreleri
-            for (const c of cells) {
-                const a = c.angle + t * c.speed * 10;
-                const x = cx + Math.cos(a) * c.dist;
-                const y = cy + Math.sin(a) * c.dist;
-                if (c.type > 0.48) sunCtx.fillStyle = 'rgba(255, 250, 205, 0.22)';
-                else if (c.type > 0.16) sunCtx.fillStyle = 'rgba(217, 70, 15, 0.24)';
-                else sunCtx.fillStyle = 'rgba(110, 28, 6, 0.34)';
-                sunCtx.beginPath(); sunCtx.arc(x, y, c.r, 0, Math.PI * 2); sunCtx.fill();
-            }
-
-            // Parlak aktif bölgeler
-            for (const ar of activeRegions) {
-                const ag = sunCtx.createRadialGradient(cx + ar.x, cy + ar.y, 1, cx + ar.x, cy + ar.y, ar.r);
-                ag.addColorStop(0, 'rgba(255, 255, 240, 0.88)');
-                ag.addColorStop(0.42, 'rgba(255, 224, 102, 0.45)');
-                ag.addColorStop(1, 'rgba(255, 145, 20, 0)');
-                sunCtx.fillStyle = ag;
-                sunCtx.beginPath(); sunCtx.arc(cx + ar.x, cy + ar.y, ar.r, 0, Math.PI * 2); sunCtx.fill();
-            }
-
-            // Koyu manyetik filament şeritleri
-            sunCtx.strokeStyle = 'rgba(92, 22, 5, 0.55)';
-            sunCtx.lineWidth = 3.2;
-            sunCtx.lineCap = 'round';
-            for (const f of filaments) {
-                const x0 = cx + Math.cos(f.a0 + t * 0.02) * f.r0;
-                const y0 = cy + Math.sin(f.a0 + t * 0.02) * f.r0;
-                const x1 = cx + Math.cos(f.a1 + t * 0.02) * f.r1;
-                const y1 = cy + Math.sin(f.a1 + t * 0.02) * f.r1;
-                sunCtx.beginPath();
-                sunCtx.moveTo(x0, y0);
-                sunCtx.quadraticCurveTo((x0 + x1) / 2 + 10, (y0 + y1) / 2 - 8, x1, y1);
-                sunCtx.stroke();
-            }
-
-            // Parlak kenar (chromosphere rim)
-            sunCtx.strokeStyle = 'rgba(255, 250, 205, 0.7)';
-            sunCtx.lineWidth = 2.5;
-            sunCtx.beginPath(); sunCtx.arc(cx, cy, sunR - 1, 0, Math.PI * 2); sunCtx.stroke();
-
             sunCtx.restore();
+
             requestAnimationFrame(render);
         }
         initStars();
