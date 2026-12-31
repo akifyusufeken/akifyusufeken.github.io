@@ -170,6 +170,12 @@ body.theme-blackhole a[data-home-link] .home-icon {
     overflow: visible;
 }
 
+.nav-left-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .nav-right {
     display: flex;
     flex-wrap: wrap;
@@ -248,7 +254,13 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
     color: #ffd166;
 }
 
-/* Tablet ve Mobil Düzen */
+/* Mobil çekmece (varsayılan gizli) */
+.mobile-drawer-toggle,
+.mobile-nav-drawer {
+    display: none;
+}
+
+/* Tablet Düzen */
 @media (max-width: 1180px) {
     .space-nav {
         gap: 8px 12px;
@@ -261,6 +273,7 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
     }
 }
 
+/* Mobil Genel (Yatay dahil) */
 @media (max-width: 720px) {
     body.home-sun,
     body.home-bh {
@@ -320,83 +333,200 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
         flex-shrink: 0;
     }
 
-    /* Alt Sayfalarda Tek Satır Kaydırılabilir Menü + Sabit Hizalı Alt Kontrol Şeridi */
+    .contact-dropdown {
+        right: 0;
+        min-width: min(205px, calc(100vw - 20px));
+    }
+}
+
+/* Mobil Dikey Ekran: SpaceX Tarzı Sol Üç Çizgi & Açılır Pencere */
+@media (max-width: 720px) and (orientation: portrait) {
     body:not(.home-sun):not(.home-bh) .space-nav {
-        display: flex !important;
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-        align-items: stretch !important;
-        gap: 8px !important;
-        padding: 10px 12px !important;
-    }
-
-    body:not(.home-sun):not(.home-bh) .sun-home-link {
-        display: inline-flex;
-        align-items: center;
-        font-size: 0.92rem;
-        width: fit-content;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-links {
-        width: 100% !important;
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        gap: 6px !important;
-        padding: 2px 0 4px !important;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-links::-webkit-scrollbar {
-        display: none;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-links a {
-        flex: 0 0 auto !important;
-        white-space: nowrap !important;
-        font-size: 0.78rem !important;
-        padding: 6px 11px !important;
-        border-radius: 999px !important;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-right {
-        width: 100% !important;
         display: flex !important;
         flex-direction: row !important;
         flex-wrap: nowrap !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 6px !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        scrollbar-width: none;
-        padding-top: 6px !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        gap: 10px !important;
+        padding: 10px 14px !important;
     }
 
-    body:not(.home-sun):not(.home-bh) .nav-right::-webkit-scrollbar {
-        display: none;
-    }
-
+    body:not(.home-sun):not(.home-bh) .nav-links,
     body:not(.home-sun):not(.home-bh) .nav-right .theme-switcher-bar,
-    body:not(.home-sun):not(.home-bh) .nav-right .lang-switcher,
-    body:not(.home-sun):not(.home-bh) .nav-right .contact-menu-wrap {
-        flex: 0 0 auto !important;
+    body:not(.home-sun):not(.home-bh) .nav-right .lang-switcher {
+        display: none !important;
     }
 
-    body:not(.home-sun):not(.home-bh) .nav-right .theme-switch-btn,
-    body:not(.home-sun):not(.home-bh) .nav-right .lang-btn,
+    body:not(.home-sun):not(.home-bh) .nav-right {
+        display: inline-flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        width: auto !important;
+        gap: 6px !important;
+        border-top: none !important;
+        padding-top: 0 !important;
+    }
+
     body:not(.home-sun):not(.home-bh) .nav-right .contact-toggle-btn {
-        font-size: 0.72rem !important;
-        padding: 5px 9px !important;
+        font-size: 0.74rem !important;
+        padding: 6px 12px !important;
     }
 
-    .contact-dropdown {
-        right: 0;
-        min-width: min(205px, calc(100vw - 20px));
+    .mobile-drawer-toggle {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 183, 3, 0.35);
+        background: rgba(10, 15, 30, 0.92);
+        color: #f8fafc;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .mobile-drawer-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 16px;
+    }
+
+    .mobile-drawer-lines span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        border-radius: 999px;
+        background: currentColor;
+    }
+
+    .mobile-nav-drawer {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 20px 28px;
+        background: radial-gradient(circle at 50% 10%, rgba(255, 183, 3, 0.12), rgba(4, 6, 13, 0.98) 55%);
+        backdrop-filter: blur(18px);
+        overflow-y: auto;
+    }
+
+    .mobile-nav-drawer.open {
+        display: flex;
+    }
+
+    .mobile-drawer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 183, 3, 0.24);
+    }
+
+    .mobile-drawer-title {
+        font-size: 0.86rem;
+        font-weight: 700;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #ffd166;
+    }
+
+    .mobile-drawer-close {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(10, 15, 30, 0.7);
+        color: #f8fafc;
+        font-size: 1.35rem;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .mobile-drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: 18px 0 24px;
+    }
+
+    .mobile-drawer-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 4px;
+        text-decoration: none;
+        color: #f8fafc;
+        font-size: 1.18rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .mobile-drawer-links a.active {
+        color: #ffb703;
+    }
+
+    .mobile-drawer-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 183, 3, 0.24);
+    }
+
+    .mobile-drawer-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+    }
+
+    .mobile-nav-drawer .theme-switcher-bar,
+    .mobile-nav-drawer .lang-switcher {
+        display: inline-flex !important;
+    }
+
+    /* Kara Delik / Açık Tema Çekmece Uyarlaması */
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-toggle {
+        background: #3b0764 !important;
+        border-color: #7e22ce !important;
+        color: #faf5ff !important;
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-nav-drawer {
+        background: radial-gradient(circle at 50% 10%, rgba(126, 34, 206, 0.14), #f3ede1 62%);
+        color: #1c1917;
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-top {
+        border-bottom-color: rgba(59, 7, 100, 0.28);
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-title {
+        color: #3b0764;
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-close {
+        color: #1c1917;
+        background: rgba(250, 246, 238, 0.85);
+        border-color: rgba(28, 25, 23, 0.24);
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-links a {
+        color: #1c1917;
+        border-bottom-color: rgba(28, 25, 23, 0.12);
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-links a.active {
+        color: #3b0764;
+    }
+
+    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-footer {
+        border-top-color: rgba(59, 7, 100, 0.28);
     }
 }
 
