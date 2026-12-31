@@ -22,8 +22,9 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
-            height: 100dvh;
             width: 100%;
+            min-height: 100dvh;
+            height: 100dvh;
             overflow: hidden;
         }
 
@@ -31,15 +32,10 @@
             background: radial-gradient(circle at 50% 50%, var(--bg-sand-light) 0%, var(--bg-sand-mid) 58%, var(--bg-sand-edge) 100%);
             color: var(--text-ink);
             font-family: 'Space Grotesk', sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
             position: relative;
             animation: pageFadeIn 0.6s ease-out;
         }
 
-        /* Sol Üst Başlık */
         header {
             position: fixed;
             top: 22px;
@@ -65,7 +61,6 @@
             letter-spacing: 1px;
         }
 
-        /* Sağ Üst Kontroller */
         .top-controls {
             position: fixed;
             top: 20px;
@@ -113,7 +108,6 @@
             color: var(--text-ink);
         }
 
-        /* Sahne */
         .blackhole-stage {
             position: relative;
             width: 960px;
@@ -123,10 +117,8 @@
             align-items: center;
             justify-content: center;
             z-index: 5;
-            transform-origin: center center;
         }
 
-        /* İnce Çizgi Sarmal Kollar (Yapay Doluluk Yok) */
         .spiral-lines-svg {
             position: absolute;
             inset: 0;
@@ -151,7 +143,6 @@
             stroke-linecap: round;
         }
 
-        /* Merkez Kara Delik */
         .black-hole {
             position: relative;
             z-index: 20;
@@ -198,7 +189,6 @@
         .search-box input::placeholder { color: #e7e5e4; }
         .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
 
-        /* Dönen Işın Halkaları */
         .orbit-stream {
             position: absolute;
             border-radius: 50%;
@@ -263,7 +253,6 @@
         .phase-6 .upright-offset { transform: rotate(-116deg); }
         .phase-7 .upright-offset { transform: rotate(-258deg); }
 
-        /* İleri Akan Işın Parçaları: Yakında uzun, uzakta daha normal boyutta */
         .beam-shard {
             position: relative;
             height: 6px;
@@ -366,17 +355,11 @@
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
         @keyframes spiralSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes pageFadeIn { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
-
-        @media (max-width: 1024px) {
-            .blackhole-stage {
-                transform: scale(0.66);
-            }
-        }
+        @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         @media (max-width: 720px) {
             header {
-                top: 16px;
+                top: 14px;
                 left: 16px;
                 max-width: calc(100% - 32px);
             }
@@ -389,26 +372,20 @@
                 letter-spacing: 0.5px;
             }
             .top-controls {
-                top: 66px;
+                top: 62px;
+                left: 16px;
                 right: 16px;
-            }
-            .blackhole-stage {
-                transform: scale(0.39);
+                flex-wrap: wrap;
+                justify-content: flex-end;
             }
             .ray-label {
-                font-size: 1.12rem;
+                font-size: 1.08rem;
                 padding: 4px 12px;
-            }
-        }
-
-        @media (max-width: 400px) {
-            .blackhole-stage {
-                transform: scale(0.35);
             }
         }
     </style>
 </head>
-<class="home-bh">
+<body class="home-bh">
     <header>
         <h1>Akif Yusuf Eken</h1>
         <p data-tr="Astronomi &amp; Uzay Bilimleri" data-en="Astronomy &amp; Space Sciences">Astronomi &amp; Uzay Bilimleri</p>
@@ -426,24 +403,19 @@
     </div>
 
     <main class="blackhole-stage">
-        <!-- İnce Çizgilerden Oluşan Sade Sarmal Kollar -->
         <svg class="spiral-lines-svg" viewBox="0 0 960 960" aria-hidden="true">
-            <!-- 1. Kol demeti -->
             <path class="line-strand" d="M 480 385 C 585 385, 675 465, 685 590 C 695 715, 595 815, 460 825" />
             <path class="line-strand-faint" d="M 496 388 C 602 396, 692 480, 702 605 C 712 730, 610 830, 474 840" />
             <path class="line-strand-faint" d="M 464 383 C 568 376, 658 452, 668 575 C 678 698, 580 798, 446 808" />
 
-            <!-- 2. Kol demeti -->
             <path class="line-strand" d="M 575 480 C 575 585, 495 675, 370 685 C 245 695, 145 595, 135 460" />
             <path class="line-strand-faint" d="M 572 496 C 564 602, 480 692, 355 702 C 230 712, 130 610, 120 474" />
             <path class="line-strand-faint" d="M 577 464 C 584 568, 508 658, 385 668 C 262 678, 162 580, 152 446" />
 
-            <!-- 3. Kol demeti -->
             <path class="line-strand" d="M 480 575 C 375 575, 285 495, 275 370 C 265 245, 365 145, 500 135" />
             <path class="line-strand-faint" d="M 464 572 C 358 564, 268 480, 258 355 C 248 230, 350 130, 486 120" />
             <path class="line-strand-faint" d="M 496 577 C 392 584, 302 508, 292 385 C 282 262, 380 162, 514 152" />
 
-            <!-- 4. Kol demeti -->
             <path class="line-strand" d="M 385 480 C 385 375, 465 285, 590 275 C 715 265, 815 365, 825 500" />
             <path class="line-strand-faint" d="M 388 464 C 396 358, 480 268, 605 258 C 730 248, 830 350, 840 486" />
             <path class="line-strand-faint" d="M 383 496 C 376 392, 452 302, 575 292 C 698 282, 798 380, 808 514" />
