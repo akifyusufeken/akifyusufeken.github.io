@@ -123,35 +123,91 @@ body {
     display: block;
 }
 
-/* Kara Delik Ana Sayfasında Buton Renkleri (Koyu Mor) */
+/* Mobil 5. Açılır Buton (PC ve tablette tamamen gizli) */
+.mobile-sections-wrap {
+    display: none;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.mobile-sections-btn {
+    background: rgba(10, 15, 30, 0.9);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 183, 3, 0.45);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mobile-sections-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 196px;
+    max-width: calc(100vw - 24px);
+    background: rgba(10, 15, 30, 0.98);
+    border: 1px solid rgba(255, 183, 3, 0.35);
+    border-radius: 14px;
+    padding: 6px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+    z-index: 130;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mobile-sections-menu.open {
+    display: flex;
+}
+
+.mobile-sections-menu a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 0.84rem;
+    padding: 8px 11px;
+    border-radius: 9px;
+}
+
+.mobile-sections-menu a:hover,
+.mobile-sections-menu a.active {
+    background: rgba(255, 183, 3, 0.18);
+    color: #ffd166;
+    font-weight: 600;
+}
+
+/* Kara Delik Ana Sayfasında Buton Renkleri */
 body.home-bh .pill-btn.active,
 body.home-bh .pill-link.active,
 body.theme-blackhole .pill-btn.active {
-    background: #4c1d95 !important;
-    color: #faf5ff !important;
+    background: #1c1917;
+    color: #f2ece0;
 }
 
 body.home-bh .contact-toggle-btn,
 body.theme-blackhole .contact-toggle-btn {
-    background: #3b0764 !important;
-    color: #faf5ff !important;
-    border-color: #7e22ce !important;
-    box-shadow: 0 4px 14px rgba(59, 7, 100, 0.35) !important;
+    background: #1c1917;
+    color: #f2ece0;
+    border-color: #1c1917;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.22);
 }
 
 body.home-bh .contact-toggle-btn:hover,
 body.theme-blackhole .contact-toggle-btn:hover {
-    background: #4c1d95 !important;
-    border-color: #a855f7 !important;
+    background: #292524;
+    border-color: #292524;
 }
 
 /* Kara Delik Modunda Alt Sayfa Sol Üst Simge */
 body.theme-blackhole a[data-home-link] .mini-sun,
 body.theme-blackhole a[data-home-link] .brand-icon,
 body.theme-blackhole a[data-home-link] .home-icon {
-    background: radial-gradient(circle at 50% 50%, #05020a 56%, #7e22ce 78%, #3b0764 100%) !important;
-    box-shadow: 0 0 12px rgba(76, 29, 149, 0.65) !important;
-    border-color: #4c1d95 !important;
+    background: radial-gradient(circle at 50% 50%, #020305 62%, #d97706 78%, #050608 100%) !important;
+    box-shadow: 0 0 10px rgba(2, 3, 5, 0.75) !important;
+    border-color: #1c1917 !important;
 }
 
 /* Alt Sayfa Navigasyonu */
@@ -165,15 +221,7 @@ body.theme-blackhole a[data-home-link] .home-icon {
     justify-content: space-between;
     gap: 10px 16px;
     max-width: 100%;
-    border-bottom: 1px solid rgba(255, 183, 3, 0.16);
-    backdrop-filter: blur(12px);
     overflow: visible;
-}
-
-.nav-left-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
 }
 
 .nav-right {
@@ -240,26 +288,6 @@ body.home-bh .top-controls {
     max-width: calc(100vw - 24px);
 }
 
-/* Güneş Alt Sayfalarında Sıcak Korona Vurgusu */
-body:not(.light-theme):not(.home-sun):not(.home-bh) .page-container,
-body:not(.light-theme):not(.home-sun):not(.home-bh) .item-card,
-body:not(.light-theme):not(.home-sun):not(.home-bh) .card,
-body:not(.light-theme):not(.home-sun):not(.home-bh) .panel {
-    border-color: rgba(255, 183, 3, 0.22);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-}
-
-body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
-    background: rgba(255, 183, 3, 0.18);
-    color: #ffd166;
-}
-
-/* Mobil çekmece (varsayılan gizli) */
-.mobile-drawer-toggle,
-.mobile-nav-drawer {
-    display: none;
-}
-
 /* Tablet Düzen */
 @media (max-width: 1180px) {
     .space-nav {
@@ -273,7 +301,7 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
     }
 }
 
-/* Mobil Genel (Yatay dahil) */
+/* Mobil Düzen: .nav-links yerine 5. açılır buton */
 @media (max-width: 720px) {
     body.home-sun,
     body.home-bh {
@@ -333,206 +361,35 @@ body:not(.light-theme):not(.home-sun):not(.home-bh) .nav-links a.active {
         flex-shrink: 0;
     }
 
+    body:not(.home-sun):not(.home-bh) .space-nav {
+        padding: 10px 12px;
+    }
+
+    body:not(.home-sun):not(.home-bh) .nav-links {
+        display: none;
+    }
+
+    body:not(.home-sun):not(.home-bh) .nav-right {
+        width: auto;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 6px;
+    }
+
+    body:not(.home-sun):not(.home-bh) .mobile-sections-wrap {
+        display: inline-flex;
+        align-items: center;
+    }
+
     .contact-dropdown {
         right: 0;
         min-width: min(205px, calc(100vw - 20px));
     }
 }
 
-/* Mobil Dikey Ekran: SpaceX Tarzı Sol Üç Çizgi & Açılır Pencere */
-@media (max-width: 720px) and (orientation: portrait) {
-    body:not(.home-sun):not(.home-bh) .space-nav {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        padding: 10px 14px !important;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-links,
-    body:not(.home-sun):not(.home-bh) .nav-right .theme-switcher-bar,
-    body:not(.home-sun):not(.home-bh) .nav-right .lang-switcher {
-        display: none !important;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-right {
-        display: inline-flex !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        width: auto !important;
-        gap: 6px !important;
-        border-top: none !important;
-        padding-top: 0 !important;
-    }
-
-    body:not(.home-sun):not(.home-bh) .nav-right .contact-toggle-btn {
-        font-size: 0.74rem !important;
-        padding: 6px 12px !important;
-    }
-
-    .mobile-drawer-toggle {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        border: 1px solid rgba(255, 183, 3, 0.35);
-        background: rgba(10, 15, 30, 0.92);
-        color: #f8fafc;
-        cursor: pointer;
-        flex-shrink: 0;
-    }
-
-    .mobile-drawer-lines {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        width: 16px;
-    }
-
-    .mobile-drawer-lines span {
-        display: block;
-        height: 2px;
-        width: 100%;
-        border-radius: 999px;
-        background: currentColor;
-    }
-
-    .mobile-nav-drawer {
-        display: none;
-        position: fixed;
-        inset: 0;
-        z-index: 200;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 18px 20px 28px;
-        background: radial-gradient(circle at 50% 10%, rgba(255, 183, 3, 0.12), rgba(4, 6, 13, 0.98) 55%);
-        backdrop-filter: blur(18px);
-        overflow-y: auto;
-    }
-
-    .mobile-nav-drawer.open {
-        display: flex;
-    }
-
-    .mobile-drawer-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: 14px;
-        border-bottom: 1px solid rgba(255, 183, 3, 0.24);
-    }
-
-    .mobile-drawer-title {
-        font-size: 0.86rem;
-        font-weight: 700;
-        letter-spacing: 1.8px;
-        text-transform: uppercase;
-        color: #ffd166;
-    }
-
-    .mobile-drawer-close {
-        width: 40px;
-        height: 40px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(10, 15, 30, 0.7);
-        color: #f8fafc;
-        font-size: 1.35rem;
-        line-height: 1;
-        cursor: pointer;
-    }
-
-    .mobile-drawer-links {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        margin: 18px 0 24px;
-    }
-
-    .mobile-drawer-links a {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 4px;
-        text-decoration: none;
-        color: #f8fafc;
-        font-size: 1.18rem;
-        font-weight: 600;
-        letter-spacing: 0.5px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .mobile-drawer-links a.active {
-        color: #ffb703;
-    }
-
-    .mobile-drawer-footer {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        padding-top: 14px;
-        border-top: 1px solid rgba(255, 183, 3, 0.24);
-    }
-
-    .mobile-drawer-row {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 10px;
-    }
-
-    .mobile-nav-drawer .theme-switcher-bar,
-    .mobile-nav-drawer .lang-switcher {
-        display: inline-flex !important;
-    }
-
-    /* Kara Delik / Açık Tema Çekmece Uyarlaması */
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-toggle {
-        background: #3b0764 !important;
-        border-color: #7e22ce !important;
-        color: #faf5ff !important;
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-nav-drawer {
-        background: radial-gradient(circle at 50% 10%, rgba(126, 34, 206, 0.14), #f3ede1 62%);
-        color: #1c1917;
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-top {
-        border-bottom-color: rgba(59, 7, 100, 0.28);
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-title {
-        color: #3b0764;
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-close {
-        color: #1c1917;
-        background: rgba(250, 246, 238, 0.85);
-        border-color: rgba(28, 25, 23, 0.24);
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-links a {
-        color: #1c1917;
-        border-bottom-color: rgba(28, 25, 23, 0.12);
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-links a.active {
-        color: #3b0764;
-    }
-
-    body.light-theme:not(.home-sun):not(.home-bh) .mobile-drawer-footer {
-        border-top-color: rgba(59, 7, 100, 0.28);
-    }
-}
-
-/* Alt Sayfalarda Açık (Kum) Tema + Koyu Mor Aksanlar */
+/* Alt Sayfalarda Açık (Kum) Tema */
 body.light-theme:not(.home-sun):not(.home-bh) {
-    background: radial-gradient(circle at 50% 25%, #f3ede1 0%, #e8dfd0 60%, #dcd1be 100%);
+    background: radial-gradient(circle at 50% 25%, #f2ece0 0%, #e8dfd0 60%, #dcd1be 100%);
     color: #1c1917;
 }
 
@@ -540,18 +397,10 @@ body.light-theme:not(.home-sun):not(.home-bh) .stars {
     opacity: 0.12;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .space-nav {
-    border-bottom-color: rgba(76, 29, 149, 0.28);
-}
-
-body.light-theme:not(.home-sun):not(.home-bh) .nav-right {
-    border-top-color: rgba(28, 25, 23, 0.12);
-}
-
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switcher-bar,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher {
     background: rgba(250, 246, 238, 0.94);
-    border-color: rgba(76, 29, 149, 0.32);
+    border-color: rgba(28, 25, 23, 0.16);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn,
@@ -562,37 +411,55 @@ body.light-theme:not(.home-sun):not(.home-bh) .pill-btn {
 body.light-theme:not(.home-sun):not(.home-bh) .lang-btn.active,
 body.light-theme:not(.home-sun):not(.home-bh) .lang-switcher .active,
 body.light-theme:not(.home-sun):not(.home-bh) .pill-btn.active {
-    background: #3b0764 !important;
-    color: #faf5ff !important;
+    background: #1c1917 !important;
+    color: #f2ece0 !important;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn,
-body.light-theme:not(.home-sun):not(.home-bh) button.contact-toggle-btn,
-body.light-theme:not(.home-sun):not(.home-bh) .nav-right .contact-toggle-btn {
-    background: #3b0764 !important;
-    color: #faf5ff !important;
-    border-color: #6b21a8 !important;
-    box-shadow: 0 4px 14px rgba(59, 7, 100, 0.28) !important;
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn {
+    background: #1c1917 !important;
+    color: #f2ece0 !important;
+    border-color: #1c1917 !important;
+    box-shadow: 0 4px 14px rgba(28, 25, 23, 0.2) !important;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover,
-body.light-theme:not(.home-sun):not(.home-bh) button.contact-toggle-btn:hover {
-    background: #4c1d95 !important;
-    border-color: #9333ea !important;
+body.light-theme:not(.home-sun):not(.home-bh) .contact-toggle-btn:hover {
+    background: #292524 !important;
+    border-color: #292524 !important;
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-btn {
+    background: rgba(250, 246, 238, 0.94);
+    color: #1c1917;
+    border-color: rgba(28, 25, 23, 0.22);
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu {
     background: #0c0d12;
-    border-color: rgba(147, 51, 234, 0.52);
+    border-color: rgba(251, 191, 36, 0.35);
 }
 
-body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a {
     color: #f8fafc;
 }
 
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a:hover,
+body.light-theme:not(.home-sun):not(.home-bh) .mobile-sections-menu a.active {
+    background: rgba(251, 191, 36, 0.18);
+    color: #fbbf24;
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-dropdown {
+    background: rgba(250, 246, 238, 0.98);
+    border-color: rgba(28, 25, 23, 0.18);
+}
+
+body.light-theme:not(.home-sun):not(.home-bh) .contact-item {
+    color: #1c1917;
+}
+
 body.light-theme:not(.home-sun):not(.home-bh) .contact-item:hover {
-    background: rgba(126, 34, 206, 0.28);
-    color: #e9d5ff;
+    background: rgba(28, 25, 23, 0.08);
+    color: #c2591b;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
@@ -600,8 +467,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn {
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .theme-switch-btn.active {
-    background: #3b0764 !important;
-    color: #faf5ff !important;
+    background: #1c1917;
+    color: #f2ece0;
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) .space-nav,
@@ -610,7 +477,7 @@ body.light-theme:not(.home-sun):not(.home-bh) .item-card,
 body.light-theme:not(.home-sun):not(.home-bh) .card,
 body.light-theme:not(.home-sun):not(.home-bh) .panel {
     background-color: rgba(250, 246, 238, 0.94);
-    border-color: rgba(76, 29, 149, 0.24);
+    border-color: rgba(28, 25, 23, 0.14);
     color: #1c1917;
 }
 
@@ -625,8 +492,8 @@ body.light-theme:not(.home-sun):not(.home-bh) .nav-links a {
 
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a:hover,
 body.light-theme:not(.home-sun):not(.home-bh) .nav-links a.active {
-    color: #faf5ff !important;
-    background: #3b0764 !important;
+    color: #1c1917;
+    background: rgba(28, 25, 23, 0.08);
 }
 
 body.light-theme:not(.home-sun):not(.home-bh) h1,
