@@ -1,4 +1,10 @@
 /* Ortak Tema ve Geçiş Kontrolleri */
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
 .theme-switcher-bar {
     display: inline-flex;
     align-items: center;
@@ -63,6 +69,9 @@
     top: calc(100% + 8px);
     right: 0;
     min-width: 225px;
+    max-width: calc(100vw - 24px);
+    max-height: 70dvh;
+    overflow-y: auto;
     background: rgba(10, 15, 30, 0.96);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 14px;
@@ -164,6 +173,7 @@ body.theme-blackhole a[data-home-link] .home-icon {
     background: transparent;
     border: none;
     box-shadow: none;
+    max-width: 100%;
 }
 
 body.home-sun header,
@@ -171,6 +181,7 @@ body.home-bh header,
 body.home-sun .top-controls,
 body.home-bh .top-controls {
     z-index: 60;
+    max-width: calc(100vw - 24px);
 }
 
 /* Tablet ve Mobil Düzen */
@@ -184,9 +195,20 @@ body.home-bh .top-controls {
         width: 100%;
         justify-content: space-between;
     }
+
+    .cosmos-stage,
+    .blackhole-stage {
+        width: min(960px, 92vw);
+        height: min(960px, 92vw);
+    }
 }
 
 @media (max-width: 720px) {
+    body.home-sun,
+    body.home-bh {
+        overflow-y: auto;
+    }
+
     body.home-sun header,
     body.home-bh header {
         top: 12px;
@@ -199,9 +221,16 @@ body.home-bh .top-controls {
     body.home-bh .top-controls {
         top: 62px;
         right: 14px;
+        left: 14px;
         gap: 6px;
         flex-wrap: wrap;
         justify-content: flex-end;
+    }
+
+    .theme-switch-btn,
+    .contact-toggle-btn {
+        font-size: 0.72rem;
+        padding: 5px 9px;
     }
 
     .space-nav {
@@ -229,7 +258,13 @@ body.home-bh .top-controls {
 
     .contact-dropdown {
         right: 0;
-        min-width: 205px;
+        min-width: min(205px, calc(100vw - 24px));
+    }
+
+    .cosmos-stage,
+    .blackhole-stage {
+        width: min(960px, 94vw);
+        height: min(960px, 94vw);
     }
 }
 
@@ -354,10 +389,4 @@ body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
 }
 
 .contact-item-icon img {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    object-fit: contain;
-    display: block;
-}
-
+    
