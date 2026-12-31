@@ -256,7 +256,7 @@ body.home-bh .top-controls {
         top: 12px;
         left: 10px;
         right: auto;
-        max-width: 36vw;
+        max-width: 44vw;
     }
 
     body.home-sun header h1,
@@ -268,13 +268,9 @@ body.home-bh .top-controls {
         text-overflow: ellipsis;
     }
 
-    body.home-sun header p,
+     body.home-sun header p,
     body.home-bh header p {
-        font-size: 0.56rem;
-        letter-spacing: 0.2px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: none;
     }
 
     body.home-sun .top-controls,
@@ -285,7 +281,7 @@ body.home-bh .top-controls {
         gap: 4px;
         flex-wrap: nowrap;
         justify-content: flex-end;
-        max-width: calc(64vw - 14px);
+        max-width: calc(56vw - 14px);
     }
 
     .top-controls .pill-group {
