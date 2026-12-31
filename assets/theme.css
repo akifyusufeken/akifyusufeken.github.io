@@ -188,27 +188,35 @@ body.theme-blackhole a[data-home-link] .home-icon {
     white-space: nowrap;
 }
 
-/* Otomatik Ölçeklenen Sahne Kapsayıcıları */
+/* Otomatik Ekran Ölçekleme (960x960 sabit koordinat -> her ekrana tam ortalı) */
 .stage-fit-wrap {
-    width: 100%;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
     display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: flex-start;
     overflow: hidden;
-    padding-top: 84px;
-    box-sizing: border-box;
+    z-index: 5;
+    pointer-events: none;
 }
 
 .cosmos-stage,
 .blackhole-stage {
     --stage-scale: 1;
+    width: 960px !important;
+    height: 960px !important;
+    flex-shrink: 0;
+    transform: scale(var(--stage-scale)) !important;
+    transform-origin: center center !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 0 !important;
     background: transparent;
     border: none;
     box-shadow: none;
-    transform: scale(var(--stage-scale));
-    transform-origin: top center;
-    will-change: transform;
-    flex-shrink: 0;
+    pointer-events: auto;
 }
 
 body.home-sun header,
@@ -236,10 +244,6 @@ body.home-bh .top-controls {
     body.home-sun,
     body.home-bh {
         overflow-y: auto;
-    }
-
-    .stage-fit-wrap {
-        padding-top: 112px;
     }
 
     body.home-sun header,
