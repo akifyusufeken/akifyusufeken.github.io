@@ -4,224 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kara Delik | Akif Yusuf Eken</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='20' fill='%23050608'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23c084fc' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%2305020a'/%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/theme.css">
     <script src="../assets/theme.js" defer></script>
     <style>
         :root {
-            --bg-sand-light: #f2ece0;
-            --bg-sand-mid: #e8dfd0;
-            --bg-sand-edge: #dcd1be;
-            --text-ink: #1c1917;
-            --text-stone: #57534e;
-            --accent-rust: #c2591b;
-            --surface-soft: rgba(250, 246, 238, 0.92);
+            --bg-sand-light: #f3ede1; --bg-sand-mid: #e8dfd0; --bg-sand-edge: #dcd1be;
+            --text-ink: #1c1917; --text-stone: #57534e; --accent-violet: #7e22ce;
+            --surface-soft: rgba(250, 246, 238, 0.94);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        html, body {
-            width: 100%;
-            min-height: 100dvh;
-            height: 100dvh;
-            overflow: hidden;
-        }
-
+        html, body { width: 100%; min-height: 100dvh; height: 100dvh; overflow: hidden; }
         body {
             background: radial-gradient(circle at 50% 50%, var(--bg-sand-light) 0%, var(--bg-sand-mid) 58%, var(--bg-sand-edge) 100%);
-            color: var(--text-ink);
-            font-family: 'Space Grotesk', sans-serif;
-            position: relative;
+            color: var(--text-ink); font-family: 'Space Grotesk', sans-serif; position: relative;
             animation: pageFadeIn 0.6s ease-out;
         }
+        header { position: fixed; top: 22px; left: 26px; max-width: calc(100% - 260px); text-align: left; z-index: 25; pointer-events: none; }
+        header h1 { font-size: 1.38rem; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; color: var(--text-ink); }
+        header p { font-size: 0.8rem; color: var(--text-stone); margin-top: 3px; letter-spacing: 1px; }
+        .top-controls { position: fixed; top: 20px; right: 24px; z-index: 50; display: flex; align-items: center; gap: 8px; }
+        .pill-group { display: flex; align-items: center; background: var(--surface-soft); border: 1px solid rgba(28, 25, 23, 0.16); border-radius: 999px; padding: 3px; backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06); }
+        .pill-btn, .pill-link { text-decoration: none; background: transparent; border: none; color: var(--text-stone); font-family: inherit; font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+        .pill-btn.active, .pill-link.active { background: var(--text-ink); color: #f2ece0; }
+        .pill-link:hover:not(.active), .pill-btn:hover:not(.active) { color: var(--text-ink); }
+        .blackhole-stage { position: relative; width: 960px; height: 960px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; z-index: 5; }
 
-        header {
-            position: fixed;
-            top: 22px;
-            left: 26px;
-            max-width: calc(100% - 260px);
-            text-align: left;
-            z-index: 25;
-            pointer-events: none;
+        .gravity-well-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+            -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 18%, rgba(0,0,0,0.6) 40%, transparent 68%);
+            mask-image: radial-gradient(circle at 50% 50%, #000 18%, rgba(0,0,0,0.6) 40%, transparent 68%);
         }
-
-        header h1 {
-            font-size: 1.38rem;
-            font-weight: 700;
-            letter-spacing: 2.2px;
-            text-transform: uppercase;
-            color: var(--text-ink);
-        }
-
-        header p {
-            font-size: 0.8rem;
-            color: var(--text-stone);
-            margin-top: 3px;
-            letter-spacing: 1px;
-        }
-
-        .top-controls {
-            position: fixed;
-            top: 20px;
-            right: 24px;
-            z-index: 50;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pill-group {
-            display: flex;
-            align-items: center;
-            background: var(--surface-soft);
-            border: 1px solid rgba(28, 25, 23, 0.16);
-            border-radius: 999px;
-            padding: 3px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 6px 18px rgba(28, 25, 23, 0.06);
-        }
-
-        .pill-btn, .pill-link {
-            text-decoration: none;
-            background: transparent;
-            border: none;
-            color: var(--text-stone);
-            font-family: inherit;
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 5px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .pill-btn.active, .pill-link.active {
-            background: var(--text-ink);
-            color: #f2ece0;
-        }
-
-        .pill-link:hover:not(.active),
-        .pill-btn:hover:not(.active) {
-            color: var(--text-ink);
-        }
-
-        .blackhole-stage {
-            position: relative;
-            width: 960px;
-            height: 960px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 5;
-        }
-
-        .spiral-lines-svg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 3;
-            animation: spiralSpin 68s linear infinite;
-        }
-
-        .line-strand {
-            fill: none;
-            stroke: rgba(28, 25, 23, 0.18);
-            stroke-width: 1.15;
-            stroke-linecap: round;
-        }
-
-        .line-strand-faint {
-            fill: none;
-            stroke: rgba(28, 25, 23, 0.1);
-            stroke-width: 1;
-            stroke-linecap: round;
-        }
+        #bhCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 16; }
 
         .black-hole {
-            position: relative;
-            z-index: 20;
-            width: 196px;
-            height: 196px;
-            border-radius: 50%;
-            background: radial-gradient(
-                circle at 50% 50%,
-                #020305 0%,
-                #05070c 66%,
-                rgba(10, 12, 18, 0.85) 80%,
-                rgba(28, 25, 23, 0) 100%
-            );
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            position: relative; z-index: 20; width: 186px; height: 186px; border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, #010103 0%, #05020a 76%, rgba(8,4,14,0.98) 100%);
+            box-shadow:
+                0 0 0 1.5px rgba(245, 208, 254, 0.9),
+                0 0 32px rgba(192, 132, 252, 0.72),
+                0 0 78px rgba(147, 51, 234, 0.34);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px;
             transition: transform 0.3s ease;
         }
+        .black-hole:focus-within { transform: scale(1.04); }
+        .search-box { display: flex; align-items: center; width: 100%; background: rgba(12, 8, 20, 0.88); border: 1px solid rgba(233, 213, 255, 0.35); border-radius: 20px; padding: 7px 12px; }
+        .search-box input { width: 100%; background: transparent; border: none; outline: none; color: #faf5ff; font-family: inherit; font-size: 0.84rem; }
+        .search-box input::placeholder { color: #d8b4fe; }
+        .search-box svg { width: 15px; height: 15px; stroke: #d8b4fe; flex-shrink: 0; margin-left: 6px; }
 
-        .black-hole:focus-within { transform: scale(1.05); }
-
-        .search-box {
-            display: flex;
-            align-items: center;
-            width: 100%;
-            background: rgba(24, 24, 27, 0.82);
-            border: 1px solid rgba(250, 246, 238, 0.3);
-            border-radius: 20px;
-            padding: 7px 12px;
-        }
-
-        .search-box input {
-            width: 100%;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #fafaf9;
-            font-family: inherit;
-            font-size: 0.84rem;
-        }
-
-        .search-box input::placeholder { color: #e7e5e4; }
-        .search-box svg { width: 15px; height: 15px; stroke: #fbbf24; flex-shrink: 0; margin-left: 6px; }
-
-        .orbit-stream {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .stream-1 { width: 325px; height: 325px; animation: spin 28s linear infinite; }
-        .stream-2 { width: 410px; height: 410px; animation: spin 36s linear infinite; }
+        .orbit-stream { position: absolute; border-radius: 50%; pointer-events: none; z-index: 22; }
+        .stream-1 { width: 325px; height: 325px; animation: spin 20s linear infinite; }
+        .stream-2 { width: 410px; height: 410px; animation: spin 31s linear infinite; }
         .stream-3 { width: 500px; height: 500px; animation: spin 46s linear infinite; }
-        .stream-4 { width: 595px; height: 595px; animation: spin 58s linear infinite; }
-        .stream-5 { width: 695px; height: 695px; animation: spin 72s linear infinite; }
-        .stream-6 { width: 795px; height: 795px; animation: spin 88s linear infinite; }
-        .stream-7 { width: 895px; height: 895px; animation: spin 105s linear infinite; }
-
-        .blackhole-stage:has(.ray-node:hover) .orbit-stream,
-        .blackhole-stage:has(.ray-node:hover) .node-upright,
-        .blackhole-stage:has(.ray-node:hover) .spiral-lines-svg {
-            animation-play-state: paused;
-        }
-
-        .ray-node {
-            position: absolute;
-            top: 0%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: auto;
-            text-decoration: none;
-            color: var(--text-ink);
-            z-index: 12;
-        }
-
-        .ray-node:hover { z-index: 30; }
-
+        .stream-4 { width: 595px; height: 595px; animation: spin 64s linear infinite; }
+        .stream-5 { width: 695px; height: 695px; animation: spin 86s linear infinite; }
+        .stream-6 { width: 795px; height: 795px; animation: spin 114s linear infinite; }
+        .stream-7 { width: 895px; height: 895px; animation: spin 148s linear infinite; }
+        .blackhole-stage:has(.ray-node:hover) .orbit-stream, .blackhole-stage:has(.ray-node:hover) .node-upright { animation-play-state: paused; }
+        .ray-node { position: absolute; top: 0%; left: 50%; transform: translate(-50%, -50%); pointer-events: auto; text-decoration: none; color: var(--text-ink); z-index: 24; }
+        .ray-node:hover { z-index: 35; }
         .phase-1 { position: absolute; inset: 0; transform: rotate(30deg); pointer-events: none; }
         .phase-2 { position: absolute; inset: 0; transform: rotate(215deg); pointer-events: none; }
         .phase-3 { position: absolute; inset: 0; transform: rotate(80deg); pointer-events: none; }
@@ -229,22 +72,14 @@
         .phase-5 { position: absolute; inset: 0; transform: rotate(305deg); pointer-events: none; }
         .phase-6 { position: absolute; inset: 0; transform: rotate(116deg); pointer-events: none; }
         .phase-7 { position: absolute; inset: 0; transform: rotate(258deg); pointer-events: none; }
-
-        .node-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .stream-1 .node-upright { animation: spin-reverse 28s linear infinite; }
-        .stream-2 .node-upright { animation: spin-reverse 36s linear infinite; }
+        .node-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .stream-1 .node-upright { animation: spin-reverse 20s linear infinite; }
+        .stream-2 .node-upright { animation: spin-reverse 31s linear infinite; }
         .stream-3 .node-upright { animation: spin-reverse 46s linear infinite; }
-        .stream-4 .node-upright { animation: spin-reverse 58s linear infinite; }
-        .stream-5 .node-upright { animation: spin-reverse 72s linear infinite; }
-        .stream-6 .node-upright { animation: spin-reverse 88s linear infinite; }
-        .stream-7 .node-upright { animation: spin-reverse 105s linear infinite; }
-
+        .stream-4 .node-upright { animation: spin-reverse 64s linear infinite; }
+        .stream-5 .node-upright { animation: spin-reverse 86s linear infinite; }
+        .stream-6 .node-upright { animation: spin-reverse 114s linear infinite; }
+        .stream-7 .node-upright { animation: spin-reverse 148s linear infinite; }
         .phase-1 .upright-offset { transform: rotate(-30deg); }
         .phase-2 .upright-offset { transform: rotate(-215deg); }
         .phase-3 .upright-offset { transform: rotate(-80deg); }
@@ -252,141 +87,51 @@
         .phase-5 .upright-offset { transform: rotate(-305deg); }
         .phase-6 .upright-offset { transform: rotate(-116deg); }
         .phase-7 .upright-offset { transform: rotate(-258deg); }
+        .beam-shard { position: relative; height: 6px; border-radius: 999px; transform: rotate(12deg); transition: filter 0.25s ease, transform 0.25s ease; }
+        .beam-shard::after { content: ""; position: absolute; right: -3px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: #0c0d12; box-shadow: 0 0 8px rgba(192, 132, 252, 0.85); }
+        .ray-node:hover .beam-shard { filter: brightness(1.15); transform: rotate(12deg) scaleX(1.1); }
+        .b-about { width: 92px; background: linear-gradient(90deg, rgba(168,85,247,0.08), #a855f7 55%, #f5d0fe 100%); }
+        .b-cv { width: 78px; background: linear-gradient(90deg, rgba(126,34,206,0.08), #9333ea 55%, #e9d5ff 100%); }
+        .b-publications { width: 66px; background: linear-gradient(90deg, rgba(147,51,234,0.08), #c084fc 55%, #faf5ff 100%); }
+        .b-projects { width: 56px; background: linear-gradient(90deg, rgba(192,132,252,0.08), #d946ef 55%, #fdf4ff 100%); }
+        .b-talks { width: 46px; background: linear-gradient(90deg, rgba(107,33,168,0.08), #7e22ce 55%, #f3e8ff 100%); }
+        .b-blog { width: 38px; background: linear-gradient(90deg, rgba(168,85,247,0.08), #e879f9 55%, #fae8ff 100%); }
+        .b-outreach { width: 32px; background: linear-gradient(90deg, rgba(126,34,206,0.08), #8b5cf6 55%, #ede9fe 100%); }
+        .ray-label { display: inline-block; font-size: 0.78rem; font-weight: 600; background: #0c0d12; color: #f8fafc; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(192, 132, 252, 0.42); box-shadow: 0 4px 14px rgba(12, 13, 18, 0.25); white-space: nowrap; transition: all 0.2s ease; }
+        .ray-node:hover .ray-label { background: var(--accent-violet); border-color: var(--accent-violet); color: #faf5ff; }
+        .search-results { position: absolute; top: 186px; width: 265px; background: #0c0d12; border: 1px solid rgba(192, 132, 252, 0.45); border-radius: 14px; padding: 8px; display: none; flex-direction: column; gap: 5px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); z-index: 40; }
+        .search-results a { color: #f1f5f9; text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
+        .search-results a:hover { background: rgba(192, 132, 252, 0.18); color: #e9d5ff; }
 
-        .beam-shard {
-            position: relative;
-            height: 6px;
-            border-radius: 999px;
-            transform: rotate(12deg);
-            transition: filter 0.25s ease, transform 0.25s ease;
+        .science-note {
+            position: fixed;
+            left: 18px;
+            bottom: 16px;
+            z-index: 45;
+            max-width: min(340px, calc(100vw - 36px));
+            background: rgba(12, 13, 18, 0.92);
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            border-radius: 12px;
+            padding: 10px 13px;
+            font-size: 0.72rem;
+            line-height: 1.48;
+            color: #e2e8f0;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 24px rgba(12, 13, 18, 0.22);
         }
-
-        .beam-shard::after {
-            content: "";
-            position: absolute;
-            right: -3px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #fffbeb;
-            box-shadow: 0 0 10px rgba(194, 89, 27, 0.85);
-        }
-
-        .ray-node:hover .beam-shard {
-            filter: brightness(1.18);
-            transform: rotate(12deg) scaleX(1.12);
-        }
-
-        .b-about {
-            width: 92px;
-            background: linear-gradient(90deg, rgba(180, 83, 9, 0.04), #d97706 50%, #fbbf24 86%, #fffbeb 100%);
-            box-shadow: 0 0 14px rgba(217, 119, 6, 0.45);
-        }
-        .b-cv {
-            width: 78px;
-            background: linear-gradient(90deg, rgba(3, 105, 161, 0.04), #0284c7 50%, #38bdf8 86%, #f0f9ff 100%);
-            box-shadow: 0 0 13px rgba(2, 132, 199, 0.4);
-        }
-        .b-publications {
-            width: 66px;
-            background: linear-gradient(90deg, rgba(4, 120, 87, 0.04), #059669 50%, #34d399 86%, #ecfdf5 100%);
-            box-shadow: 0 0 12px rgba(5, 150, 105, 0.4);
-        }
-        .b-projects {
-            width: 56px;
-            background: linear-gradient(90deg, rgba(194, 65, 12, 0.04), #ea580c 50%, #fb923c 86%, #fff7ed 100%);
-            box-shadow: 0 0 11px rgba(234, 88, 12, 0.4);
-        }
-        .b-talks {
-            width: 46px;
-            background: linear-gradient(90deg, rgba(109, 40, 217, 0.04), #7c3aed 50%, #a78bfa 86%, #f5f3ff 100%);
-            box-shadow: 0 0 10px rgba(124, 58, 237, 0.38);
-        }
-        .b-blog {
-            width: 38px;
-            background: linear-gradient(90deg, rgba(190, 24, 93, 0.04), #db2777 50%, #f472b6 86%, #fdf2f8 100%);
-            box-shadow: 0 0 10px rgba(219, 39, 119, 0.38);
-        }
-        .b-outreach {
-            width: 32px;
-            background: linear-gradient(90deg, rgba(14, 116, 144, 0.04), #0891b2 50%, #22d3ee 86%, #ecfeff 100%);
-            box-shadow: 0 0 9px rgba(8, 145, 178, 0.38);
-        }
-
-        .ray-label {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            background: var(--surface-soft);
-            color: var(--text-ink);
-            padding: 3px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(28, 25, 23, 0.16);
-            box-shadow: 0 4px 12px rgba(28, 25, 23, 0.08);
-            white-space: nowrap;
-            transition: all 0.2s ease;
-        }
-
-        .ray-node:hover .ray-label {
-            background: var(--text-ink);
-            color: #f2ece0;
-        }
-
-        .search-results {
-            position: absolute;
-            top: 190px;
-            width: 265px;
-            background: #faf6ee;
-            border: 1px solid rgba(194, 89, 27, 0.45);
-            border-radius: 14px;
-            padding: 8px;
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            box-shadow: 0 14px 32px rgba(28, 25, 23, 0.16);
-            z-index: 40;
-        }
-
-        .search-results a { color: var(--text-ink); text-decoration: none; font-size: 0.82rem; padding: 7px 10px; border-radius: 8px; }
-        .search-results a:hover { background: rgba(194, 89, 27, 0.14); color: var(--accent-rust); }
-
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-        @keyframes spiralSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .science-note strong { color: #f5d0fe; }
 
         @media (max-width: 720px) {
-            header {
-                top: 14px;
-                left: 16px;
-                max-width: calc(100% - 32px);
-            }
-            header h1 {
-                font-size: 1.02rem;
-                letter-spacing: 1.3px;
-            }
-            header p {
-                font-size: 0.72rem;
-                letter-spacing: 0.5px;
-            }
-            .top-controls {
-                top: 62px;
-                left: 16px;
-                right: 16px;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-            }
-            
-          .ray-label {
-               background: #0c0d12;
-               color: #f8fafc;
-               border: 1px solid rgba(251, 191, 36, 0.35);
-               box-shadow: 0 4px 14px rgba(12, 13, 18, 0.25);
-}
-
+            header { top: 14px; left: 16px; max-width: calc(100% - 32px); }
+            header h1 { font-size: 1.02rem; letter-spacing: 1.3px; }
+            header p { font-size: 0.72rem; letter-spacing: 0.5px; }
+            .top-controls { top: 62px; left: 16px; right: 16px; flex-wrap: wrap; justify-content: flex-end; }
+            .ray-label { font-size: 1.02rem; padding: 4px 12px; }
+            .science-note { font-size: 0.64rem; padding: 8px 10px; left: 10px; bottom: 10px; }
         }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spin-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body class="home-bh">
@@ -394,7 +139,6 @@
         <h1>Akif Yusuf Eken</h1>
         <p data-tr="Astronomi &amp; Uzay Bilimleri" data-en="Astronomy &amp; Space Sciences">Astronomi &amp; Uzay Bilimleri</p>
     </header>
-
     <div class="top-controls">
         <div class="pill-group" aria-label="Scene Switcher">
             <a href="../" class="pill-link" data-tr="Güneş" data-en="Sun">Güneş</a>
@@ -407,112 +151,43 @@
     </div>
 
     <main class="blackhole-stage">
-        <svg class="spiral-lines-svg" viewBox="0 0 960 960" aria-hidden="true">
-            <path class="line-strand" d="M 480 385 C 585 385, 675 465, 685 590 C 695 715, 595 815, 460 825" />
-            <path class="line-strand-faint" d="M 496 388 C 602 396, 692 480, 702 605 C 712 730, 610 830, 474 840" />
-            <path class="line-strand-faint" d="M 464 383 C 568 376, 658 452, 668 575 C 678 698, 580 798, 446 808" />
-
-            <path class="line-strand" d="M 575 480 C 575 585, 495 675, 370 685 C 245 695, 145 595, 135 460" />
-            <path class="line-strand-faint" d="M 572 496 C 564 602, 480 692, 355 702 C 230 712, 130 610, 120 474" />
-            <path class="line-strand-faint" d="M 577 464 C 584 568, 508 658, 385 668 C 262 678, 162 580, 152 446" />
-
-            <path class="line-strand" d="M 480 575 C 375 575, 285 495, 275 370 C 265 245, 365 145, 500 135" />
-            <path class="line-strand-faint" d="M 464 572 C 358 564, 268 480, 258 355 C 248 230, 350 130, 486 120" />
-            <path class="line-strand-faint" d="M 496 577 C 392 584, 302 508, 292 385 C 282 262, 380 162, 514 152" />
-
-            <path class="line-strand" d="M 385 480 C 385 375, 465 285, 590 275 C 715 265, 815 365, 825 500" />
-            <path class="line-strand-faint" d="M 388 464 C 396 358, 480 268, 605 258 C 730 248, 830 350, 840 486" />
-            <path class="line-strand-faint" d="M 383 496 C 376 392, 452 302, 575 292 C 698 282, 798 380, 808 514" />
+        <svg class="gravity-well-svg" viewBox="0 0 960 960" aria-hidden="true">
+            <g stroke="rgba(28,25,23,0.16)" fill="none" stroke-width="1">
+                <ellipse cx="480" cy="480" rx="430" ry="175" transform="rotate(-18 480 480)" />
+                <ellipse cx="480" cy="480" rx="345" ry="142" transform="rotate(-18 480 480)" />
+                <ellipse cx="480" cy="480" rx="268" ry="116" transform="rotate(-18 480 480)" />
+                <ellipse cx="480" cy="480" rx="202" ry="96" transform="rotate(-18 480 480)" />
+            </g>
+            <g stroke="rgba(28,25,23,0.11)" fill="none" stroke-width="1">
+                <path d="M 110 340 Q 480 565 850 340" />
+                <path d="M 150 620 Q 480 420 810 620" />
+                <path d="M 480 120 Q 438 480 480 840" />
+                <path d="M 480 120 Q 522 480 480 840" />
+            </g>
         </svg>
+
+        <canvas id="bhCanvas" width="960" height="960" aria-hidden="true"></canvas>
 
         <div class="black-hole">
             <div class="search-box">
                 <input type="text" id="siteSearch" placeholder="Ara..." data-ph-tr="Ara..." data-ph-en="Search..." autocomplete="off">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </div>
             <div class="search-results" id="searchResults"></div>
         </div>
 
-        <div class="orbit-stream stream-1">
-            <div class="phase-1">
-                <a href="../about/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-about"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-2">
-            <div class="phase-2">
-                <a href="../cv/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-cv"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-3">
-            <div class="phase-3">
-                <a href="../publications/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-publications"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-4">
-            <div class="phase-4">
-                <a href="../projects/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-projects"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Projeler" data-en="Projects">Projeler</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-5">
-            <div class="phase-5">
-                <a href="../talks/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-talks"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-6">
-            <div class="phase-6">
-                <a href="../blog/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-blog"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Blog" data-en="Blog">Blog</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <div class="orbit-stream stream-7">
-            <div class="phase-7">
-                <a href="../outreach/" class="ray-node">
-                    <div class="node-stack">
-                        <div class="beam-shard b-outreach"></div>
-                        <div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span></div></div>
-                    </div>
-                </a>
-            </div>
-        </div>
+        <div class="orbit-stream stream-1"><div class="phase-1"><a href="../about/" class="ray-node"><div class="node-stack"><div class="beam-shard b-about"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Hakkımda" data-en="About Me">Hakkımda</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-2"><div class="phase-2"><a href="../cv/" class="ray-node"><div class="node-stack"><div class="beam-shard b-cv"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Özgeçmiş (CV)" data-en="CV">Özgeçmiş (CV)</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-3"><div class="phase-3"><a href="../publications/" class="ray-node"><div class="node-stack"><div class="beam-shard b-publications"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Yayınlar &amp; Makaleler" data-en="Publications">Yayınlar &amp; Makaleler</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-4"><div class="phase-4"><a href="../projects/" class="ray-node"><div class="node-stack"><div class="beam-shard b-projects"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Projeler" data-en="Projects">Projeler</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-5"><div class="phase-5"><a href="../talks/" class="ray-node"><div class="node-stack"><div class="beam-shard b-talks"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Konuşmalar" data-en="Talks">Konuşmalar</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-6"><div class="phase-6"><a href="../blog/" class="ray-node"><div class="node-stack"><div class="beam-shard b-blog"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Blog" data-en="Blog">Blog</span></div></div></div></a></div></div>
+        <div class="orbit-stream stream-7"><div class="phase-7"><a href="../outreach/" class="ray-node"><div class="node-stack"><div class="beam-shard b-outreach"></div><div class="node-upright"><div class="upright-offset"><span class="ray-label" data-tr="Bilim İletişimi" data-en="Outreach">Bilim İletişimi</span></div></div></div></a></div></div>
     </main>
+
+    <aside class="science-note" data-tr="<strong>Renk Notu (Sahte Renk):</strong> Mor tonlar sanatsal/tayfsal bir gösterimdir; gerçek radyo ve X-ışını kara delik gözlemlerinde insan gözünün göremediği dalga boyları yoğunluk farkını göstermek için yapay renklendirilir." data-en="<strong>Color Note (False-Color):</strong> The violet tones are a stylized spectral representation; real radio and X-ray black hole observations map invisible wavelengths to artificial color scales to show intensity.">
+        <strong>Renk Notu (Sahte Renk):</strong> Mor tonlar sanatsal/tayfsal bir gösterimdir; gerçek radyo ve X-ışını kara delik gözlemlerinde insan gözünün göremediği dalga boyları yoğunluk farkını göstermek için yapay renklendirilir.
+    </aside>
 
     <script>
         const siteIndex = [
@@ -524,63 +199,101 @@
             { tr: "Kol VI · Blog", en: "Arm VI · Blog", url: "../blog/", keywords: "blog yazı yörüngedeki kitaplar" },
             { tr: "Kol VII · Bilim İletişimi", en: "Arm VII · Outreach", url: "../outreach/", keywords: "bilim iletişimi outreach gözlem" }
         ];
-
         let currentLang = localStorage.getItem('siteLang') || 'tr';
         const searchInput = document.getElementById('siteSearch');
         const resultsBox = document.getElementById('searchResults');
-
         function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('siteLang', lang);
-            document.documentElement.lang = lang;
-            document.querySelectorAll('[data-tr]').forEach(el => {
-                el.innerHTML = el.getAttribute(`data-${lang}`);
-            });
+            currentLang = lang; localStorage.setItem('siteLang', lang); document.documentElement.lang = lang;
+            document.querySelectorAll('[data-tr]').forEach(el => { el.innerHTML = el.getAttribute(`data-${lang}`); });
             searchInput.placeholder = searchInput.getAttribute(`data-ph-${lang}`);
-            document.querySelectorAll('.pill-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang);
-            });
+            document.querySelectorAll('.pill-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-set-lang') === lang));
         }
-
-        document.querySelectorAll('.pill-btn').forEach(btn => {
-            btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
-        });
-
+        document.querySelectorAll('.pill-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang'))));
         applyLanguage(currentLang);
-
         searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase().trim();
-            resultsBox.innerHTML = '';
-            if (!query) {
-                resultsBox.style.display = 'none';
-                return;
-            }
-            const matches = siteIndex.filter(item =>
-                item.tr.toLowerCase().includes(query) ||
-                item.en.toLowerCase().includes(query) ||
-                item.keywords.toLowerCase().includes(query)
-            );
-            if (matches.length > 0) {
-                matches.forEach(match => {
-                    const link = document.createElement('a');
-                    link.href = match.url;
-                    link.textContent = match[currentLang];
-                    resultsBox.appendChild(link);
-                });
-            } else {
-                const noResult = document.createElement('div');
-                noResult.style.cssText = 'color:#57534e; font-size:0.8rem; padding:6px 10px;';
-                noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.';
-                resultsBox.appendChild(noResult);
-            }
+            const query = e.target.value.toLowerCase().trim(); resultsBox.innerHTML = '';
+            if (!query) { resultsBox.style.display = 'none'; return; }
+            const matches = siteIndex.filter(item => item.tr.toLowerCase().includes(query) || item.en.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query));
+            if (matches.length > 0) matches.forEach(match => { const link = document.createElement('a'); link.href = match.url; link.textContent = match[currentLang]; resultsBox.appendChild(link); });
+            else { const noResult = document.createElement('div'); noResult.style.cssText = 'color:#94a3b8; font-size:0.8rem; padding:6px 10px;'; noResult.textContent = currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.'; resultsBox.appendChild(noResult); }
             resultsBox.style.display = 'flex';
         });
+        document.addEventListener('click', (e) => { if (!e.target.closest('.black-hole')) resultsBox.style.display = 'none'; });
 
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.black-hole')) {
-                resultsBox.style.display = 'none';
+        const bhCanvas = document.getElementById('bhCanvas');
+        const ctx = bhCanvas.getContext('2d');
+        const cx = 480, cy = 480, tilt = -19 * Math.PI / 180;
+
+        const strands = Array.from({ length: 84 }, () => ({
+            rx: 122 + Math.random() * 155,
+            ry: 18 + Math.random() * 34,
+            angle: Math.random() * Math.PI * 2,
+            arc: 0.55 + Math.random() * 1.15,
+            speed: 0.012 + Math.random() * 0.022,
+            width: 0.8 + Math.random() * 2.6,
+            alpha: 0.18 + Math.random() * 0.44
+        }));
+
+        let lastBh = 0;
+        function drawVioletDisk(now) {
+            if (now - lastBh < 33) { requestAnimationFrame(drawVioletDisk); return; }
+            lastBh = now;
+            ctx.clearRect(0, 0, 960, 960);
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tilt);
+
+            const aura = ctx.createRadialGradient(0, 0, 68, 0, 0, 265);
+            aura.addColorStop(0, 'rgba(245, 208, 254, 0.34)');
+            aura.addColorStop(0.28, 'rgba(168, 85, 247, 0.15)');
+            aura.addColorStop(0.55, 'rgba(126, 34, 206, 0.04)');
+            aura.addColorStop(1, 'rgba(88, 28, 135, 0)');
+            ctx.save(); ctx.scale(1.35, 0.46);
+            ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, 265, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            for (const dir of [-1, 1]) {
+                const arcG = ctx.createRadialGradient(0, dir * 14, 82, 0, dir * 14, 152);
+                arcG.addColorStop(0, 'rgba(255, 245, 255, 0.85)');
+                arcG.addColorStop(0.35, 'rgba(216, 180, 254, 0.50)');
+                arcG.addColorStop(0.75, 'rgba(147, 51, 234, 0.14)');
+                arcG.addColorStop(1, 'rgba(88, 28, 135, 0)');
+                ctx.strokeStyle = arcG;
+                ctx.lineWidth = dir === -1 ? 26 : 15;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.arc(0, 0, 108, dir === -1 ? Math.PI * 1.05 : Math.PI * 0.06, dir === -1 ? Math.PI * 1.95 : Math.PI * 0.94);
+                ctx.stroke();
             }
-        });
+
+            for (const s of strands) {
+                s.angle += s.speed * 0.28;
+                const fade = Math.max(0, 1 - (s.rx - 122) / 165);
+                ctx.strokeStyle = `rgba(232, 121, 249, ${(s.alpha * fade * 0.72).toFixed(2)})`;
+                ctx.lineWidth = s.width;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, s.rx, s.ry, 0, s.angle, s.angle + s.arc);
+                ctx.stroke();
+            }
+
+            const band = ctx.createLinearGradient(-275, 0, 275, 0);
+            band.addColorStop(0, 'rgba(126, 34, 206, 0)');
+            band.addColorStop(0.24, 'rgba(216, 180, 254, 0.62)');
+            band.addColorStop(0.5, 'rgba(255, 250, 255, 0.90)');
+            band.addColorStop(0.76, 'rgba(192, 132, 252, 0.62)');
+            band.addColorStop(1, 'rgba(126, 34, 206, 0)');
+            ctx.strokeStyle = band;
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(-275, 4);
+            ctx.quadraticCurveTo(0, -12, 275, 4);
+            ctx.stroke();
+
+            ctx.restore();
+            requestAnimationFrame(drawVioletDisk);
+        }
+        requestAnimationFrame(drawVioletDisk);
     </script>
 </body>
 </html>
