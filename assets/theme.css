@@ -396,27 +396,30 @@ body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     display: block;
 }
 
-/* Tablet Sahne Sığdırma (Mevcut Kuralları Bozmadan) */
-@media (max-width: 1280px) and (orientation: landscape) {
+/* Tablet Sahne Düzeltme (Güneş + Kara Delik) */
+@media (max-width: 1280px) {
     body.home-sun,
     body.home-bh {
         min-height: 100dvh;
+        overflow-x: clip;
         overflow-y: auto;
     }
 
     .cosmos-stage,
     .blackhole-stage {
-        width: min(960px, 82vw, calc(100dvh - 110px)) !important;
-        height: min(960px, 82vw, calc(100dvh - 110px)) !important;
-        margin-inline: auto;
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%) scale(0.78);
+        transform-origin: top center;
+        margin-top: 56px;
+        margin-bottom: -140px;
     }
 }
 
-@media (max-width: 1024px) and (orientation: portrait) {
+@media (max-width: 900px) {
     .cosmos-stage,
     .blackhole-stage {
-        width: min(960px, 92vw) !important;
-        height: min(960px, 92vw) !important;
-        margin-inline: auto;
+        transform: translateX(-50%) scale(0.62);
+        margin-bottom: -240px;
     }
 }
