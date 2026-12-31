@@ -416,10 +416,12 @@ body.light-theme:not(.home-sun):not(.home-bh) .subtitle {
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1280px) {
     .cosmos-stage,
     .blackhole-stage {
-        transform: translateX(-50%) scale(0.62);
-        margin-bottom: -240px;
+        transform: translateX(-50%) scale(0.84);
+        margin-top: 24px;
+        margin-bottom: -110px;
     }
 }
+
